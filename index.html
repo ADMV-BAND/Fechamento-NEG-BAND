@@ -1,0 +1,1835 @@
+<!doctype html>
+<!-- carimbo-robo: 20261203_142709-21a093c70126 -->
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fechamento NEG - BANDEIRANTES</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<style>
+:root{
+  color-scheme: light;
+  --page:#f4f4f1; --surface:#fcfcfb; --surface-2:#f0efec; --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --axis:#c3c2b7; --border:rgba(11,11,11,.10); --accent:#2a78d6; --accent-ink:#1c5cab;
+  --c1:#e3837c; --c2:#358554; --c3:#5a8dd6; --c4:#dca53f; --c5:#d884ac;
+  --good:#62b574; --good-ink:#006300; --warn:#efc446; --warn-ink:#8a5a00; --bad:#e2766e; --bad-ink:#b3302f;
+  --good-bg:#e3f4e3; --warn-bg:#fdf1d6; --bad-bg:#fbe4e3;
+  --h-b3:#1c5cab; --h-b2:#5598e7; --h-b1:#b7d3f6; --h-r1:#f6c9c6; --h-r2:#e66767; --h-r3:#b3302f; --h-na:#f0efec;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 2px 8px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --page:#0d0d0d; --surface:#1a1a19; --surface-2:#242422; --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,.10); --accent:#3987e5; --accent-ink:#86b6ef;
+    --c1:#d4756f; --c2:#2c7849; --c3:#5a8bd2; --c4:#b48833; --c5:#c3769c;
+    --good-ink:#0ca30c; --warn-ink:#fab219; --bad-ink:#e66767;
+    --good-bg:#12301a; --warn-bg:#3a2c0c; --bad-bg:#3a1717;
+    --h-b3:#86b6ef; --h-b2:#2a78d6; --h-b1:#184f95; --h-r1:#6b2424; --h-r2:#b3302f; --h-r3:#f09a98; --h-na:#242422;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --page:#0d0d0d; --surface:#1a1a19; --surface-2:#242422; --ink:#ffffff; --ink-2:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --axis:#383835; --border:rgba(255,255,255,.10); --accent:#3987e5; --accent-ink:#86b6ef;
+  --c1:#d4756f; --c2:#2c7849; --c3:#5a8bd2; --c4:#b48833; --c5:#c3769c;
+  --good-ink:#0ca30c; --warn-ink:#fab219; --bad-ink:#e66767;
+  --good-bg:#12301a; --warn-bg:#3a2c0c; --bad-bg:#3a1717;
+  --h-b3:#86b6ef; --h-b2:#2a78d6; --h-b1:#184f95; --h-r1:#6b2424; --h-r2:#b3302f; --h-r3:#f09a98; --h-na:#242422;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font:14px/1.45 "Aptos Display","Aptos",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+code,pre{font-family:"Aptos Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important}
+.wrap{max-width:1440px;margin:0 auto;padding:0 20px}
+@media (max-width:640px){.wrap{padding:0 16px}}
+
+/* header */
+header.top{background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.top-inner{display:flex;gap:12px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 0}
+.brand-wrap{display:flex;align-items:center;gap:18px;min-width:0}
+.logo{height:54px;width:auto;display:block;flex:none}
+:root[data-theme="dark"] .logo:not(.logo-cc){filter:invert(1)}
+.logos{display:flex;align-items:center;gap:16px;flex:none}
+.logo-cc{height:48px}
+.logo-div{width:1px;align-self:stretch;background:var(--axis);margin:6px 0}
+:root[data-theme="dark"] .logo-cc{background:#fff;border-radius:8px;padding:3px 7px;box-sizing:content-box;height:42px}
+@media (max-width:900px){.logo{height:48px}.logo-cc{height:44px}}
+@media (max-width:640px){.brand-wrap{flex-direction:column;align-items:flex-start;gap:10px}.logo{height:40px}.logo-cc{height:38px}}
+@media print{.logo{filter:none!important}}
+.brand{position:relative;padding-left:16px}
+.brand::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:5px;border-radius:3px;background:linear-gradient(180deg,var(--accent),var(--accent-ink))}
+.brand h1{font-size:24px;line-height:1.15;margin:0;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.brand h1 .t2{color:var(--accent);letter-spacing:.01em}
+.brand h1 .sep{color:var(--muted);font-weight:500;white-space:pre}
+.brand .sub{color:var(--ink-2);font-size:13px;margin-top:3px}
+@media (max-width:1340px){.brand h1{font-size:20px}.logo{height:46px}.logo-cc{height:40px}.brand .sub{font-size:12px}}
+.status{margin-left:auto}
+@media (max-width:640px){.brand h1{font-size:21px}.brand h1 .sep{display:none}.brand h1 .t2{display:block}}
+.status{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.upd{display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)}
+.upd .dot{width:10px;height:10px;border-radius:50%;background:var(--muted);flex:none}
+.upd .dot.good{background:var(--good)} .upd .dot.warn{background:var(--warn)} .upd .dot.bad{background:var(--bad)}
+.upd .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.upd .val{font-weight:650;font-size:15px}
+.upd .meta{font-size:12px;color:var(--ink-2)}
+.btn{border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:7px 12px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.05)}
+.btn.icon{padding:7px 9px}
+.btn svg{width:16px;height:16px}
+
+nav.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{border:0;background:none;padding:10px 14px;cursor:pointer;color:var(--ink-2);border-bottom:2px solid transparent;white-space:nowrap;font-weight:500}
+nav.tabs button:hover{color:var(--ink)}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+
+main{padding:20px 0 48px}
+section.view{display:none}
+section.view.active{display:block}
+.banner{display:none;margin-bottom:16px;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--warn-bg);color:var(--ink);font-size:13px}
+.banner.show{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow)}
+.card-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding:16px 18px 0}
+.card-h h2{font-size:15px;margin:0;font-weight:650}
+.card-h .hint{color:var(--ink-2);font-size:12.5px;margin-top:2px}
+.card-b{padding:14px 18px 18px}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(auto-fill,minmax(196px,1fr))}
+.grid>*{min-width:0}
+.two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+@media (max-width:1000px){.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.heat td{min-width:48px;font-size:12px;padding:6px 2px}.heat th{padding:4px 3px}.kpi .k-val{font-size:26px}}
+.mt{margin-top:16px}
+
+/* filter row */
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.filters .lbl{font-size:12px;color:var(--muted);margin-right:2px}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:6px 11px;cursor:pointer;color:var(--ink-2);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button[aria-pressed="true"]{background:var(--surface-2);color:var(--ink);font-weight:600}
+.sw{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+
+/* KPI tile */
+.kpi{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
+.kpi .k-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kpi .k-name{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px}
+.kpi .k-val{font-size:30px;font-weight:650;letter-spacing:-.02em;line-height:1.1}
+#fatKpis .k-val,#kpis .card:last-child .k-val{font-size:24px;white-space:nowrap}
+.kpi .k-lbl{font-size:12px;color:var(--ink-2);margin-top:-6px}
+.kpi .k-row{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-2);gap:8px}
+.kpi .k-row b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.chip.good{background:var(--good-bg);color:var(--good-ink)}
+.chip.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.chip.bad{background:var(--bad-bg);color:var(--bad-ink)}
+.chip.na{background:var(--surface-2);color:var(--ink-2)}
+.meter{position:relative;height:8px;border-radius:4px;background:var(--surface-2);margin:6px 0 16px}
+.meter .fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--accent)}
+.meter .mk{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);border-radius:1px}
+.meter .mk span{position:absolute;top:17px;transform:translateX(-50%);font-size:10.5px;color:var(--muted);white-space:nowrap}
+
+/* heatmap */
+.heat{width:100%;border-collapse:separate;border-spacing:2px;font-variant-numeric:tabular-nums}
+.heat th{font-size:12px;color:var(--ink-2);font-weight:600;padding:4px 6px;text-align:center;white-space:nowrap}
+.heat th.rowh{text-align:left;font-weight:600;color:var(--ink);cursor:pointer}
+.heat th.rowh:hover{text-decoration:underline}
+.heat td{text-align:center;padding:7px 4px;border-radius:4px;font-size:13px;font-weight:600;cursor:pointer;min-width:56px}
+/* heat: célula não é clicável */
+.heat td{cursor:default}
+.heat th.rowh:hover{text-decoration:none}
+.heat td:hover,.heat td:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.heat tr.sel th.rowh{color:var(--accent-ink)}
+.heat tr.total th,.heat tr.total td{border-top:0}
+.heat tr.total td{font-weight:750}
+.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--ink-2)}
+.legend .it{display:inline-flex;gap:6px;align-items:center}
+.scale{display:flex;gap:2px;align-items:center}
+.scale span{width:34px;height:10px;border-radius:2px;display:inline-block}
+
+/* tables */
+.tbl-wrap{overflow:auto;border-radius:10px;border:1px solid var(--border);max-width:100%}
+table.t{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:13px;background:var(--surface)}
+table.t th,table.t td{padding:7px 10px;white-space:nowrap;border-bottom:1px solid var(--grid)}
+table.t thead{position:sticky;top:0;z-index:3}
+table.t thead th{background:var(--surface-2);font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-2);font-weight:650;z-index:2}
+table.t thead tr.g th{font-size:12px;color:var(--ink);text-align:center;border-bottom:1px solid var(--grid);border-left:1px solid var(--axis)}
+table.t thead tr.g2 th{text-align:center;font-weight:600;font-size:10.5px;color:var(--muted)}
+table.t td.n,table.t th.n{text-align:right}
+table.t .first{position:sticky;left:0;background:var(--surface);z-index:1;text-align:left;font-weight:600;border-right:1px solid var(--grid)}
+table.t thead .first{background:var(--surface-2);z-index:3}
+table.t .gs{border-left:1px solid var(--axis)}
+table.t tbody tr:hover td,table.t tbody tr:hover .first{background:var(--surface-2)}
+table.t tr.total td,table.t tr.total .first{font-weight:750;background:var(--surface-2);border-top:2px solid var(--axis)}
+.neg{color:var(--bad-ink)}
+td.p-good{background:var(--good-bg)!important;color:var(--good-ink)} td.p-warn{background:var(--warn-bg)!important;color:var(--warn-ink)} td.p-bad{background:var(--bad-bg)!important;color:var(--bad-ink)}
+td.p-good,td.p-warn,td.p-bad{font-weight:650}
+
+/* bars */
+.bars{display:flex;flex-direction:column;gap:2px}
+.bar-row{display:grid;grid-template-columns:86px 1fr 64px;gap:10px;align-items:center;padding:3px 0;cursor:default;border-radius:6px}
+.bar-row:hover{background:var(--surface-2)}
+.bar-row .nm{font-size:12.5px;font-weight:600;white-space:nowrap}
+.bar-row .vl{font-size:12.5px;font-weight:650;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{position:relative;height:22px}
+.track .b{position:absolute;left:0;top:4px;height:14px;border-radius:0 4px 4px 0}
+.track .ref{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--ink)}
+.track .gl{position:absolute;top:0;bottom:0;width:1px;background:var(--grid)}
+.axis-row{display:grid;grid-template-columns:86px 1fr 64px;gap:10px}
+.trophy{width:15px;height:15px;margin-left:5px;vertical-align:-2px;flex:none}
+.bar-row .nm{display:flex;align-items:center}
+.axis-row .ax{position:relative;height:18px;font-size:11px;color:var(--muted)}
+.axis-row .ax span{position:absolute;transform:translateX(-50%);top:2px;font-variant-numeric:tabular-nums}
+.stack{position:relative;height:22px;display:flex;gap:2px;align-items:center}
+.stack i{display:block;height:14px;flex:none;min-width:0}
+.stack i:last-child{border-radius:0 4px 4px 0}
+
+/* gap list */
+.gaps{display:flex;flex-direction:column}
+.gap{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:9px 0;border-bottom:1px solid var(--grid)}
+.gap:last-child{border-bottom:0}
+.gap .g1{font-weight:600;display:flex;gap:8px;align-items:center}
+.gap .g2{font-size:12px;color:var(--ink-2)}
+.gap .g3{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+.gap .g4{text-align:right;font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.empty{color:var(--ink-2);font-size:13px;padding:12px 0}
+
+/* detail */
+.detail-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.detail-h .big{font-size:22px;font-weight:650}
+
+/* import */
+.drop{display:block;border:1.5px dashed var(--axis);border-radius:12px;padding:22px;text-align:center;background:var(--surface-2);cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.drop b{display:block;font-size:14px;margin-bottom:4px}
+.drop span{font-size:12.5px;color:var(--ink-2)}
+.drop svg{width:26px;height:26px;color:var(--accent);margin-bottom:6px}
+.info{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:13px;margin-top:14px}
+.info dt{color:var(--muted)} .info dd{margin:0;font-weight:600}
+.msg{margin-top:12px;font-size:13px;padding:9px 12px;border-radius:8px;display:none}
+.msg.show{display:block}
+.msg.ok{background:var(--good-bg);color:var(--good-ink)} .msg.err{background:var(--bad-bg);color:var(--bad-ink)} .msg.wn{background:var(--warn-bg);color:var(--warn-ink)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--surface-2);padding:1px 5px;border-radius:4px}
+pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:var(--surface-2);padding:12px;border-radius:8px;overflow:auto;margin:8px 0 0}
+.steps{margin:0;padding-left:18px;font-size:13px;color:var(--ink-2)} .steps li{margin:4px 0} .steps b{color:var(--ink)}
+.log{font-size:12.5px;max-height:220px;overflow:auto}
+.log div{padding:6px 0;border-bottom:1px solid var(--grid);display:flex;gap:10px}
+.log time{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+ .admin-only{display:none!important}
+body.is-admin .admin-only{display:inline-flex!important}
+body.is-admin .viewer-only{display:none!important}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal[hidden]{display:none}
+.modal-card{width:100%;max-width:380px;padding:22px}
+.modal-card h2{margin:0 0 4px;font-size:17px}
+.modal-card .hint{color:var(--ink-2);font-size:13px;margin:0 0 14px}
+.modal-card input,.pwd-row input{width:100%;padding:9px 11px;border:1px solid var(--axis);border-radius:8px;background:var(--surface)}
+.modal-card input:focus,.pwd-row input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+.pwd-row{display:flex;gap:8px;flex-wrap:wrap}
+.pwd-row input{flex:1 1 150px;width:auto}
+/* filtro de gerência (vale para todas as abas) */
+.gfilter{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.gfilter .lbl{font-size:12px;color:var(--muted)}
+body[data-tab="import"] .gfilter{display:none}
+body:not([data-tab="fat"]) .fat-only{display:none!important}
+[hidden]{display:none!important}
+.seg button:disabled{opacity:.45;cursor:not-allowed}
+.dd{position:relative}
+#gerBtn{min-width:210px;justify-content:space-between}
+#gerBtn.on{border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.dd-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:40;width:min(340px,calc(100vw - 32px));padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.16)}
+.dd-menu[hidden]{display:none}
+.dd-actions{display:flex;gap:6px;margin-bottom:8px}
+.dd-actions .btn{padding:5px 9px;font-size:12.5px}
+.dd-list{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;max-height:320px;overflow:auto}
+.dd-list label{display:flex;gap:8px;align-items:center;padding:6px 6px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500}
+.dd-list label:hover{background:var(--surface-2)}
+.dd-list input{width:16px;height:16px;accent-color:var(--accent);margin:0}
+.dd-hint{font-size:11.5px;color:var(--muted);margin-top:8px;border-top:1px solid var(--grid);padding-top:8px}
+.gnote{font-size:12.5px;color:var(--ink-2)}
+.gnote b{color:var(--ink)}
+
+/* ===== cabeçalho: logos nas pontas, título ao centro, controles pequenos na linha das abas ===== */
+.top-inner{display:grid!important;grid-template-columns:auto 1fr auto;align-items:center;gap:20px!important;padding:12px 0 10px!important}
+.top-inner .brand{justify-self:center;text-align:center;padding-left:0}
+.top-inner .brand h1{font-size:26px}
+.top-inner .brand::before{display:none}
+.brand h1 .t2{color:var(--ink)!important}
+.logo-cc{height:52px!important}
+.logo-cb{height:56px!important}
+:root[data-theme="dark"] .logo-cb{filter:invert(1)}
+.navbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.navbar .status{display:flex;align-items:center;gap:4px;margin-left:auto;flex-wrap:nowrap}
+.navbar .upd{display:inline-flex;align-items:center;gap:6px;padding:0 8px 0 0;border:0;background:none;font-size:12px;color:var(--muted);white-space:nowrap}
+.navbar .upd .lbl{font-size:12px;text-transform:none;letter-spacing:0;color:var(--muted)}
+.navbar .upd .val{font-size:12px;font-weight:600;color:var(--ink-2)}
+.navbar .upd .dot{width:7px;height:7px}
+.ibtn{display:inline-flex;align-items:center;gap:4px;height:28px;min-width:28px;padding:0 6px;border:1px solid transparent;border-radius:6px;background:none;color:var(--muted);cursor:pointer;font-size:12px}
+.ibtn:hover{background:var(--surface-2);color:var(--ink);border-color:var(--border)}
+.ibtn svg{width:15px;height:15px}
+@media (max-width:900px){.logo-cc{height:40px!important}.logo-cb{height:42px!important}.brand h1{font-size:19px!important}}
+@media (max-width:640px){
+  .top-inner{grid-template-columns:auto auto;justify-content:space-between;gap:10px!important}
+  .top-inner .brand{grid-column:1/-1;grid-row:2;text-align:left;justify-self:start}
+  .brand h1 .sep{display:none!important}.brand h1 .t2{display:block!important}
+  .logo-cc{height:34px!important}.logo-cb{height:36px!important}
+  .navbar .upd .lbl{display:none}
+}
+#tip{position:fixed;pointer-events:none;z-index:50;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:9px 11px;font-size:12.5px;box-shadow:0 6px 20px rgba(0,0,0,.14);opacity:0;transition:opacity .08s;max-width:280px}
+#tip.on{opacity:1}
+#tip .tt{font-weight:650;margin-bottom:5px;color:var(--ink-2);font-size:12px}
+#tip .tr{display:flex;justify-content:space-between;gap:16px;font-variant-numeric:tabular-nums}
+#tip .tr span{color:var(--ink-2)} #tip .tr b{font-weight:650}
+.foot{color:var(--muted);font-size:12px;margin-top:24px;text-align:center}
+.loading main{opacity:.6;transition:opacity .2s}
+@media print{header.top{position:static} nav.tabs,.btn,.filters .seg{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="top-inner">
+      <img class="logo logo-cc" src="data:image/png;base64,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" alt="Coca-Cola Bandeirantes">
+      <div class="brand">
+        <h1><span class="t1">Fechamento NEG</span><span class="sep"> - </span><span class="t2">BANDEIRANTES</span></h1>
+      </div>
+      <img class="logo logo-cb" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAf8AAAC0CAYAAACaGSWlAAAoTUlEQVR42u2dd/wdRbn/39/ABYXchDRCSGgJBAEbhEtvEUGaeKVJyyU0RUVIBAQBRSn6A6WrFBEQQaUJRIoIXgIooIQSmpckJCEhBEgTEkhPfn/MHHNycnZ2dne2nO/5vF+vfX3L7s4zbffZmXnmeUAIIYQQbUVHi+W3J9AH2ABYu+HccmAS8CEwUU0rhBBCtKby3xr4HLA7sA3Q3/O+D4AJwHPAs8DTwCtqbiGEEKKa7AhcAUyxo/lQxyTgGmCoqlgIIYSoBgcDLwZW+FHHdOBUVbkQQghRHicXpPQbj1NU9UIIIUQ5TC1J+b+hqhdCCNFudKlIPsoyPOyrLiCEEELKvxxmlSR3krqAEEIIKf9yeKkkuR+qCwghhJDyL4dxGvkLIYQQUv5FME1dQAghhJR/ObxektwJ6gJCCCGk/MthSklyFQNACCGElH9JzMZ43SuayeoCQgghpPzLo2iHO4soz9ZACCGEkPKn+HV/rfcLIYSQ8i+ZyQXLe1XNL4QQQsq/XMYXLO9lNb8QQggp/3Ipehr+FTW/EEIIKf9ymVqwvNfV/EIIIUT5vEcxoXwXqqqFEEJo5F8NinK6M15NL4QQQsq/GkwuSM4/1fRCCCGk/KtBUSPyl9T0QgghpPyrQVFGeLL0F0IIIeVfEYpy8StLfyGEEKIi9Cd/S/8FqmYhhBAa+VeHacC8nGVMUbMLIYSQ8q8WeStnBfQRQggh5V8x8lbOCuMrhBBCyr9i5G2MN1HNLoQQQsq/vZT/NDW7EEIIKf9qkbejn6lqdiGEEFL+1eLNnNOfo2YXQgghqsc88tvnv46qVwghhEb+1WNWTunOBP6lZhdCCCGqxSY5jvrnAd1VxUIIIdqZ1SqUl/7A14BbgY/nJGMN4CDMuv9U2sfV7xHAnsAngLHq9kIIIcpmD+Au8vfp33jMBX4BbN4GdTzTlnmJupsQQogy2Qt4ogSl3+y4pZN/BIyz5XxX3U4IIUQZbAHcVxGl33hcC/TthHX+hi3fTHU/IYQQRfPDiir9+mM+cJyUvxBCCJGNTYEXWkDx1x8PAP2k/IUQQojkHAIsazHFX28UOFTKXwghhPDntBZV+o3H16T8hRBCiHiu6SSKv3ZcKOUvhBBCRHN9J1P8rf4BIOUvhBAiVy7vpIq/lT8ApPyFEELkxshOrvhrx5lS/kIIIQTs3SaKv3Z8ScpfCCFEO7MRsLjNlP9yYDMpfyGEEK3G6oHSuStgWq3E/bRHYKAi6AUMtj8H2v/NByZgYhK8lqPsPphQ0r3qPugWYWIizATeBN5XE6mP2oFOb9tXu2CCZY23/WQ8Jmy4EG2h/L8HbNum9TcYuAIYoa6Uik9hnEAdDGwJdDiunQ88DdwN3EH2WYxPAkcD+9l8uFgEPAvcA/wemJZS5hirPJbbsi6zCmQY8Kcc6vdFTKjsmryazO2BSRH3/A74fF3eQrKXzVMjj9n2WB7TBxpZaMsxDXgZGA38LXCeNwWOAr4IbB1TJwuA54B7bT369JNLgf8BlrIixHrt9xvJZl/UD3gK6Nrw/1rbHg+MypD+CcCPG/JeS/tJTPh00UmpPbDtfuxU8Xaq2rT/9sCfM9T3IuAyYJ2Ush/K2N43WCWelI8i0ns7hzp27brZx3Hf30t4TqYHlPEOcDbQLcC77c4M+VgGXAkMiJFzhyON2zKW4YqYPL6cMf2zHWm/JPXYuXlWip/ldrpPyj+7Ukp6zI5RZI38NKDspcBJCcs+05HeeQHreIuYvB/ouDfPMNs7xPTP5YH7xiEp6+/7AfOxGDjWIetWx703ZugD3e1MRJ4Dl9Md6T4r9dh5OVpKf6XjpAq3VRWUfy/g1Zzq/pwY2QPsSCQP2XclqIPZMWltFKiu/zdGzhcd9z5ZgvKflKPMHyaot3WAv+SUjwsiZN7muOemDH3gFPwDmKXlDEe6Y6QiOy8zpPBXOhaw6tqalP8KxT+ecpwvDbDT6nnK/ksg5f9ggLo+0CO/ZSn/nUpQ/ssxa9s+iv+1nPNxRYHKP0mfHyzl336kNej5DsbiVaxgTeBUVUNTnsIYTvmwDPgnxnDqReBDz/sWRvz/MfxDMy+wsxPPWUWw1PO+zwG3B6infe2RhV/l2I5LgA8wFu0fJDjetz/nl9T/bgA2jrnmHsxyiW8fnWj7yQvAvzzv61tQeb9EsnDkZ+gVJXzogTG40mh/1WN+RUf/ZY78f+FZd7dbxderSRrbY9bro3xJnB4h+yZP2TdipqQb264n8AXMDgOfdE7MOPLPavx3kWc+0478D8upj7hG/mdgtn4Otj9rxyDMDpHh+BlwukbR53rW2yhg/4g+uhVman8+yZam8hj5j0nx7uqjkb+IY4SUfKb153ZS/kM86ut1zBYqH/oDjzTcf3DEtbt6yH7eKhAfdgHeI97Ce92Myj+t8d+mCfpoWuX/5RKU/xGeaRweU+YlGCO4Rjb0qK+pwG6e+eiN2ebn+04Irfx3cKQ3x3HubCl/EcebUvDOY66U/7+J2873WMp0f+OhxOJGP/emkNvLfqy40r0ygPJPY/z3cAHKP6992y7lPzxBOnFGbs2WVG6IuWdCxEg/jto2uENjrgut/O9ypLct0TtO5kj5CxfbSrl7HcOk/Nk8po7ejRiJ+TLQcW7rGNnTM8jd2I7wXaP/7gGU/0MJ8rRPwv7ZSsr/mIRpLXSkdVaTUXrcTE7/DOXysSEIqfw3cqT1tL3mmoDvLSn/Fiapwd/hqjIvZPgXvz58LNlc5k50nItTGEdkkDsZt4FUB8aTXVb2wd/475cFtWlHC/S7Fxzn1mn4+79j0jqZ9N4cwRiuFskIx7lL7M9rHde0WrRSUaDy/7qqzIsh+Fu3d1ZcimscYba1RfF5x7kXMW5gs3ApZmdAFAcEKoePk5fvEe9FLhTzW6DffeA4tyRBP/kIY6zaKnQHvhFxbgZmNwPAWIwjp2ZshTFwFW1AEt/+VwFrqcq8+Q7w1TYu/6cd527NUW5X3MGWfhtIzj2OGYQhgWSsB/zAHs3YEDi/wDa9DrN01IGZ2o2j5ud9ZIAPLl8+m2DmYgfHtX9oseftWGANx7u7niuJNmD8DsZ+REj582nMNPZxqq5EnIiZmr4Psy96ahuVfWNgbcf5v+coe4OYfv1MIDnPOJT/xgnTmgB8nObry+dh1oWbuZC+LCK9ORjfCvsHrtsBKWcZ+hXU74bi3rLWGBnSZcj3aIs9c6c7zt3c5MPmXZr7HfgcZgfMa4hOjWva/wH7EhkrxZ+aH9uHaErOo92qsXbM+TdzlL1OzPnpgeS44jmsRTJjximYCGlR3NDkf7sTvc3xZNxr30WzOKd3VD09iLd9eLru93Vx++SY3kLP24FEGybeCbzV5P+utf+z9OpuX+XfHxPqdB1VUTCOwkzjtgNLYs5/kKPsOK98swPJmROTh+UJ0uqDCekbFY52tyaK/ibHh8RvO1Ffi9s6uw5wJMa4bpDjujGsbCQa93HWpYXq6ALHuZ9F/N9lTzKM4rwRipKImh7dTFWTC5tiQo62a7+qsX6OI6s4i/QBgT4ANopRHGks44/FGEM243rMWuw8zG6DTSKuO6mCymv1DPeej5l5rLcz6KjrR5tjXGvH0ehoZzzGaPNjLa78dyLavmYy0cZ9U4D7iTZO/SYmuqFos5f0QFVNLqzbJuV8L+b8QIxf9DyIc4+7EWFijbuMCmeQbBvj0jqFdH7ES7cnZivWxazYttXIKFb4B1iSQ91+ZD8+kpRrNfx93zdjC/x97kfxa4zDqUYWOpT/luS7IyUU5zrOxfnsP9uh/E+R8tfIX4Qd+bcDM+wMR9TU876Ytcg8mGoVb9S07j7AHwPI2cdx7o0M6Z6H2SXSrO7OAvZ03PvNnNt1GK1nBf8I0V4C3wC2iTj3JUw8iaq/T1xbav8LExOh2e6MjrqPxGZ6oLutt5v12m4v5d9VVZMLy9qorH8j2iDtSDuymJeT7BeAPSLOHRVASW4K7Og4Pzpj+idgpmSbPa9Rcs9iZcOu5XrcuAq3w60nHcp/F8zOkSrv0olzJvadjOn/UMq/89JFSqpQ2mlG5R7HuTXJNwCSa3TaPYDsS2LOj8qY/gMJ05iCWQ6o5/U2fs5eBXb2UI5x0/pVHvn3wOzqyJMNyR5iWrSY8hf50L2Nyvogbsv7szB7itOweYwC/l3M/Rdi4lSkYRju6HaTgX8EqL+TElx7fJP/LWjj56wrxs9BHH/GLFFFcRhmlioNPTFbffPixILq8nt6bbeX8teUYT50tFFZ5zQZjTbypxQfAJ/ETNeegYnu14yZGOt4F4/i9vDWjEOAWwp6WU7Hz9f6H2nukKajwPdFnnwfY82+jf35WeAzmK3IUWwE3O2Z/rkx528jeUyTjWwfPcv+zIPTC6r/HYleGtG7rhNyNYrMl8dxWUntWVZI3x4YC/G4evkpfvuKT29y7+iIa3tjjJniZJ9vR2ku1rMfE3Fpxe0iiIrq90LMTIJLZtSWv28QPqrf3jn1E1dUv8MT9of6wzeA03SPtr0eP0+Fx2NsWervfZ5oO6o0Uf0OL/i9dVtEPlxR/Z6WGq02UQZ//1LV5ML0NivvHOBoj1HYaZiIZPdgDN3+CXyI2Sa2JcZ47zD7MdHI7vZFsx8rO96ZiTHu+73HSP3b9gU3GrNevBTjpfDTmAh9h3mWN4+ol0c7Ro/nW8VZFHtbJbYa8c6UmjEXY32fhI85zv0UswSzU8T532IMT6fEyDiI+GWCE61iv8eW4TX7MdcFY8uzPfAVmvt/2Bp42dbf+ADt4PLAdyHG0HF1/LZ71tryvx2zZUdijAeTRDhc39ZrF5LbkC2gNbZZdkqO0Sg9l+PkktqzrJF/jYsLqNu7ImRfWVDbHu1RD2lG/lGjw7gPyTxG/lmPD1OM/OPCMw+Ikek77X5aAX3k/wKM/HeKkdErw3M625HuJQlH/lkP7TjLmS6Oh1GEp12DZZxJvIV8FhYAP4o4dyrx6/9ZOYl8Yzec2mT0dEKLzgSF5i2aGzzW2AU/24lLgYtyLPuSmHz64rJRuB2YlSFt13MyskCFPJ/8tgGLGDbSKD2XoyzPiWWP/Gt8L4c6fR2/LZRn5iB7vp3azDqy8gnCsxVmaWM/on0YVH3k/04OI/8a98bI/oxnOsflUO45RO8uSTLy3yxGzi4Zn8+BMemPKGjkv1AquFxmSlkHPWaX2JZVUf4A21llF6JOr0woewjG+CqE7HtJHqr2vYi0xuQ0GxGV9wMc943O8RmIcpgzwXHPMM/y9sJtXDouQd1tgfGJH6LMt+J2632L495fNVx7hePaVwL1mwcdMiY2XJvXUsmHUr/l8r9S2EGPMg1YqqT8axyDMdRLWo9LMYZc22SQfRjGwCtNO94H7JpSru9LNQTfdsg72HHf2ByfgYWO5YCoe76aoMz7xsi/KWEd7p/yPbgM42jKx5fEfY506l1gbxgj86uB+s0XYuQcW3ft99Gaf8viirb1BDBUVRSMl1QFK/Fre2xlXzi72xFXT1Y2WppuR4yvYPaz/4X4wEFx3GGPrYDPW2W+BWZ7YP0o7V1MoKBXrdxHaR4b3ZdzbPmWs8LfegfZYgFE8TfMOvYyVtj21OS5RolX2bqoXRuCWlpR7XYBxjq8XmYt30kcJj2EWe4Y1CT/tb+74R9S+gF7bGr7yVCMn4Getq/U99EZmGBVT9oP/Xc9ZfwGswOgvp1qv9fvQOhmR/5LmrTLYvtBHIKHMXYFPZq0Rwdmqat+gNitIe8hmIvW/EtlH43Wgx7DNfL3po9Vwr1LlN1HrwBR0T4qRK4j/3Ep03zHKplPdsL6ugGz1WbLFPdOU3fzZkabyhbqo0JUAh/vbM0siXvRedfs086IbFtiO7bayF8IIUSOxK3TvJ0izR0we01HVLTMaS1Jr8ko9x11NyGEEK2g/NMYcdTWwK5k1a0qZfMyxmp2KMkMSt4H/mp/3yul7NXU3YQQQrQC40k2tT22SRojMduzyp62f7EhXz0wVq0LHPe8h7Eg3qruvs+llL9hie2oaX8hhBDeJHX0ExUApS8mOMR1JSr/tzDBKXZsyNs2NI9iNdJRL8dL+QshhOiMbJlQufnGA9gX4+yjzFmAmxvytKudBTgBE8nNh78klLmjlL8QQoiqc25C5bZ/grS3wO3Ss4jjVUwIzrQkjX9wqpS/EEKIqvNeAsV2TkoZD1G+LcCoDHV0UQI5/yflL4QQospcWpDyBPh/JSv/yzLkfZOEso4pqT2l/IUQQjjZK6FCeyKAzOElKf7zMua7e0J58zF+waX8hRBCVIoZKZTo1wPI3Rl3dK/Qx1cC5PnAFHL/JOUvhBCiSpySQZkOCiC/L+Fivbu2/H0qQF7XzfCxcriUvxBCiKqQZeQ9NmA+bslJ8T/ByuFiszAmQz5mSfkLIYSoAiMCKNfLA+ZnZGDFf02gfPXDxLHOmp8fSvkLIYQom1mBlOyXAuZpP8I4BDolYJ5ODFRPiwPOQkj5CyGESMzugUfZnwyYt0HAaynzMQ/YI4f6CuWmuKitf1L+QgghVuGAwMp/NrBxwPx1A14neSCfAQHzsBcr+zSYG6CeDpXyF0IIURbdgI8CfwCMt+mGYnAC2XOBrgFlrwe8bdO+CDgIWJKxfl4qsH2l/IUQQvybjrrfh2IM2ULyFmZJYWKKe4djtv5dXPe/JzBBeOK4ipV96Y8EpgF3pFT8/wA2CFgvU4HtgekFKv+BGLuO3gX3sazbKhfZevog53xuCqxlP5IaeTlj2l0x3iAbn70PgMkp0+wFrB9xbrbt783oCfTPUJYPMa6/5wWq982Aj+XUplHtNsi2NQnb2nVfHHMztHUS+jme8Xdt22VhK6BLQz9eiomVkobuREc8XWAHkT5lC8kizExzjXWtLsqDafZ5TfI+/S/7Pv+EfXaW1/WxN2zexyZ9bw0hzHR2/THHU2HX2AB4jOZOcX7lKfPKunt+Wff/x+3LJklepgSuj3fsB0WRlDXy/zzhjCMnYZZdjgN6BM7nwBj512ZMf39H2l9MmebpjjR/47hvRID2WAi8AtyEsVvpk6Fu3iY/nx67Rcgc57hnZ0deX8uYnwX2pXyVHRTlwVu4g5lloQ/h47sc40hzSsO1N1KMA7i5DXIvzlHWSI862tjmIemz8i7wW2Bv38YYnMMHwHLgbA/Zx9Hcun+EPf+4p6yn7fX7RZw/11NxfRi4DpYS1hiyXZR/s5fo9wLm83IPmf1yUv7LE36Q1jjNkd4tjvtOzaE9FtkPgS0CK6u8lP/rKZX/q4Hz9wpwSMB+fJiHzD1yUv7LgYNTpDnMkd6bDdf+imKU//sNcvOMPzMipn7ODSTHO4rtYPtAhy7o8xjjwkb6Ar933PeIve5fnnJq0+mXxHxVntRkFD4QuD6Hsi+1Mytl0NmUf+14JsAsQDf87DcuyFH5TyW5fUyVlH/9cZWUf+LjrkDP2/Mesh7PUfkvT/EBKOUfzSM5zDr/my6OabF9clAGWwN/xIS3vQYTWOd2q4hdXyVXY9ZNu3vKqa3PPBgzpX+N/VAYA9xmlckbmL38IVkGbAc8hwjJ9piw0Fk4AVjN47qROZZjQEAFUDbfsu+PzSuQl+UtUmcHA3/NmMYO9v0ax27Ap3Msy2jCGno3vkeLYGkF+ugf7OApJJf4KH8wxn9fyKnAm9tR9w/sVNUajmuvw6z1Jpka7bBfoKPtV1scQ4AjrTLJAyn+fD8AsgSWOsPzurWBr+ZYjr2AKzpJm2xm+/sWJefjP1qozna2A6O0JFkGy/NDdl3gvpzS7lpQW/QosN2bGbseBHw5B1m31v+xeszFf7YfAA+X9EA8aD8SINqyOYra1+d3MVa6h5ZUhoOk+CMZjlleivqA6wvsYuvQxTdJ5775EJIZX56BWRLKi1Mx/iluLqk9ltpnvqNuRFL7fT3MToEBnjMlawNP2Wdvdsr8vIqZFexIOIpfbu+ZXmDdjQcmNMlrF8xOko083rcHYGZAb08oexDGvinJc3cWxiAsD/awz+PXA6f7OGb2d6mjD64JfM6Rxt9tf2zWp2r9Jkm9TLfPbNI+WitDM4v882Pu/adV5P/ALOXWZK8PbAvsyapLXneScqfH4RQXarfeGKaeIxPe37iMMLaEMpxcESVbxTX/JFvFhtjrXXWdZivOcynadO8UcvZPKGNHjzTzWPP3+UjtidkW/EvMNGxcWR6MSc+15n9ATv0yjzX/4R71djTxu4cmpCjP1Sn6cZrYIn0SyvCZKUuy5p/k4y/qSLMc5VrzvzBw34zzZ3ODZzobYnYETbb3bdd4QRfPhH4P/LpApTHHvmDqGZgwjY83/L0X4fYm+zAa+JkG95F0SXDtc8DXAk8Jbg9sE3HOtf56XgF18yfM9GnR+EyTz8ZsxT3Rjjgfjbl+X9JvZ+zWQv35Pz3q7VZgyyYDm8ZR/GcSyO3pGGG/RLS/hxEF1Ml1duauSPp41FdI1g6cnstuYxbGRsmHKcBPMdsEv2RnCVK/gE8vsAH3AGY0/G9JxhfZeylHbWn5lvR7UJ7xmEZLgmu752HAAxHndgI+m3NZu3ko1TxIaiA3yX5UXxdz3cUp87Oshfqnb/+bBxwVc82eCeQeR/QU+Gms7POksY+dVEC9PEy0E58y2iG0MV/oPtrhODc2ZZqjso6+ZlLMWuQXae76tkvCdD7R5H9PE34dKmrU/4r0dWFf9PNI5j1tINFTys9g1vFca/tnF1DeT2F2oLQCJ2HWPaPYgmSOvnxehK3MSxiHQVFskiCt7zieiUcxTl6S3huStVjZUVtno6PA9HYjoIfDpAr1DzlX5HeB+3OuxGtjHogQ3ChdHZzzYj62knCq49yP6r6Wo2wkDi1oNHNkQR8aIRjuUZakLOnE/fn1AKPTwx0fxT+3P6cRvR12E5IZCqZlCzrPVta8ZxIWOs6tbgcnQdosqfLPczR7N37b8nxxTWEeRTrDGl+ekK4Oxm4YozGX34kfJ0ivB2Z3QDNmsvJ2q6sd6XyzoPJfhDEYrDpjcTuQ2TFFmj2sclvP/ow7epPN1XCR/EeA0eSZjnP1M1dXOq4r6uPyYOD7nfD99J+B++g/YuQNwixJvm0/8A4gv7gDK9GXfKzi3/KQfXbCNK+ISW9z8nM9WzWq6uHvLYxhSuMx1f6cF6CdG/k2/v7J+8a0s69Bmsvafy5mm1hcOQc3pJmHtf/YjO3tqttFEfWVh4e/ODemeVj7fyNhXb3jSOtyj/t3ItkOi0mO632d/ris/T+0SimubRrdGYe29u8ZI3+7FGnm4eHv4piBcNL0XgAus+8arw/gpCP/vNbg9s8hrzM9XgAn5FCWaRqse9Mf42mx8Rhgf8ZZ0l5Jcqtl12ipcbnmXaKnK9ck3nDLh7n47UR5BFin4u05Jmaku3pB+Vij4vV0dMxozScamyuQTjMXyz9LmZYva9r3+Asx192JnyfCzo4rOuQI3NP/zfgsxnnT/RibpfttP+sRSqHmwTmeI46k4Ybv9rjmV5htjCF5X/26EF7FPS3fjMOI3kI3iuZOYVyjsO8GKEd3jLFinDfNDcnf5ibEh0zcx14RlOHW11fm7pggSC7idnpsRvS671s0N7C7yZHHw8gesry24+ALnh+yvRruazdctgJTMWF7P8zQFvtjonu+RcROvS4pGzgUz7HCwCqOpzwemhoXYbwg+XAiYT1dtWtnLpqtMHYblwQa9f/E0e/eiDi3AfHeB+NYVCcnzpfBUOAX9vfVW7DNitq6V4byd63hb2JfxrdhjFNdbfc4q4aybcRlpX9FxP9n49498o0Add4bs0V7aMy1vVjhNXYp7UlcH30ZszQ9KsAMw08wnjsz47MO63tsmUL+6Jg0n0qR5q4By/RiBTtaZ43q5+tFDozhYNT9E2Pu/Zbj3jEesl1r/nMarv25R3kPxEzpVW3Nf4+YfPeMGKmG7g/Hx+QzjzX/ZZhZv7n25/t1fyfJe9z6e2/cnhVd7qqH4LZhWSdGdp+Y8tffP8yjrBdhnEC145r/LxPI3w5jwPluRpmP1SeaZvQwlzBejS7FvdfV9YJ5jOZxqV8knSOfJzHrvce16KijVfkhsJjmfrFr9iUbYtYIt3Wksy/G7/5PUo7646bvr7YzVF0jXqg7EO+EyJdvYrZGuUZP95ItCExeuBTXQqLjOLhmBifi7zd9GWY287USyt5Bdo+E36W5j5N6vka07dUvaAjb2qQ+n6S5z4U17QdlKK+kv7Gzc67n7mzirdurzpu2DL59tObTP8ky9j/s8VWMZ9K97TGEVT3ZxunOc8ngknhMgK+eWQEq/fKGNLO+DHvahslatpcr2EFb3bc/9kXyQszII8p156YxbfZ3+0E52v6sP0bbB3Wh4/44+5IkI38wdgBvZuiDZY38n8A/VofPyD+vLY55jPyzHj/xzPssRxrjbH99vEk/ftyec9V3XCCkJCP/Gg9nqJNWGPlfWOJ7vStmC+25wN886zSTDvhTgI5+SqDCfxYTynLfQOn9OEDZHpfy91L+H5HcH38PO1MQleYREfddT/5LDxsGVP4QH+Cjaso/Lr9XpVD+R+XUL6uk/Odg9sD7cFQB/fjLgZU/dvamsyr/yyv0nh9oZ3/i6nUgpLP2H58xg4vslFAIXgQuINqDVVJ+SvZp+0kIX5KO/ufgNoBpFkSkN/FrwCE4LXB642gN5z41bok5n2anQmc3BhtrP2jv9rz+nALydFYOae5Na8VpSEKVyjURY7gZ58J+cFrln1U53uYY7ZTNLEzkrSx8TDo9Vz5wnGtm7HQCxWxpPQkzXR+SBwt64WflJsxaZBRTSO6CudWYipl6faru519xu/H9DPGW8TWGYmxB8ma7lKNjFxNwe+gUq5LFffi1uGd510qr/N/LWKiq+3i+KeP9k9Vvc8U1Gm7mC/6MgvK1BvlESfsRxQX4SerEa2PMmu7wnEaTrbRt9geYmaed637uigkw9objvnvxW/46s8Cy5BHw5xHCLfdWibwGFhOAO0gW5KlGd1b4UYjUUWms/admKNBS+1VcZR4D5pPMirKemQgf0swg3YzbdWWjlfcRuON3j8XfSrd23bpAv4hrRpI+fK2Lo60SGZJzm/gE0umK2X0xDOMjI45Hgd+lzM+cFurPrh1Qh2Es7ZvRDbgBE6QnisG4nUC9jP/0c60fr40xhG3GwZh14YmB6+hqjJ3WcXQe5uWQ5rcxfiMOtccNmK2Bvjsjrov5kJ+QVvlPz1CosbSGB7y/YYzV0vAWwoc1bR0vaKKAa3+vhQlksaV9COICWPyl4e9zY0ajaRR1f0cb97Uv+jtyqK/9MPY23XJsk61jPs7Xxbhe9l3amm0/EtJyBibEdxeSra0ut33oNZJ7gcwysIniedvfogKXfQW4B7jdUQ9RPEB0eGqfd1V/x4fst3Kop+Pt87xDJ3mPHYyxK0rbR2ez6tJe4yzPCfaYgFk+e8a+C6ZhDKd72QHJjrZ+XUsGD+FeOnUyiPSWpDe0SINmceqwYwXL09md/DRz1LN7zPVZImH9kWRbPdNY+zdjG/K19g95zLf59VFAeeUhanthWYF9nnfcv5TmLnbjrNf3ytCPz3Gku4RVbVjSWvs3UvME2Bms/UMc9RySs6x/P5Np1itmkj7O9uQWUf5ZtjxNQZTBETFfz/XcSTaXzpc6zn0yRoFk4Xni19erwGQ7unu+5HxUbdnA5Qq6C82NjV2hoydh1tLTcr3j3GoYpzJ5MJP0M6udjTlNPjTy4vz6ZzKN8n+f9FP/raL8006LzEJR/cpgKMZRT41Ncft+uCyjvNExH3lJAv4ktX34NcniGRTN1RgjpUk5lT8JqwWWmTWvk3Ebhe7GqkFYTomp6yzMwL1E9e0c62Ys8f4N2sFbamMf/XNOci4Gzmv82kxD2r3srRKMJK1R4yvSw4VyD8YYanTD/13W5f8kjCtel3OP/fGPW5HmGTwTE7Izio6U59KyFPgtZutaUovuPC36OwLWedx9vmleh9svyU9YEfL2a5gp8ijFeHOgj7Uo1sPY2uTVj/+AcfFN4HYqqh/lofy/AewU8CPgXxgDy7NCVW5aC8dW+ZJLW75npY9XIrQDjHfsQ3E6JqzpQazqdKo3biOzUNb4v8YYK0Zxqme/X5xS/heJ3kO+OEZRZ2Wxlf0b4H+A9THe515KkdaiHPvf4hQy07ZVkqXQYfalHMXvMOvnrg+pGwmzrPFX3MHIzvKsn7Tt+AOit3+nfTaWBH4nLcmxjzart6cxuzs2xxgtj0mhO8fZthtExPb1tF80D5HOacNw+9KsOpvZykvKgVQz4MobmK07sxwjibwYyArL1iwfjPMw05Q+DLIPeTOZIbcv9cNsCa2Vb3mDkp3iqIfa74vJtn12YIP8DsyyVZRxZzfbB9K0Sa18swm3a2cAxkdClj7SLJ8dGEvoZoFu+mN2mzRrj4kJ2rv+vvcSDhp6YQzqGttuOWab19sYo9TGflxrg5CeRHuwwlivo4mSr5e1sR00NuZ7KekM9Fz9eBHpdk9tZEfUSdvXVT89cuqjS/CzE+uN2Sb5Kcy237Ux22771Q2ApmIMjl8kx+BWD5HO0vDoFhmxfiFl+YZVtDzjbP7eRQghRNtT9JpK1xaplzVS3jeyouVZp+4LVgghRJuT1gBvYMr7BrdIvaQt39aYvbAzKlaeYzD7X+eqywshhEij/LsT7RYyL6VaNBtnuHfDCir/h9TVhRBC1Egz7b8x6ZcLNmuReskyQ/GRupUQQojOxnqkdy24sEXKODVl+ZYRPqyrEEIIUQlezfABsGXFy9YnQ9nuV9cQQgjRWTkwg4I8suJlG5qhbLuoawghhKg6adfuRwF3p7x3+4rXSVoF/gDGW5YQQgjRaemJ8U6WdHT8VMXL9XDKUf8G6hJCCCHagWNTKMl5FS/TrBRlOlFdQQghRDvxSApluXVFy/KpFGVRMB8hhBBtRz/MFrckCvOkipbl+BTKf7C6gBBCiFYihG//6cCIhPdU1Sp+aMLrzyBd9D8hhBCiU/BMgtHypIqWYVKCMrysJhdCCNHuDKa1reMH0DnsFoQQQohCOS+B8vxyxfJ+aIK8X6CmFkIIIVbwuqcC/XnF8n2tZ761xi+EEEI0sKOnEn21Yvl+0TPfO6uJhRBCiFW5ylOR9q1Ifnt55vdqNa0QQgjRnK74eco7oiL53c8jr9PVrEIIIToDXXJKdx5wuMd1+1akHvb0uOZYdRchhBAinjtjRtOTK5LPF2LyeYuaUgghhPCjJ/BRjGLdrOQ8xq33z8UsYwghhBCdgi45pz8bOC7mmj1LroPtY84fT/UjEQohhBCVwxX5b1TJebvCkbf71HRCCCFEOvoBSyMU7Ecl5228Q/mvp6YTQggh0vN1h5LdtaQ89Xfk6UQ1mRBCCJGdv0co2gtLys+wiPyMVlMJIYQQYRgUoWzHlpSf2yLyM1BNJYQQQoTjtAiFO6CEvMxoko/T1URCCCFEeF5ronSPKTgPQ5rk4RU1jRBCCJEPn26ieO8qOA/fb5KHrdU0QgghRH6c16B43y9Y/rMN8i9QkwghhBD50zj9v1NBcvs0yJ2iphBCCNEudClZ/lca/t6/ILmNco5SVxBCCCGK43KK3/I3qk7mL9QEQgghRLF0Y+XIf3lv+etaJ2+2lS+EEEKIgjmxTvkPz1nWQXWy9lXVCyGEEOXxuFXIN+Us5wor5xZVuRBCCFEufYA5wKyc5TwPLAN6qsqFEEKI8hkIjAM2z1HGIcCWqmohhBCiWvRVFQghhBBCCCGEEAH4/xYjRi+dp4KmAAAAAElFTkSuQmCC" alt="Comercial Bandeirantes">
+    </div>
+    <div class="navbar">
+      <nav class="tabs" role="tablist">
+        <button role="tab" data-tab="geral" aria-selected="true">Resumo</button>
+        <button role="tab" data-tab="classico">Visão Padrão</button>
+        <button role="tab" data-tab="ranking">Ranking e Gaps</button>
+        <button role="tab" data-tab="fat">Faturamento</button>
+        <button role="tab" data-tab="import" class="admin-only">Administração</button>
+      </nav>
+      <div class="status">
+        <span class="upd" title="Data e hora da base de vendas carregada"><span class="dot" id="updDot"></span><span class="lbl">Base atualizada em</span> <b class="val" id="updVal">—</b></span>
+        <button class="ibtn" id="btnRefresh" title="Recarregar o painel com os dados mais recentes" aria-label="Atualizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
+        <button class="ibtn viewer-only" id="btnAdmin" title="Área do administrador" aria-label="Área do administrador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+        <button class="ibtn admin-only" id="btnLogout" title="Sair do modo administrador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Sair</span></button>
+        <button class="ibtn" id="btnTheme" title="Alternar tema claro/escuro" aria-label="Alternar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="gfilter">
+    <span class="lbl">Gerência</span>
+    <div class="dd" id="gerDD">
+      <button class="btn" id="gerBtn" aria-haspopup="true" aria-expanded="false"><span id="gerBtnTxt">Todas as gerências</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="dd-menu card" id="gerMenu" hidden>
+        <div class="dd-actions"><button class="btn" id="gerAll">Marcar todas</button><button class="btn" id="gerNone">Desmarcar todas</button></div>
+        <div class="dd-list" id="gerList"></div>
+        <div class="dd-hint">Os filtros valem para todas as abas e para o Excel.</div>
+      </div>
+    </div>
+    <span class="gnote" id="gerNote"></span>
+    <button class="btn" id="gerClear" hidden>Limpar filtro</button>
+    <span class="lbl fat-only" style="margin-left:8px">Período</span>
+    <div class="seg fat-only" id="fatPer">
+      <button data-v="mes" aria-pressed="true">MTD</button>
+      <button data-v="hoje" aria-pressed="false">Hoje (online)</button>
+    </div>
+  </div>
+  <div class="banner" id="banner"></div>
+
+  <!-- VISÃO GERAL -->
+  <section class="view active" id="v-geral">
+    <div class="grid kpis" id="kpis"></div>
+    <div class="grid mt">
+      <div class="card">
+        <div class="card-h">
+          <div>
+            <h2>Matriz de atingimento</h2>
+            <div class="hint">Gerência × categoria. Passe o mouse numa célula para ver os números.</div>
+          </div>
+        </div>
+        <div class="card-b">
+          <div style="overflow-x:auto"><table class="heat" id="heat"></table></div>
+          <div class="legend mt" id="heatLegend"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLÁSSICO -->
+  <section class="view" id="v-classico">
+    <div class="filters">
+      <span class="lbl">Categoria</span>
+      <div class="seg" id="classicCat"></div>
+      <span style="flex:1"></span>
+      <button class="btn" id="btnCsvClassic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Exportar Excel
+      </button>
+    </div>
+    <div class="tbl-wrap" style="max-height:calc(100vh - 220px)"><table class="t" id="classic"></table></div>
+    <div class="legend mt">
+      <span class="it"><span class="chip good">✓ ≥ 100%</span></span>
+      <span class="it"><span class="chip warn">! 95–99,9%</span></span>
+      <span class="it"><span class="chip bad">✕ &lt; 95%</span></span>
+      <span class="it">REAL+V.D. = Volume D-1 + Volume Online · META DIA = meta recuperável rota hoje · PEDIDOS = Volume Online · DIF. = PEDIDOS − META DIA · REAL x NEG = REAL+V.D. − NEG</span>
+    </div>
+  </section>
+
+  <!-- RANKING -->
+  <section class="view" id="v-ranking">
+    <div class="filters">
+      <span class="lbl">Categoria</span>
+      <div class="seg" id="rankCat"></div>
+    </div>
+    <div class="grid two">
+      <div class="card">
+        <div class="card-h"><div><h2 id="rankTitle">Ranking</h2><div class="hint" id="rankHint"></div></div></div>
+        <div class="card-b"><div id="rankChart"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><div><h2 id="gapTitle">Falta para bater</h2><div class="hint" id="gapHint"></div></div></div>
+        <div class="card-b"><div class="gaps" id="gapList"></div></div>
+      </div>
+    </div>
+    <div class="card mt">
+      <div class="card-h"><div><h2 id="actTitle">Onde agir</h2><div class="hint">Combinações gerência × categoria abaixo do NEG, do menor % para o maior</div></div></div>
+      <div class="card-b"><div class="tbl-wrap"><table class="t simple" id="actTable"></table></div></div>
+    </div>
+  </section>
+
+  <!-- FATURAMENTO -->
+  <section class="view" id="v-fat">
+    <div class="grid kpis" id="fatKpis"></div>
+    <div class="card mt" id="fatMetaCard">
+      <div class="card-h">
+        <div><h2>Meta de Faturamento</h2><div class="hint" id="fatMetaHint"></div></div>
+      </div>
+      <div class="card-b"><div class="tbl-wrap"><table class="t simple" id="fatMetaTable"></table></div></div>
+    </div>
+    <div class="card mt">
+      <div class="card-h">
+        <div><h2>Faturamento por gerência e Categoria</h2><div class="hint" id="fatHint">MTD, ordenado pelo total</div></div>
+        <div class="seg" id="fatMode">
+          <button data-v="abs" aria-pressed="true">R$</button>
+          <button data-v="mix" aria-pressed="false">Mix %</button>
+        </div>
+      </div>
+      <div class="card-b">
+        <div class="legend" id="fatLegend" style="margin-bottom:10px"></div>
+        <div id="fatChart"></div>
+      </div>
+    </div>
+    <div class="card mt">
+      <div class="card-h"><div><h2>Tabela de faturamento</h2><div class="hint">R$ por gerência e categoria</div></div>
+        <button class="btn" id="btnCsvFat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Exportar Excel</button>
+      </div>
+      <div class="card-b"><div class="tbl-wrap"><table class="t simple" id="fatTable"></table></div></div>
+    </div>
+  </section>
+
+  <!-- IMPORTAR -->
+  <section class="view" id="v-import">
+    <div class="grid two">
+      <div class="card">
+        <div class="card-h"><div><h2>1 · Importar base</h2><div class="hint">Um único campo: flash AM_FAT_BND_ANALISE_META ou metas do mês (Meta NEG / Neg Fat)</div></div></div>
+        <div class="card-b">
+          <label class="drop" id="dropBase">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 21h14"/></svg>
+            <b>Arraste o arquivo aqui ou clique para escolher</b>
+            <span>.xlsx, .xls ou .csv — o painel reconhece sozinho o que tem no arquivo</span>
+            <input type="file" id="fileBase" accept=".xlsx,.xls,.csv,.txt" hidden>
+          </label>
+          <div class="msg" id="msgBase"></div>
+          <dl class="info" id="infoBase"></dl>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><div><h2>O que o painel lê do flash</h2><div class="hint">A cada 10 minutos: só volume e faturamento</div></div></div>
+        <div class="card-b">
+          <div class="tbl-wrap"><table class="t simple">
+            <thead><tr class="h"><th>Coluna na base</th><th>Vira no painel</th></tr></thead>
+            <tbody>
+              <tr><td>Gerência Comercial Atual</td><td>GC (Gc. An → GC. AN)</td></tr>
+              <tr><td>Agrupador Produto</td><td>Categoria (obrigatória)</td></tr>
+              <tr><td>Volume D-1</td><td>Realizado até ontem</td></tr>
+              <tr><td>Volume Online</td><td>PEDIDOS do dia</td></tr>
+              <tr><td><i>Volume D-1 + Volume Online</i></td><td>REAL+V.D.</td></tr>
+              <tr><td>Meta NEG</td><td>NEG</td></tr>
+              <tr><td>Meta dia 1</td><td>META DIA (meta recuperável rota hoje)</td></tr>
+              <tr><td>Valor Faturado D-1</td><td>Faturamento até ontem</td></tr>
+              <tr><td>Valor Faturado Online</td><td>Faturamento de hoje (filtro “Hoje”)</td></tr>
+              <tr><td><i>Valor Faturado D-1 + Online</i></td><td>Faturamento MTD</td></tr>
+            </tbody>
+          </table></div>
+          <p style="font-size:12.5px;color:var(--ink-2);margin:12px 0 0"><b>Metas do mês</b>: Meta NEG, Meta Dia e Neg Fat. A Meta NEG e a Meta Dia vêm no flash. O Neg Fat (meta de faturamento) fica salvo no painel e só muda quando você importar o arquivo do mês, no mesmo campo (ex.: <i>Neg Fat Dez26.xlsx</i>, gerências nas linhas e categorias nas colunas).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid two mt">
+      <div class="card">
+        <div class="card-h"><div><h2>2 · Publicar para todos</h2><div class="hint">O que você importa acima fica só no seu navegador até ser publicado</div></div></div>
+        <div class="card-b">
+          <p style="font-size:13px;color:var(--ink-2);margin:0 0 12px">Publicar grava <code>dados_neg_vendas.js</code> e <code>dados_neg_metas.js</code> na pasta do painel. Todo mundo que abre o HTML daquela pasta passa a ver os dados novos em até 10 min. No Chrome/Edge, na primeira vez, escolha a pasta onde está o HTML; nos outros navegadores o arquivo é baixado para você salvar lá.</p>
+          <div class="row-actions" style="margin-top:0">
+            <button class="btn primary" id="btnPub">Publicar para todos</button>
+          </div>
+          <div class="msg" id="msgPub"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><div><h2>Trocar senha do administrador</h2><div class="hint">Gera a linha para colar no HTML</div></div></div>
+        <div class="card-b">
+          <div class="pwd-row"><input type="password" id="novaSenha" placeholder="Nova senha" autocomplete="new-password"><input type="password" id="novaSenha2" placeholder="Repita a nova senha" autocomplete="new-password"><button class="btn" id="btnGerarSenha">Gerar</button></div>
+          <div class="msg" id="msgSenha"></div>
+        </div>
+      </div>
+    </div>
+    <div class="grid two mt">
+      <div class="card">
+        <div class="card-h"><div><h2>Atualização automática pelo robô</h2><div class="hint">O painel relê a base sozinho a cada 10 minutos</div></div></div>
+        <div class="card-b">
+          <ol class="steps">
+            <li><b>Pasta compartilhada (recomendado):</b> deixe este HTML numa pasta de rede. A cada 10 min o robô grava na mesma pasta o arquivo <code>dados_neg_vendas.js</code> (e, no início do mês, <code>dados_neg_metas.js</code>). O painel lê esses arquivos sozinho, mesmo aberto direto da pasta.</li>
+            <li><b>Servidor web / intranet:</b> se o HTML estiver publicado num servidor, o robô também pode só gravar <code>dados_neg_vendas.csv</code> ao lado dele.</li>
+            <li><b>Upload pela tela:</b> o robô abre este painel e envia a base (mesmo layout do AM_FAT_BND_ANALISE_META) no campo “Importar base” (ex.: Power Automate / Selenium). Fica salvo no navegador daquela máquina.</li>
+          </ol>
+          <p style="font-size:12.5px;color:var(--ink-2);margin:12px 0 0">Formato do <code>dados_neg_vendas.js</code>:</p>
+<pre id="jsExample">window.__BASE_NEG_VENDAS__ = {
+  "atualizado": "2026-09-28 16:20",
+  "linhas": [
+    {"GERENCIA":"GC. AN","CATEGORIA":"REFRIGERANTES","VOLUME":237785.62,"PEDIDOS_DIA":15164.11,"FATURAMENTO":1801002.13},
+    {"GERENCIA":"GC. AN","CATEGORIA":"CERVEJAS","VOLUME":2501.26,"PEDIDOS_DIA":34.83,"FATURAMENTO":83470.62}
+  ]
+};</pre>
+          <div class="row-actions"><button class="btn" id="btnModeloJs">Baixar exemplo dados_neg_vendas.js</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><div><h2>Histórico de importações</h2><div class="hint">Neste navegador</div></div>
+          <button class="btn" id="btnReset" title="Apaga as bases importadas neste navegador e volta aos dados de exemplo">Limpar dados importados</button>
+        </div>
+        <div class="card-b"><div class="log" id="log"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot" id="foot"></div>
+</main>
+<div class="modal" id="loginModal" hidden>
+  <div class="modal-card card" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <h2 id="loginTitle">Área do administrador</h2>
+    <p class="hint">Entre para importar metas e bases e publicar os dados para todos.</p>
+    <form id="loginForm">
+      <input type="password" id="pwd" placeholder="Senha" autocomplete="current-password">
+      <div class="msg" id="loginMsg"></div>
+      <div class="row-actions" style="justify-content:flex-end"><button type="button" class="btn" id="loginCancel">Cancelar</button><button type="submit" class="btn primary">Entrar</button></div>
+    </form>
+  </div>
+</div>
+<div id="tip" role="tooltip"></div>
+<script>
+(function(){
+'use strict';
+
+/* ============ CONFIGURAÇÃO ============ */
+const EMBED = {"at":1796318825001,"fonte":"AM_FAT_BND_ANALISE_META.xlsx","temFat":true,"temFatHoje":true,"vendas":[["AN","REF",14987.410940768,3614.769734949,489530.45259999996,105725.84],["AN","CER",45.061799997,5.101199997,48024.46,6916.24],["AN","AGU",19281.275999999998,6460.414,65976.35,20213.7],["AN","STI",2235.279949974,384.746809993,144782.9015,22814.22],["AN","DES",983.6434999999999,46.353,45855.96,2066.68],["AP","REF",21117.285080732,5592.673700951,653840.2201,159816.56],["AP","CER",206.44991999799998,11.32842,156287.72999999998,13747.68],["AP","AGU",21426.836000000003,2691.418,71704.91,9215.28],["AP","STI",6957.559469983999,785.989499996,573225.1673,66225.9601],["AP","DES",622.372259998,138.246629999,18719.51,4099.38],["AT","REF",14183.287979997,2908.5508,538588.1584,118985.76],["AT","CER",3265.416,3265.416,3024192.443,3024192.443],["AT","AGU",9240,0,30861.6,0],["AT","STI",2399.04,319.872,238464,31795.2],["AT","DES",21.03,2.648,947.26,114.95],["DI","REF",2362.202295957,1122.393695976,87268.7195,45581.64],["DI","CER",3.29736,2.92788,2770.1000000000004,2424.86],["DI","AGU",3050.929,2227.851,10353.42,7495.5],["DI","STI",410.171599989,292.760199993,22838.3577,15513.18],["DI","DES",80.539,65.678,3274.47,2809.37],["G1","REF",16377.599835796002,4214.09294295,521778.8128,123955.96],["G1","CER",34.675559995,6.915599998,41098.7,8446.88],["G1","AGU",8603.9,2499.092,29562.850000000002,8224.02],["G1","STI",2718.041299993,750.3882,217454.1236,61790.16],["G1","DES",2577.835259998,277.355129999,119485.81,12718.7],["G2","REF",24042.950465764,4878.547124955,748456.1273,149361.64],["G2","CER",50.136959998,2.8935,60853.100000000006,3564.16],["G2","AGU",25570.985,3173.858,83306.33,9797.7],["G2","STI",4793.721069994,429.6838,371985.756,34446.06],["G2","DES",4866.548629998,301.9925,223685.3804,13327.6004],["G3","REF",19241.744821838998,4304.222892956,673942.375,150380.56],["G3","CER",18.559379995,2.2599,22229.57,3050.76],["G3","AGU",16419.143,3785.085,52621.990000000005,12066.3],["G3","STI",1307.1888999940002,311.7028,105158.2334,26736.12],["G3","DES",460.12350000000004,281.9775,24223.84,14904.16],["GU","REF",10226.991101913,8401.871809936,321842.7404,253733.4],["GU","CER",18.219540000000002,15.81174,14567.060000000001,12700.52],["GU","AGU",5169.143,3606.204,19116.78,13199.52],["GU","STI",841.946799981,642.366099982,53533.98879999999,36565.2],["GU","DES",258.6865,210.8055,11234.43,9310.87],["IT","REF",4623.693167931,1852.105083978,167214.56650000002,61601.9605],["IT","CER",149.465079978,87.590679991,173190.468,94969.228],["IT","AGU",3322.467,2004.51,12883.27,7644.9],["IT","STI",962.7027699829999,445.544299993,62283.5138,28903.02],["IT","DES",236.888519996,81.294259998,10330.2,2886.75],["MO","REF",6141.205107941,1839.872890972,206905.0889,60679.1401],["MO","CER",118.96839998300001,71.051899996,141660.4101,78322.4001],["MO","AGU",6030.635,4045.05,23224.34,14890.86],["MO","STI",920.37849999,262.562799995,60273.284,17701.8],["MO","DES",198.18099999999998,49.7515,9138.41,2336.55],["PA","REF",25370.867064795002,6362.876264922,793435.329,228262.38],["PA","CER",71.77056,61.07928,53380.659999999996,44068.56],["PA","AGU",23238.338000000003,8866.058,81442.8,28135.38],["PA","STI",2595.199269969,1063.846899986,167318.008,72306.06],["PA","DES",415.22950000000003,229.178,16868.92,8655.57],["PO","REF",5707.195095917,2218.813816968,199964.0946,74460.84],["PO","CER",196.316499989,151.683599997,234622.25,172679.5],["PO","AGU",4900.609,2544.184,17997.59,8354.52],["PO","STI",1187.2277999829998,418.617199994,87802.61260000001,32340.06],["PO","DES",107.67250000000001,29.1205,5322.360000000001,1330.92],["RI","REF",17407.557448877,2047.832409964,512027.3936,64693.44],["RI","CER",114.465399984,52.664619998,136399.61,53819.78],["RI","AGU",3829.7430000000004,2379.347,15234.11,7666.74],["RI","STI",1392.545169994,488.704969998,95003.6557,32102.7],["RI","DES",402.89025999800003,137.0395,19259.94,6667.03],["RV","REF",7131.55881588,2553.705198947,241911.25,88157.78],["RV","CER",175.867499985,42.913799993,183880.79009999998,48451.6801],["RV","AGU",449.30000000000007,307.994,3752.96,2115.42],["RV","STI",2130.88159997,548.287699988,155174.4528,35760.3601],["RV","DES",201.4385,91.717,8244.64,3537.43],["SL","REF",6079.741726912,1703.502595975,217325.7037,57226.32],["SL","CER",71.71319998,11.225599996,87885.67000000001,14332.71],["SL","AGU",5300.198,2580.865,18684.22,8947.98],["SL","STI",1006.9465699970001,167.498,79723.9345,14543.22],["SL","DES",162.8225,49.786,7466.3,2160.92],["UR","REF",7609.848177897,3315.071343951,238332.811,104011.26],["UR","CER",114.98085997700001,74.337399993,133530.18,81426.64],["UR","AGU",4604.157,3208.17,15101.1,10192.26],["UR","STI",1190.206599976,566.599699988,75234.09539999999,33674.46],["UR","DES",278.613,123.2695,13108.76,5590.16]],"metas":[["AN","REF",372000,10409.53075343518],["AN","CER",4846.1003614,66.48997938199332],["AN","AGU",472000,7741.419471086578],["AN","STI",48282.70915506144,1050.840679936772],["AN","DES",59072.47274427507,3480.133780414784],["AP","REF",365000,9909.666126192582],["AP","CER",3503,51.35246532026478],["AP","AGU",380600,6361.79509117987],["AP","STI",36543.88203173732,659.7794335374277],["AP","DES",13624.66132096688,778.5529685007459],["AT","REF",2710000,75113.2439460032],["AT","CER",15850.71060950389,335.184773371386],["AT","AGU",601100,8187.998839781052],["AT","STI",44953.04984474374,896.6273608532638],["AT","DES",18328.33783811416,1064.977891494642],["DI","REF",60000,1673.813088482742],["DI","CER",139.95974,2.439364996812532],["DI","AGU",48100,876.2369312909099],["DI","STI",8585.859903294859,182.3284087182628],["DI","DES",1284.104293353903,74.77132233992371],["G1","REF",600000,16298.19937059131],["G1","CER",7227.841174246752,102.6832910905121],["G1","AGU",467399.9999999999,7996.992158523437],["G1","STI",40137.60414177753,848.0315723965888],["G1","DES",8404.56207030541,367.6266095792289],["G2","REF",560000,15105.895345325],["G2","CER",5262.693434000003,77.82958290923378],["G2","AGU",555500,7986.668275200461],["G2","STI",45963.62526153214,904.6819911071002],["G2","DES",11762.58027623995,426.7729013413123],["G3","REF",215000,5829.921154874085],["G3","CER",1052.8247558,14.62925824463448],["G3","AGU",235800,3841.745654330623],["G3","STI",17398.5857581294,356.0536877987516],["G3","DES",3603.133999945956,204.5831955083453],["GU","REF",185000,5589.69254513141],["GU","CER",539.3995682,7.742723663071912],["GU","AGU",181700,3150.295100875581],["GU","STI",25748.7590973043,573.8480407924176],["GU","DES",3901.47171513925,229.5742500551155],["IT","REF",216000,6325.328024430042],["IT","CER",6933.262331599999,102.3107782840894],["IT","AGU",97700,1706.188455935808],["IT","STI",25408.65792405503,517.524345891863],["IT","DES",3697.503500170044,220.0590528041005],["MO","REF",214000,6028.64164616617],["MO","CER",8976.939562,127.9391735400955],["MO","AGU",142100,2510.659021091559],["MO","STI",23598.82089560791,519.3130478781419],["MO","DES",3725.501257386443,212.3602209879095],["PA","REF",560000,15638.96056354518],["PA","CER",3320.1401482,46.74896578006398],["PA","AGU",370000,6204.063881345879],["PA","STI",48887.56317829501,1014.045115789038],["PA","DES",9350.666029348262,537.7994089796648],["PO","REF",146000,3815.432823825726],["PO","CER",3063.5324526,45.73258790409802],["PO","AGU",107600,1875.327185689741],["PO","STI",12732.57734948271,264.67319045302],["PO","DES",2928.820288351948,171.9160282929912],["RI","REF",280000,7852.208616728599],["RI","CER",4790.793884599999,71.35940015733463],["RI","AGU",227800,3944.347130163158],["RI","STI",28490.55593873416,632.7594035108925],["RI","DES",5685.913972820626,324.3462861822354],["RV","REF",400000,11116.55863708902],["RV","CER",6115.348664399999,86.0122418033615],["RV","AGU",279200,4631.919704918675],["RV","STI",40325.75031170671,873.6447692854341],["RV","DES",5501.3576855453,321.9299678569022],["SL","REF",170000,4510.032642150002],["SL","CER",3750.010957,57.57162878433014],["SL","AGU",199300,3655.64763034699],["SL","STI",21819.75355986036,450.8951964475607],["SL","DES",3200.267398324018,187.0862495525601],["UR","REF",137000,3857.962154966766],["UR","CER",6627.450719722078,97.15883978603685],["UR","AGU",134100,2151.403276817444],["UR","STI",21123.24564867737,474.9871250552449],["UR","DES",3528.63560971278,201.1461116727779]],"negFatBand":{"mes":"2026-11","REF":182458925,"CER":62863543,"AGU":10892612,"STI":23207990,"DES":4755314},"negFonte":"Meta NEG dez/26 (AM_FAT_BND_ANALISE_META)","metasAt":1796318825000,"metaDiaEm":1796318825000,"robo":"20261203_142709"};
+const CATS = [
+  {k:'REF', n:'Refrigerantes', s:'Refri',  full:'REFRIGERANTES', v:'--c1'},
+  {k:'CER', n:'Cervejas',      s:'Cerv.',  full:'CERVEJAS',      v:'--c2'},
+  {k:'AGU', n:'Água mineral',  s:'Água',   full:'AGUA MINERAL',  v:'--c3'},
+  {k:'STI', n:'Still',         s:'Still',  full:'STILL',         v:'--c4'},
+  {k:'DES', n:'Dest+Art+Cnd',  s:'Dest.',  full:'DEST+ART+CND',  v:'--c5'}
+];
+const CATK = CATS.map(c => c.k);
+const CAT = Object.fromEntries(CATS.map(c => [c.k, c]));
+const REFRESH_MS = 10 * 60 * 1000;   // releitura automática: 10 minutos
+const TH_WARN = 0.95;                // abaixo disso = vermelho; entre 95% e 100% = atenção
+const STALE_WARN_MIN = 15, STALE_BAD_MIN = 30;
+const LS = {vendas:'wfneg.vendas.v1', metas:'wfneg.metas.v1', log:'wfneg.log.v1', ui:'wfneg.ui.v1', theme:'wfneg.theme'};
+const SKIP_GER = new Set(['BAND','TOTAL','TOTAIS','SOMA','TOTALGERAL','GERAL','']);
+
+/* ============ UTILIDADES ============ */
+const $ = s => document.querySelector(s);
+const store = {
+  get(k){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); return true; }catch(e){ return false; } },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){} }
+};
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf0 = new Intl.NumberFormat('pt-BR', {maximumFractionDigits:0});
+const nf1 = new Intl.NumberFormat('pt-BR', {minimumFractionDigits:1, maximumFractionDigits:1});
+const brl0 = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL', maximumFractionDigits:0});
+const fInt = v => v == null || !isFinite(v) ? '—' : nf0.format(Math.round(v) === 0 ? 0 : v);
+const fPct = v => v == null || !isFinite(v) ? '—' : nf1.format(v * 100) + '%';
+const fBRL = v => v == null || !isFinite(v) ? '—' : brl0.format(v);
+function fBRLc(v){
+  if (v == null || !isFinite(v)) return '—';
+  const a = Math.abs(v);
+  if (a >= 1e6) return 'R$ ' + nf1.format(v / 1e6) + ' mi';
+  if (a >= 1e3) return 'R$ ' + nf0.format(v / 1e3) + ' mil';
+  return brl0.format(v);
+}
+function fCompact(v){
+  if (v == null || !isFinite(v)) return '—';
+  const a = Math.abs(v);
+  if (a >= 1e6) return nf1.format(v / 1e6) + ' mi';
+  if (a >= 1e4) return nf0.format(v / 1e3) + ' mil';
+  return nf0.format(v);
+}
+const pad = n => String(n).padStart(2, '0');
+const fDateTime = t => { const d = new Date(t); return `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const fTime = t => { const d = new Date(t); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+function status(p){ if (p == null || !isFinite(p)) return 'na'; if (p >= 1) return 'good'; if (p >= TH_WARN) return 'warn'; return 'bad'; }
+const ST_ICON = {good:'✓', warn:'!', bad:'✕', na:'–'};
+const ST_TXT  = {good:'Atingido', warn:'Atenção', bad:'Abaixo', na:'Sem meta'};
+const chip = (p, txt) => { const s = status(p); return `<span class="chip ${s}">${ST_ICON[s]} ${esc(txt || ST_TXT[s])}</span>`; };
+const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function lum(hex){
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return 1;
+  const n = parseInt(m[1], 16); const c = [(n>>16)&255, (n>>8)&255, n&255].map(x => { x /= 255; return x <= .03928 ? x/12.92 : Math.pow((x+.055)/1.055, 2.4); });
+  return .2126*c[0] + .7152*c[1] + .0722*c[2];
+}
+const inkOn = hex => lum(hex) > .28 ? '#0b0b0b' : '#ffffff';
+function download(name, text, mime){
+  const blob = new Blob([text], {type: mime || 'text/plain;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+const csvNum = v => v == null || !isFinite(v) ? '' : String(Math.round(v * 100) / 100).replace('.', ',');
+
+/* ============ NORMALIZAÇÃO ============ */
+const keyP = h => (String(h == null ? '' : h).includes('%') ? 'PCT' : '') + keyH(h);
+const keyH = h => String(h == null ? '' : h).toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Z0-9]/g, '');
+function normGer(v){
+  let s = String(v == null ? '' : v).toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
+  s = s.replace(/^GERENCIA\s*(COMERCIAL)?\s*/, '').replace(/^G\.?\s*C\.?\s*[-:]?\s*/, '');
+  return s.replace(/[^A-Z0-9]/g, '');
+}
+const gerLabel = g => 'GC. ' + g;
+function normCat(v){
+  const s = keyH(v);
+  if (!s) return null;
+  if (/REFRI/.test(s)) return 'REF';
+  if (/CERV/.test(s)) return 'CER';
+  if (/AGUA|MINERAL/.test(s)) return 'AGU';
+  if (/STILL/.test(s)) return 'STI';
+  if (/DEST|ART|CND/.test(s)) return 'DES';
+  return null;
+}
+function num(v, br){
+  if (v == null || v === '') return null;
+  if (typeof v === 'number') return isFinite(v) ? v : null;
+  let s = String(v).trim().replace(/R\$|\s|%/g, '');
+  if (!s) return null;
+  let neg = false;
+  if (/^\(.*\)$/.test(s)) { neg = true; s = s.slice(1, -1); }
+  const lc = s.lastIndexOf(','), ld = s.lastIndexOf('.');
+  if (lc >= 0 && ld >= 0) { s = lc > ld ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, ''); }
+  else if (lc >= 0) { s = (s.match(/,/g).length > 1) ? s.replace(/,/g, '') : s.replace(',', '.'); }
+  else if (ld >= 0 && (s.match(/\./g).length > 1 || (br && /^-?\d{1,3}(\.\d{3})+$/.test(s)))) { s = s.replace(/\./g, ''); }
+  const n = parseFloat(s);
+  return isFinite(n) ? (neg ? -n : n) : null;
+}
+function parseDate(v){
+  if (v == null || v === '') return null;
+  if (v instanceof Date) return isNaN(v) ? null : v.getTime();
+  if (typeof v === 'number') {
+    if (v > 1e11) return v;                       // epoch ms
+    if (v > 20000 && v < 80000) { const d = new Date(Math.round((v - 25569) * 864e5)); return d.getTime() + d.getTimezoneOffset() * 60000; }
+    return null;
+  }
+  const s = String(v).trim();
+  let m = /^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})(?:[ T,]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/.exec(s);
+  if (m) { let y = +m[3]; if (y < 100) y += 2000; return new Date(y, +m[2]-1, +m[1], +(m[4]||0), +(m[5]||0), +(m[6]||0)).getTime(); }
+  m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2})(?::(\d{2}))?)?/.exec(s);
+  if (m) return new Date(+m[1], +m[2]-1, +m[3], +(m[4]||0), +(m[5]||0), +(m[6]||0)).getTime();
+  const t = Date.parse(s); return isNaN(t) ? null : t;
+}
+/* Reconhece o nome da coluna (funciona com CSV simples e com exportação do Power BI, cabeçalho em 2 linhas) */
+function classify(h){
+  if (!h || h.startsWith('PCT')) return null;
+  if (/GERENCIA/.test(h) || ['GC','GER','GERENTE'].includes(h)) return 'ger';
+  if (/CATEGORIA|AGRUPADOR|FAMILIA/.test(h) || h === 'CAT') return 'cat';
+  if (/TENDX|XNEG|XBD|XAA|XANO/.test(h)) return null;          // colunas de % (o painel calcula)
+  if (/ANOANTERIOR|FATAA/.test(h)) return 'fatAA';
+  if (/METABD|BDFAT/.test(h)) return 'metaBD';
+  if (/NEGFAT|METAFAT/.test(h)) return 'negFat';                 // meta de faturamento (R$)
+  if (/TENDFAT|TENDENCIA/.test(h)) return 'tendFat';
+  if (/METADIA/.test(h)) return 'metaDia';
+  if (/COMPROMISSO/.test(h) || h === 'COMP' || h === 'COMPR') return null;   // painel NEG: essa coluna é ignorada
+  if (/NEG/.test(h) || h === 'META') return 'neg';
+  if (/FATURAMENTO|FATURADO|RECEITA|VALOR/.test(h)) return /WFONLINE|ONLINE|HOJE/.test(h) ? 'fatHoje' : /REALIZADO|D1|ONTEM/.test(h) ? 'fatReal' : 'fat';
+  if (/WFONLINE|ONLINE|PEDIDO|VOLUMEDIA|VENDADIA/.test(h) || h === 'VD') return 'ped';     // Volume Online = pedidos do dia
+  if (/REALIZADO|D1$|D1[^0-9]|ONTEM/.test(h)) return 'real';                              // Volume D-1 = realizado até ontem
+  if (/VOLUME|^VOL|REALVD|^REAL$/.test(h)) return 'vol';
+  if (/DATA|ATUALIZ|HORA/.test(h)) return 'dt';
+  return null;
+}
+function mapHeader(rows){
+  for (let i = 0; i < Math.min(rows.length, 20); i++) {
+    const row = rows[i] || [], n = Math.max(0, ...rows.slice(Math.max(0, i - 3), i + 1).map(r => (r || []).length));
+    const idx = {};
+    for (let j = 0; j < n; j++) {
+      let v = row[j];
+      for (let k = i - 1; (v == null || v === '') && k >= Math.max(0, i - 3); k--) v = (rows[k] || [])[j];
+      const f = classify(keyP(v)); if (f && idx[f] == null) idx[f] = j;
+    }
+    if (idx.ger != null && idx.cat != null) return {i, idx};
+  }
+  return null;
+}
+function parseCSV(text){
+  text = text.replace(/^﻿/, '');
+  const first = text.split(/\r?\n/)[0] || '';
+  const delim = [';', '\t', ','].map(d => [d, first.split(d).length]).sort((a, b) => b[1] - a[1])[0][0];
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i+1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === delim) { row.push(cur); cur = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i+1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+    else cur += ch;
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  const out = rows.map(r => r.map(c => c.trim()));
+  out.br = delim === ';';   // CSV com ';' = padrão brasileiro (1.234,56)
+  return out;
+}
+
+/* ============ CONSTRUÇÃO DAS BASES ============ */
+const META_FIELDS = ['neg', 'metaDia', 'negFat', 'fatAA', 'metaBD', 'tendFat'];
+/* Um único leitor: devolve a parte de vendas (volume, pedidos, faturamento) e/ou a parte de metas (NEG, meta dia, Neg Fat) */
+function buildBase(rows){
+  const h = mapHeader(rows);
+  if (!h) throw new Error('Não encontrei as colunas de gerência e categoria no arquivo.');
+  const {idx} = h; const br = !!rows.br; const N = v => num(v, br);
+  const hasV = idx.vol != null || idx.real != null;
+  // Meta Dia: não vem no flash; quando vier num arquivo de metas, é lida normalmente
+  const hasM = META_FIELDS.some(f => idx[f] != null);
+  if (!hasV && !hasM) throw new Error('Não encontrei colunas de volume, Meta NEG, Meta Dia ou Neg Fat.');
+  const V = {}, M = {}, catsDesc = new Set(); let n = 0, dtMax = null;
+  for (const r of rows.slice(h.i + 1)) {
+    if (!r || r.every(v => v == null || v === '')) continue;
+    const g = normGer(r[idx.ger]); if (SKIP_GER.has(g)) continue;
+    const c = normCat(r[idx.cat]); if (!c) { if (r[idx.cat] != null && r[idx.cat] !== '') catsDesc.add(String(r[idx.cat])); continue; }
+    if (hasV) {
+      const o = ((V[g] = V[g] || {})[c] = V[g][c] || {vol:0, ped:0, fat:0, fh:0});
+      const ped = idx.ped != null ? (N(r[idx.ped]) || 0) : 0;
+      if (idx.vol != null) o.vol += N(r[idx.vol]) || 0;          // já é REAL + V.D.
+      else o.vol += (N(r[idx.real]) || 0) + ped;                 // realizado + WF Online (pedidos do dia)
+      o.ped += ped;
+      const fh = idx.fatHoje != null ? (N(r[idx.fatHoje]) || 0) : 0;
+      if (idx.fat != null) o.fat += N(r[idx.fat]) || 0;                                        // já é o total do mês
+      else if (idx.fatReal != null || idx.fatHoje != null) o.fat += (idx.fatReal != null ? (N(r[idx.fatReal]) || 0) : 0) + fh;   // D-1 + hoje
+      o.fh += fh;
+    }
+    if (hasM) {
+      const o = ((M[g] = M[g] || {})[c] = M[g][c] || {});
+      for (const f of META_FIELDS) if (idx[f] != null) { const v = N(r[idx[f]]); if (v != null) o[f] = (o[f] || 0) + v; }
+    }
+    if (idx.dt != null) { const t = parseDate(r[idx.dt]); if (t && (!dtMax || t > dtMax)) dtMax = t; }
+    n++;
+  }
+  if (!n) throw new Error('Nenhuma linha válida foi encontrada.');
+  const avisos = [];
+  if (catsDesc.size) avisos.push('Categorias ignoradas (não reconhecidas): ' + [...catsDesc].slice(0, 6).join(', '));
+  const temFat = idx.fat != null || idx.fatReal != null || idx.fatHoje != null;
+  if (hasV && !temFat) avisos.push('A base não traz faturamento (R$) — a aba Faturamento fica sem valores até vir uma base com faturamento.');
+  if (hasV && temFat && idx.fatHoje == null) avisos.push('Sem faturamento de hoje (WF Online) — o filtro “Hoje” da aba Faturamento fica indisponível.');
+  if (hasV && idx.ped == null) avisos.push('Sem pedidos do dia (WF Online) — PEDIDOS e DIF. ficam sem valor.');
+
+  return {
+    vendas: hasV ? {d: V, temPedidos: idx.ped != null, temFat, temFatHoje: idx.fatHoje != null} : null,
+    metas: hasM ? {d: M, campos: Object.fromEntries(META_FIELDS.map(f => [f, idx[f] != null]))} : null,
+    linhas: n, dtMax, avisos, idx
+  };
+}
+function buildVendas(rows){ const b = buildBase(rows); if (!b.vendas) throw new Error('O arquivo não tem colunas de volume.'); return Object.assign(b.vendas, {linhas: b.linhas, dtMax: b.dtMax, avisos: b.avisos}); }
+function buildMetas(rows){ const b = buildBase(rows); if (!b.metas) throw new Error('O arquivo não tem Meta NEG, Meta Dia ou Neg Fat.'); return Object.assign(b.metas, {linhas: b.linhas, dtMax: b.dtMax, avisos: b.avisos}); }
+/* Planilha antiga do Workflow (abas "Workflow Online" + "Faturamento") */
+function tryClassic(wb){
+  const wsName = wb.SheetNames.find(n => /WORKFLOW/.test(keyH(n)));
+  if (!wsName) return null;
+  const rows = XLSX.utils.sheet_to_json(wb.Sheets[wsName], {header:1, raw:true, defval:null});
+  const hi = rows.findIndex(r => r && r.some(v => keyP(v) === 'NEG'));
+  if (hi < 0) return null;
+  const H = rows[hi].map(keyP);
+  const groups = [];
+  H.forEach((h, j) => {
+    if (h !== 'NEG') return;
+    let cat = null;
+    for (let k = hi - 1; k >= 0 && !cat; k--) {
+      const rk = rows[k] || [];
+      for (let jj = j; jj >= 0; jj--) { if (rk[jj] != null && rk[jj] !== '') { cat = normCat(rk[jj]); break; } }
+    }
+    const next = H.indexOf('NEG', j + 1); const end = next < 0 ? H.length : next;
+    const find = names => { for (let x = j; x < end; x++) if (names.includes(H[x])) return x; return -1; };
+    groups.push({cat, neg:j, real:find(['REALVD','REAL']), ped:find(['PEDIDOS'])});
+  });
+  const metas = {}, vendas = {};
+  for (const r of rows.slice(hi + 1)) {
+    if (!r) continue; const g = normGer(r[0]); if (SKIP_GER.has(g)) continue;
+    for (const G of groups) {
+      if (!G.cat) continue;
+      (metas[g] = metas[g] || {})[G.cat] = {neg: num(r[G.neg])};
+      (vendas[g] = vendas[g] || {})[G.cat] = {vol: G.real >= 0 ? (num(r[G.real]) || 0) : 0, ped: G.ped >= 0 ? (num(r[G.ped]) || 0) : 0, fat: 0};
+    }
+  }
+  const fName = wb.SheetNames.find(n => /FATURAMENTO/.test(keyH(n)));
+  if (fName) {
+    const fr = XLSX.utils.sheet_to_json(wb.Sheets[fName], {header:1, raw:true, defval:null});
+    const fh = fr.findIndex(r => r && r.filter(v => normCat(v)).length >= 3);
+    if (fh >= 0) {
+      const cols = fr[fh].map(normCat);
+      for (const r of fr.slice(fh + 1)) {
+        if (!r) continue; const g = normGer(r[0]); if (SKIP_GER.has(g)) continue;
+        cols.forEach((c, j) => { if (!c) return; const o = ((vendas[g] = vendas[g] || {})[c] = vendas[g][c] || {vol:0, ped:0, fat:0}); o.fat = num(r[j]) || 0; });
+      }
+    }
+  }
+  if (!Object.keys(metas).length) return null;
+  return {metas, vendas};
+}
+
+/* ============ ESTADO ============ */
+/* Base embutida (AM_FAT_BND_ANALISE_META: vendas, Meta NEG e Meta Dia). É usada até existir uma base mais nova. */
+function demoMetas(){ const d = {}; EMBED.metas.forEach(([g, c, neg, metaDia]) => { (d[g] = d[g] || {})[c] = {neg, metaDia}; }); return {embed:true, atualizado: EMBED.metasAt || (EMBED.at - 1), fonte: EMBED.fonte, negFonte: EMBED.negFonte || 'Meta NEG set/26 (fixa no painel)', metaDiaEm: EMBED.metaDiaEm || null, metaDiaTot: EMBED.metaDiaTot || null, campos:{neg:true, metaDia: !!EMBED.metaDiaEm}, d}; }
+function demoVendas(){ const d = {}; EMBED.vendas.forEach(([g, c, vol, ped, fat, fh]) => { (d[g] = d[g] || {})[c] = {vol, ped, fat: fat || 0, fh: fh || 0}; }); return {embed:true, atualizado: EMBED.at - 1, fonte: EMBED.fonte, temPedidos: true, temFat: EMBED.temFat, temFatHoje: EMBED.temFatHoje, d}; }
+const ui = Object.assign({tab:'geral', rankCat:'REF', classicCat:'ALL', fatMode:'abs', fatPer:'mes', fatMetaView:'cat', heatPal:'sem', sel:null, gerSel:null}, store.get(LS.ui) || {});
+const saveUi = () => store.set(LS.ui, ui);
+const TL = () => ui.gerSel ? 'Seleção' : 'BAND';   // rótulo do total: BAND ou soma das gerências filtradas
+const state = {metas:null, vendas:null, ext:{vendas:null, metas:null}, nextAt: Date.now() + REFRESH_MS, lastRead: null};
+
+function newest(...c){ return c.filter(Boolean).sort((a, b) => (b.atualizado || 0) - (a.atualizado || 0))[0] || null; }
+function resolveData(){
+  // a base embutida no HTML também entra na disputa: vale sempre a mais recente (evita que uma importação antiga guardada no navegador ou um dados_*.js antigo esconda as metas novas)
+  state.vendas = newest(state.ext.vendas, store.get(LS.vendas), demoVendas());
+  // metas salvas/publicadas a partir de uma versão ANTERIOR do painel são ignoradas: a meta fixa gravada neste HTML manda
+  const atual = m => m && (m.baseMetas || 0) >= (EMBED.metasAt || 0);
+  state.metas  = newest(...[state.ext.metas, store.get(LS.metas)].filter(atual), demoMetas());
+}
+
+/* ---- leitura automática de dados_neg_vendas.js / dados_neg_metas.js / dados_neg_vendas.csv ---- */
+function loadScript(src, globalName){
+  return new Promise(res => {
+    try { delete window[globalName]; } catch(e) { window[globalName] = undefined; }
+    const s = document.createElement('script');
+    s.src = src + '?v=' + Date.now();
+    const done = v => { s.remove(); res(v); };
+    s.onload = () => done(window[globalName] || null);
+    s.onerror = () => done(null);
+    setTimeout(() => done(null), 8000);
+    document.head.appendChild(s);
+  });
+}
+function fromExternalObj(obj, kind, fonte){
+  if (!obj) return null;
+  let rows = obj.linhas || obj.rows || obj.dados || (Array.isArray(obj) ? obj : null);
+  if (!rows || !rows.length) return null;
+  if (!Array.isArray(rows[0])) { const hdr = Object.keys(rows[0]); rows = [hdr, ...rows.map(r => hdr.map(h => r[h]))]; }
+  const b = kind === 'vendas' ? buildVendas(rows) : buildMetas(rows);
+  const at = parseDate(obj.atualizado) || b.dtMax || null;
+  b.baseMetas = obj.baseMetas || 0;
+  return Object.assign(b, {atualizado: at, fonte, importadoEm: Date.now()}, kind === 'metas' ? {negFonte: obj.negFonte || null, metaDiaEm: parseDate(obj.metaDiaEm) || (b.campos && b.campos.metaDia ? at : null)} : {});
+}
+async function loadExternal(){
+  const out = {vendas:null, metas:null, erros:[]};
+  try { out.vendas = fromExternalObj(await loadScript('dados_neg_vendas.js', '__BASE_NEG_VENDAS__'), 'vendas', 'Robô · dados_neg_vendas.js'); } catch(e) { out.erros.push('dados_neg_vendas.js: ' + e.message); }
+  try { out.metas  = fromExternalObj(await loadScript('dados_neg_metas.js',  '__BASE_NEG_METAS__'),  'metas',  'Robô · dados_neg_metas.js'); } catch(e) { out.erros.push('dados_neg_metas.js: ' + e.message); }
+  if (/^https?:/.test(location.protocol)) {
+    for (const [kind, file] of [['vendas', 'dados_neg_vendas.csv'], ['metas', 'dados_neg_metas.csv']]) {
+      try {
+        const r = await fetch(file, {cache:'no-store'});
+        if (!r.ok) continue;
+        const buf = await r.arrayBuffer(); let txt = new TextDecoder('utf-8').decode(buf);
+        if (txt.includes('�')) txt = new TextDecoder('windows-1252').decode(buf);
+        const b = kind === 'vendas' ? buildVendas(parseCSV(txt)) : buildMetas(parseCSV(txt));
+        const lm = parseDate(r.headers.get('Last-Modified'));
+        const o = Object.assign(b, {atualizado: b.dtMax || lm || Date.now(), fonte: 'Robô · ' + file, importadoEm: Date.now()});
+        out[kind] = newest(out[kind], o);
+      } catch(e) { /* arquivo ausente: ignora */ }
+    }
+  }
+  return out;
+}
+/* ---- Atualizar: o robô grava os dados DENTRO deste HTML, então é preciso reler o próprio arquivo ----
+   Botão Atualizar: recarrega o arquivo na hora. A cada 10 min: recarrega sozinho (no servidor web, só se o arquivo mudou).
+   Aba, filtros e posição da tela são mantidos. Na aba Administração ou com o login aberto, não recarrega sozinho. */
+let VERSAO_HTML = null;
+const EH_WEB = /^https?:/.test(location.protocol);
+async function versaoHtml(){
+  if (!EH_WEB) return null;
+  try { const r = await fetch(location.href.split('#')[0], {method:'HEAD', cache:'no-store'}); return [r.headers.get('ETag'), r.headers.get('Last-Modified'), r.headers.get('Content-Length')].join('|'); } catch(e) { return null; }
+}
+function recarregarHtml(){
+  try { sessionStorage.setItem('fcneg_scroll', String(Math.round(scrollY))); } catch(e) {}
+  document.body.classList.add('loading');
+  location.reload();
+}
+async function atualizar(manual){
+  if (manual) return recarregarHtml();
+  const ocupado = ui.tab === 'import' || !$('#loginModal').hidden;
+  if (!ocupado) {
+    if (!EH_WEB) return recarregarHtml();
+    const v = await versaoHtml();
+    if (v && VERSAO_HTML && v !== VERSAO_HTML) return recarregarHtml();
+  }
+  refreshData(false);
+}
+async function refreshData(manual){
+  document.body.classList.add('loading');
+  const ext = await loadExternal();
+  // metas externas parciais (sem NEG ou sem Meta Dia) herdam o que já existe
+  if (ext.metas) ext.metas = mergeMetas(ext.metas, newest(...[store.get(LS.metas)].filter(m => m && (m.baseMetas || 0) >= (EMBED.metasAt || 0)), demoMetas()));
+  state.ext = ext;
+  resolveData();
+  state.lastRead = Date.now();
+  state.nextAt = Date.now() + REFRESH_MS;
+  if (ext.erros.length) addLog('Erro', ext.erros.join(' · '));
+  else if (manual) addLog('Leitura', 'Base relida manualmente');
+  renderAll();
+  document.body.classList.remove('loading');
+}
+function mergeMetas(nova, base){
+  const campos = nova.campos || {neg:true, metaDia:false};
+  const d = JSON.parse(JSON.stringify((base && base.d) || {}));
+  for (const g in nova.d) for (const c in nova.d[g]) {
+    const o = ((d[g] = d[g] || {})[c] = d[g][c] || {});
+    for (const f of META_FIELDS) if (campos[f]) o[f] = nova.d[g][c][f] ?? null;
+  }
+  const out = Object.assign({}, nova, {d});
+  out.baseMetas = nova.baseMetas || 0;
+  out.metaDiaTot = campos.metaDia ? (nova.metaDiaTot || null) : ((base && base.metaDiaTot) || null);
+  out.negFonte = nova.negFonte || (campos.neg ? nova.fonte : (base && (base.negFonte || base.fonte)) || null);
+  out.metaDiaEm = campos.metaDia ? (nova.metaDiaEm || nova.atualizado) : ((base && base.metaDiaEm) || null);
+  out.campos = Object.assign({}, (base && base.campos) || {}, campos, {neg:true, metaDia: !!out.metaDiaEm});
+  return out;
+}
+
+/* ============ LOG ============ */
+function addLog(tipo, msg){
+  const l = store.get(LS.log) || []; l.unshift({t: Date.now(), tipo, msg}); store.set(LS.log, l.slice(0, 40)); renderLog();
+}
+function renderLog(){
+  const l = store.get(LS.log) || [];
+  $('#log').innerHTML = l.length ? l.map(x => `<div><time>${fDateTime(x.t)}</time><span><b>${esc(x.tipo)}</b> · ${esc(x.msg)}</span></div>`).join('') : '<div class="empty">Nenhuma importação feita neste navegador ainda.</div>';
+}
+
+/* ============ CÁLCULO ============ */
+/* Último dia de vendas do mês: a Meta Dia é o que falta para bater a Meta NEG.
+   Regra: a partir do último dia útil do mês (seg–sex), META DIA = Meta NEG − Real D-1, sempre calculada pelo painel
+   com o Volume D-1 da base (ignora qualquer Meta Dia informada). Real D-1 = REAL+V.D. − pedidos online do dia. */
+let ULTIMO_DIA = false, MD_HOJE = false;
+function ultimoDiaVendas(ts){
+  const d = new Date(ts); if (isNaN(d)) return false;
+  const u = new Date(d.getFullYear(), d.getMonth() + 1, 0);
+  while (u.getDay() === 0 || u.getDay() === 6) u.setDate(u.getDate() - 1);
+  return d.getDate() >= u.getDate();
+}
+const mesmoDia = (a, b) => { if (!a || !b) return false; const x = new Date(a), y = new Date(b); return x.getFullYear() === y.getFullYear() && x.getMonth() === y.getMonth() && x.getDate() === y.getDate(); };
+function derive(o){
+  o.pneg = o.neg ? o.real / o.neg : null;
+  o.rxn = o.neg != null ? o.real - o.neg : null;          // REAL x NEG
+  o.metaDiaCalc = o.neg != null ? o.neg - (o.real - (o.ped || 0)) : null;   // cálculo antigo: o que falta hoje para o NEG
+  o.metaDia = ULTIMO_DIA ? o.metaDiaCalc : (o.metaDiaBase != null ? o.metaDiaBase : null);   // META DIA = valor informado; no último dia de vendas = Meta NEG − Real D-1
+  o.dif = o.metaDia != null ? (o.ped || 0) - o.metaDia : null;
+  o.faltaNeg = o.neg != null ? Math.max(0, o.neg - o.real) : null;
+  return o;
+}
+function compute(){
+  const M = state.metas.d || {}, V = state.vendas.d || {};
+  ULTIMO_DIA = ultimoDiaVendas(state.vendas.atualizado || Date.now());
+  MD_HOJE = mesmoDia(state.metas.metaDiaEm, state.vendas.atualizado);
+  const usaMD = !ULTIMO_DIA;   // no último dia de vendas a Meta Dia é sempre calculada (Meta NEG − Real D-1)
+  const allGers = [...new Set([...Object.keys(M), ...Object.keys(V)])].filter(g => !SKIP_GER.has(g)).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  if (ui.gerSel) { ui.gerSel = ui.gerSel.filter(g => allGers.includes(g)); if (!ui.gerSel.length || ui.gerSel.length === allGers.length) ui.gerSel = null; }
+  const gers = ui.gerSel ? allGers.filter(g => ui.gerSel.includes(g)) : allGers;
+  const rows = {}, tot = {}, fatG = {}; let fatTot = 0;
+  CATK.forEach(c => tot[c] = {neg:0, real:0, ped:0, fat:0, _neg:false, _md:0, _mdN:0});
+  gers.forEach(g => {
+    rows[g] = {}; fatG[g] = 0;
+    CATK.forEach(c => {
+      const m = (M[g] || {})[c] || {}, v = (V[g] || {})[c] || {};
+      const o = derive({negFat: m.negFat ?? null, fatAA: m.fatAA ?? null, metaBD: m.metaBD ?? null, tendFat: m.tendFat ?? null, neg: m.neg ?? null, metaDiaBase: usaMD ? (m.metaDia ?? null) : null, real: v.vol || 0, ped: v.ped || 0, fat: v.fat || 0, fh: v.fh || 0});
+      rows[g][c] = o;
+      const t = tot[c];
+      if (o.neg != null) { t.neg += o.neg; t._neg = true; }
+      for (const f of ['negFat', 'fatAA', 'metaBD', 'tendFat']) if (o[f] != null) { t[f] = (t[f] || 0) + o[f]; t['_' + f] = true; }
+      if (o.metaDia != null) { t._md += o.metaDia; if (o.metaDiaBase != null) t._mdN++; }
+      t.real += o.real; t.ped += o.ped; t.fat += o.fat; t.fh = (t.fh || 0) + o.fh; fatG[g] += o.fat; fatTot += o.fat;
+    });
+  });
+  CATK.forEach(c => { const t = tot[c]; if (!t._neg) t.neg = null; t.metaDiaBase = (usaMD && !ui.gerSel && state.metas.metaDiaTot && state.metas.metaDiaTot[c] != null) ? state.metas.metaDiaTot[c] : (t._mdN ? t._md : null); derive(t); if (ULTIMO_DIA) { t.metaDia = t._md; t.dif = (t.ped || 0) - t.metaDia; } });
+  // meta de faturamento: se a base ainda não traz Neg Fat por gerência, usa a meta BAND por categoria do mês (sem filtro)
+  let negFatFonte = CATK.some(c => tot[c]._negFat) ? 'base' : null;
+  if (!negFatFonte && EMBED.negFatBand && !ui.gerSel) {
+    const ref = new Date(state.vendas.atualizado || Date.now()), mes = ref.getFullYear() + '-' + pad(ref.getMonth() + 1);
+    if (mes === EMBED.negFatBand.mes) { CATK.forEach(c => { tot[c].negFat = EMBED.negFatBand[c]; }); negFatFonte = 'band'; }
+  }
+  return {gers, allGers, rows, tot, fatG, fatTot, negFatFonte};
+}
+
+/* ============ TOOLTIP ============ */
+const tip = $('#tip');
+function showTip(x, y, title, rows){
+  tip.replaceChildren();
+  const t = document.createElement('div'); t.className = 'tt'; t.textContent = title; tip.appendChild(t);
+  rows.forEach(([k, v]) => { const r = document.createElement('div'); r.className = 'tr'; const a = document.createElement('span'); a.textContent = k; const b = document.createElement('b'); b.textContent = v; r.append(a, b); tip.appendChild(r); });
+  tip.classList.add('on'); placeTip(x, y);
+}
+function placeTip(x, y){
+  const w = tip.offsetWidth, h = tip.offsetHeight; let L = x + 14, T = y + 14;
+  if (L + w > innerWidth - 8) L = x - w - 14; if (T + h > innerHeight - 8) T = y - h - 14;
+  tip.style.left = Math.max(8, L) + 'px'; tip.style.top = Math.max(8, T) + 'px';
+}
+const hideTip = () => tip.classList.remove('on');
+function bindTips(root){
+  root.querySelectorAll('[data-tip]').forEach(n => {
+    const get = () => TIPS[n.dataset.tip] && TIPS[n.dataset.tip]();
+    n.addEventListener('pointerenter', e => { const d = get(); if (d) showTip(e.clientX, e.clientY, d[0], d[1]); });
+    n.addEventListener('pointermove', e => placeTip(e.clientX, e.clientY));
+    n.addEventListener('pointerleave', hideTip);
+    n.addEventListener('focus', () => { const d = get(); if (!d) return; const r = n.getBoundingClientRect(); showTip(r.right, r.top, d[0], d[1]); });
+    n.addEventListener('blur', hideTip);
+    if (!n.hasAttribute('tabindex')) n.tabIndex = 0;
+  });
+}
+let TIPS = {};
+function cellTip(C, g, c){
+  const o = g === 'BAND' ? C.tot[c] : C.rows[g][c];
+  return [`${g === 'BAND' ? TL() : gerLabel(g)} · ${CAT[c].n}`, [
+    ['% NEG', fPct(o.pneg)], ['REAL+V.D.', fInt(o.real)], ['NEG', fInt(o.neg)],
+    ['Falta p/ NEG', fInt(o.faltaNeg)],
+    ['Pedidos do dia', state.vendas.temPedidos ? fInt(o.ped) : '—'], ['Faturamento', fBRL(o.fat)]
+  ]];
+}
+
+/* ============ CABEÇALHO / STATUS ============ */
+function renderStatus(){
+  const v = state.vendas, dot = $('#updDot'), now = Date.now();
+  const left = Math.max(0, state.nextAt - now), mm = Math.floor(left / 60000), ss = Math.floor(left % 60000 / 1000);
+  const prox = `próxima leitura em ${pad(mm)}:${pad(ss)}`;
+  dot.className = 'dot';
+  if (v.demo) { $('#updVal').textContent = 'Dados de exemplo'; return; }
+  if (!v.atualizado) { $('#updVal').textContent = 'Horário não informado'; dot.classList.add('warn'); return; }
+  const age = Math.max(0, Math.round((now - v.atualizado) / 60000));
+  $('#updVal').textContent = fDateTime(v.atualizado);
+  const ageTxt = age < 1 ? 'agora há pouco' : age < 60 ? `há ${age} min` : age < 1440 ? `há ${Math.floor(age/60)} h ${pad(age%60)} min` : `há ${Math.floor(age/1440)} dia(s)`;
+  dot.classList.add(age <= STALE_WARN_MIN ? 'good' : age <= STALE_BAD_MIN ? 'warn' : 'bad');
+}
+function renderBanner(){
+  const b = $('#banner'), v = state.vendas, m = state.metas; const msgs = [];
+  const adm = isAdmin();
+  if (v.demo) msgs.push(adm ? 'Você está vendo a <b>base de vendas de exemplo</b> (planilha v17).' : 'A <b>base de vendas</b> oficial ainda não foi publicada — valores de exemplo.');
+  if (m.demo) msgs.push(adm ? 'As <b>metas (Meta NEG)</b> ainda são as do exemplo.' : 'As <b>metas do mês</b> ainda não foram publicadas — valores de exemplo.');
+  if (!v.demo && v.atualizado) { const age = Math.round((Date.now() - v.atualizado) / 60000); if (age > STALE_BAD_MIN) msgs.push(`A base de vendas está <b>sem atualização há ${age >= 120 ? Math.floor(age/60) + ' h' : age + ' min'}</b> — confira o robô.`); }
+  if (msgs.length) { b.innerHTML = msgs.join(' ') + (isAdmin() && (v.demo || m.demo) ? ' <button class="btn" data-go="import">Ir para Administração</button>' : ''); b.classList.add('show'); const go = b.querySelector('[data-go]'); if (go) go.onclick = () => setTab('import'); }
+  else b.classList.remove('show');
+}
+function renderSubtitle(){
+  const ref = state.vendas.atualizado ? new Date(state.vendas.atualizado) : new Date();
+  const y = ref.getFullYear(), mo = ref.getMonth(), day = ref.getDate(), last = new Date(y, mo + 1, 0).getDate();
+  const falta = last - day;
+  $('#subTitle').textContent = `Fechamento de ${MESES[mo]}/${y} · dia ${day} de ${last}` + (falta > 0 ? ` · faltam ${falta} dia(s) corrido(s)` : ' · último dia do mês');
+}
+
+/* ============ VISÃO GERAL ============ */
+function renderKpis(C){
+  let html = '';
+  CATS.forEach(cat => {
+    const t = C.tot[cat.k];
+    const below = C.gers.filter(g => { const o = C.rows[g][cat.k]; return o.neg && o.real < o.neg; }).length;
+    const withMeta = C.gers.filter(g => C.rows[g][cat.k].neg).length;
+    const max = Math.max(t.neg || 0, t.real || 0) * 1.08 || 1;
+    const w = v => (Math.min(v || 0, max) / max * 100).toFixed(2) + '%';
+    html += `<div class="card kpi">
+      <div class="k-top"><span class="k-name"><span class="sw" style="background:var(${cat.v})"></span>${esc(cat.n)}</span>${chip(t.pneg)}</div>
+      <div class="k-val">${fPct(t.pneg)}</div><div class="k-lbl">do NEG</div>
+      <div class="meter" data-tip="kpi-${cat.k}" aria-label="Progresso de ${esc(cat.n)}">
+        <div class="fill" style="width:${w(t.real)}"></div>
+        ${t.neg ? `<div class="mk" style="left:${w(t.neg)}" title="NEG"></div>` : ''}
+      </div>
+      <div class="k-row"><span>REAL+V.D.</span><b>${fInt(t.real)}</b></div>
+      <div class="k-row"><span><span style="display:inline-block;width:2px;height:10px;background:var(--ink);vertical-align:-1px;margin-right:5px"></span>NEG</span><b>${fInt(t.neg)}</b></div>
+      <div class="k-row"><span>Pedidos hoje / Meta dia</span><b>${state.vendas.temPedidos ? fInt(t.ped) : '—'} / ${fInt(t.metaDia)}</b></div>
+      <div class="k-row"><span>${t.faltaNeg > 0 ? 'Falta p/ NEG' : 'Acima do NEG'}</span><b class="${t.faltaNeg > 0 ? 'neg' : ''}">${fInt(t.faltaNeg > 0 ? t.faltaNeg : t.rxn)}</b></div>
+      <div class="k-row"><span>GCs abaixo do NEG</span><b>${below} de ${withMeta}</b></div>
+    </div>`;
+    TIPS['kpi-' + cat.k] = () => cellTip(C, 'BAND', cat.k);
+  });
+  if (state.vendas.temFat === false) html += `<div class="card kpi">
+    <div class="k-top"><span class="k-name">Faturamento ${TL()}</span><span class="chip na">MTD</span></div>
+    <div class="k-val">—</div><div class="k-lbl">A base carregada não tem a coluna Valor faturado.</div></div>`;
+  else html += `<div class="card kpi">
+    <div class="k-top"><span class="k-name">Faturamento ${TL()}</span><span class="chip na">MTD</span></div>
+    <div class="k-val">${fBRLc(C.fatTot)}</div>
+    <div class="k-row"><span>Total</span><b>${fBRL(C.fatTot)}</b></div>
+    ${state.vendas.temFatHoje ? `<div class="k-row"><span>Hoje (online)</span><b>${fBRL(CATK.reduce((s, c) => s + (C.tot[c].fh || 0), 0))}</b></div>` : ''}
+    ${CATS.map(c => `<div class="k-row"><span><span class="sw" style="background:var(${c.v});margin-right:6px;vertical-align:-1px"></span>${esc(c.n)}</span><b>${C.fatTot ? fPct(C.tot[c.k].fat / C.fatTot) : '—'}</b></div>`).join('')}
+  </div>`;
+  const el = $('#kpis'); el.innerHTML = html; bindTips(el);
+}
+const HEAT_BINS = [
+  {max:0.90, v:'--h-r3', l:'< 90%'}, {max:0.95, v:'--h-r2', l:'90–95%'}, {max:1.00, v:'--h-r1', l:'95–100%'},
+  {max:1.05, v:'--h-b1', l:'100–105%'}, {max:1.10, v:'--h-b2', l:'105–110%'}, {max:Infinity, v:'--h-b3', l:'≥ 110%'}
+];
+/* degradê semáforo: vermelho → amarelo → verde (tons suaves). 100% = virada para o verde */
+const SEM_STOPS = [[0.80, [208, 92, 84]], [0.9999, [240, 200, 96]], [1.00, [166, 211, 138]], [1.15, [60, 140, 90]]];   // abaixo de 100% nunca fica verde
+function semColor(p){
+  const S = SEM_STOPS; if (p <= S[0][0]) return S[0][1]; if (p >= S[S.length-1][0]) return S[S.length-1][1];
+  for (let i = 1; i < S.length; i++) if (p <= S[i][0]) { const [a, ca] = S[i-1], [b, cb] = S[i], t = (p - a) / (b - a); return ca.map((v, k) => Math.round(v + (cb[k] - v) * t)); }
+}
+const rgbHex = c => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+function heatStyle(p){
+  if (p == null || !isFinite(p)) { return `background:var(--h-na);color:var(--muted)`; }
+  { const hex = cssVar(p >= 1 ? '--good' : p >= TH_WARN ? '--warn' : '--bad'); return `background:${hex};color:${inkOn(hex)}`; }   // 3 cores, iguais às barras do ranking
+  const b = HEAT_BINS.find(x => p < x.max); const hex = cssVar(b.v);
+  return `background:${hex};color:${inkOn(hex)}`;
+}
+function renderHeat(C){
+  const key = 'pneg';
+  if (!ui.sel || !C.rows[ui.sel]) ui.sel = C.gers[0] || null;
+  let h = `<thead><tr><th></th>${CATS.map(c => `<th><span class="sw" style="background:var(${c.v});margin-right:5px;vertical-align:-1px"></span>${esc(c.s)}</th>`).join('')}</tr></thead><tbody>`;
+  C.gers.forEach(g => {
+    h += `<tr><th class="rowh" style="cursor:default">${esc(gerLabel(g))}</th>`;
+    CATK.forEach(c => { const o = C.rows[g][c]; TIPS[`h-${g}-${c}`] = () => cellTip(C, g, c); h += `<td style="${heatStyle(o[key])}" data-tip="h-${esc(g)}-${c}">${fPct(o[key])}</td>`; });
+    h += '</tr>';
+  });
+  h += `<tr class="total"><th class="rowh" style="cursor:default">${TL()}</th>`;
+  CATK.forEach(c => { TIPS[`h-BAND-${c}`] = () => cellTip(C, 'BAND', c); h += `<td style="${heatStyle(C.tot[c][key])}" data-tip="h-BAND-${c}">${fPct(C.tot[c][key])}</td>`; });
+  h += '</tr></tbody>';
+  const t = $('#heat'); t.innerHTML = h; bindTips(t);
+  $('#heatLegend').innerHTML = `<span>% do NEG:</span><span class="it"><span class="sw" style="background:var(--good)"></span>✓ ≥ 100%</span><span class="it"><span class="sw" style="background:var(--warn)"></span>! 95–99,9%</span><span class="it"><span class="sw" style="background:var(--bad)"></span>✕ &lt; 95%</span><span class="it"><span class="sw" style="background:var(--h-na)"></span>sem meta</span>`;
+}
+function renderDetail(C){
+  const g = ui.sel, box = $('#detail');
+  if (!g) { box.innerHTML = '<div class="empty">Sem gerências carregadas.</div>'; return; }
+  $('#detTitle').textContent = gerLabel(g);
+  const rows = C.rows[g];
+  const okN = CATK.filter(c => rows[c].neg && rows[c].real >= rows[c].neg).length, metaN = CATK.filter(c => rows[c].neg).length;
+  $('#detHint').textContent = `${okN} de ${metaN} categorias no NEG · faturamento ${fBRL(C.fatG[g])}`;
+  let h = `<div class="tbl-wrap"><table class="t simple"><thead><tr class="h"><th class="first">Categoria</th><th class="n">REAL+V.D.</th><th class="n">NEG</th><th class="n">% NEG</th><th class="n">Falta p/ NEG</th><th class="n">Pedidos dia</th><th class="n">Faturamento</th></tr></thead><tbody>`;
+  CATS.forEach(cat => {
+    const o = rows[cat.k];
+    h += `<tr><td class="first"><span class="sw" style="background:var(${cat.v});margin-right:6px;vertical-align:-1px"></span>${esc(cat.n)}</td>
+      <td class="n">${fInt(o.real)}</td><td class="n">${fInt(o.neg)}</td>
+      <td class="n p-${status(o.pneg)}">${ST_ICON[status(o.pneg)]} ${fPct(o.pneg)}</td>
+      <td class="n ${o.faltaNeg > 0 ? 'neg' : ''}">${o.faltaNeg > 0 ? fInt(o.faltaNeg) : '—'}</td>
+      <td class="n">${state.vendas.temPedidos ? fInt(o.ped) : '—'}</td>
+      <td class="n">${fBRL(o.fat)}</td></tr>`;
+  });
+  h += `</tbody></table></div>`;
+  // mini barras de % NEG
+  h += `<div class="mt" style="font-size:12px;color:var(--ink-2);margin-bottom:6px">% do NEG por categoria (linha = 100%)</div>` + barChart(CATS.map(cat => ({label: cat.s, p: rows[cat.k].pneg, tip: `d-${g}-${cat.k}`})), 'd');
+  CATS.forEach(cat => TIPS[`d-${g}-${cat.k}`] = () => cellTip(C, g, cat.k));
+  box.innerHTML = h; bindTips(box);
+}
+/* troféu para quem bateu 100% */
+const TROPHY = '<svg class="trophy" viewBox="0 0 24 24" aria-label="Bateu 100%" role="img"><title>Bateu 100%</title><path d="M7 3h10v2h3v2a5 5 0 0 1-4.4 5A5 5 0 0 1 13 14.9V17h3v3H8v-3h3v-2.1A5 5 0 0 1 8.4 12 5 5 0 0 1 4 7V5h3V3zm0 4H6a3 3 0 0 0 1.4 2.5A7 7 0 0 1 7 7zm10 0a7 7 0 0 1-.4 2.5A3 3 0 0 0 18 7h-1z" fill="#d9a521"/><path d="M9 5.5h1.5v4H9z" fill="#f5d67a"/></svg>';
+/* barras horizontais de % com linha de 100% */
+function barChart(items, pref, opts){
+  opts = opts || {};
+  const vals = items.map(i => i.p).filter(v => v != null && isFinite(v));
+  const top = Math.max(1.1, ...vals);
+  const max = Math.min(2, Math.ceil(top * 10 + 0.3) / 10);   // eixo limitado a 200%; barras maiores são cortadas, o valor aparece ao lado
+  const step = max > 2 ? 0.5 : max > 1.2 ? 0.25 : 0.2;
+  const ticks = []; for (let v = 0; v <= max + 1e-9; v += step) ticks.push(v);
+  const x = v => (Math.max(0, Math.min(v, max)) / max * 100).toFixed(2) + '%';
+  let h = `<div class="bars">`;
+  items.forEach(it => {
+    const s = status(it.p), col = s === 'good' ? 'var(--good)' : s === 'warn' ? 'var(--warn)' : s === 'bad' ? 'var(--bad)' : 'var(--axis)';
+    h += `<div class="bar-row" data-tip="${esc(it.tip)}"${it.strong ? ' style="font-weight:750"' : ''}>
+      <span class="nm">${esc(it.label)}${it.trophy ? TROPHY : ''}</span>
+      <div class="track">${ticks.map(t => `<span class="gl" style="left:${x(t)}"></span>`).join('')}
+        <span class="b" style="width:${x(it.p || 0)};background:${it.strong ? 'var(--ink-2)' : col}"></span>
+        <span class="ref" style="left:${x(1)}"></span></div>
+      <span class="vl">${ST_ICON[s]} ${fPct(it.p)}</span></div>`;
+  });
+  h += `</div><div class="axis-row"><span></span><div class="ax">${ticks.map(t => `<span style="left:${x(t)}">${Math.round(t*100)}%</span>`).join('')}</div><span></span></div>`;
+  return h;
+}
+
+/* ============ WORKFLOW CLÁSSICO ============ */
+const CL_COLS = [
+  {k:'neg', l:'NEG', f:fInt}, {k:'real', l:'REAL+V.D.', f:fInt},
+  {k:'pneg', l:'% NEG', f:fPct, pct:true}, {k:'rxn', l:'REAL x NEG', f:fInt, sign:true},
+  {k:'metaDia', l:'META DIA', f:fInt, sign:true}, {k:'ped', l:'PEDIDOS', f:fInt, ped:true}, {k:'dif', l:'DIF.', f:fInt, sign:true}
+];
+const CL_MES = 4;   // colunas de VOLUME MÊS (as 3 últimas são VOLUME DIA)
+function renderSeg(sel, opts, cur, onPick){
+  const el = $(sel);
+  el.innerHTML = opts.map(o => `<button data-v="${o.v}" aria-pressed="${o.v === cur}">${o.sw ? `<span class="sw" style="background:var(${o.sw})"></span>` : ''}${esc(o.l)}</button>`).join('');
+  el.querySelectorAll('button').forEach(b => b.onclick = () => onPick(b.dataset.v));
+}
+function classicCell(o, col){
+  let v = o[col.k];
+  if (col.ped && !state.vendas.temPedidos) return `<td class="n">—</td>`;
+  if (col.ped && !v) return `<td class="n"></td>`;
+  const cls = ['n'];
+  if (col.pct) cls.push('p-' + status(v));
+  if (col.sign && v != null && v < -0.5) cls.push('neg');
+  return `<td class="${cls.join(' ')}">${col.pct && v != null ? ST_ICON[status(v)] + ' ' : ''}${col.f(v)}</td>`;
+}
+function renderClassic(C){
+  renderSeg('#classicCat', [{v:'ALL', l:'Todas'}, ...CATS.map(c => ({v:c.k, l:c.n, sw:c.v}))], ui.classicCat, v => { ui.classicCat = v; saveUi(); renderClassic(C); });
+  const cats = ui.classicCat === 'ALL' ? CATS : CATS.filter(c => c.k === ui.classicCat);
+  let h = `<thead><tr class="g"><th class="first" rowspan="3" style="vertical-align:bottom">GC</th>${cats.map(c => `<th colspan="${CL_COLS.length}"><span class="sw" style="background:var(${c.v});margin-right:6px;vertical-align:-1px"></span>${esc(c.full)}</th>`).join('')}</tr>
+    <tr class="g2">${cats.map(() => `<th colspan="${CL_MES}" class="gs">VOLUME MÊS</th><th colspan="${CL_COLS.length - CL_MES}" style="border-left:1px solid var(--grid)">VOLUME DIA</th>`).join('')}</tr>
+    <tr class="h">${cats.map(() => CL_COLS.map((c, i) => `<th class="n${i === 0 ? ' gs' : ''}">${c.l}</th>`).join('')).join('')}</tr></thead><tbody>`;
+  C.gers.forEach(g => {
+    h += `<tr><td class="first">${esc(gerLabel(g))}</td>`;
+    cats.forEach(cat => { const o = C.rows[g][cat.k]; CL_COLS.forEach((col, i) => { let td = classicCell(o, col); if (i === 0) td = td.replace('class="', 'class="gs '); h += td; }); });
+    h += '</tr>';
+  });
+  h += `<tr class="total"><td class="first">${TL()}</td>`;
+  cats.forEach(cat => { const o = C.tot[cat.k]; CL_COLS.forEach((col, i) => { let td = classicCell(o, col); if (i === 0) td = td.replace('class="', 'class="gs '); h += td; }); });
+  h += '</tr></tbody>';
+  $('#classic').innerHTML = h;
+}
+function exportClassic(C){
+  const cats = ui.classicCat === 'ALL' ? CATS : CATS.filter(c => c.k === ui.classicCat);
+  const lines = [['GC', ...cats.flatMap(c => CL_COLS.map(k => c.full + ' ' + k.l))].join(';')];
+  const row = (name, get) => [name, ...cats.flatMap(c => CL_COLS.map(k => { const v = get(c.k)[k.k]; return k.pct ? csvNum(v != null ? v * 100 : null) : csvNum(v); }))].join(';');
+  C.gers.forEach(g => lines.push(row(gerLabel(g), c => C.rows[g][c])));
+  lines.push(row(TL(), c => C.tot[c]));
+  download(`workflow_neg_band_${stamp()}.csv`, '﻿' + lines.join('\r\n'), 'text/csv;charset=utf-8');
+}
+const stamp = () => { const d = new Date(state.vendas.atualizado || Date.now()); return `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}`; };
+
+/* ============ RANKING E GAPS ============ */
+function renderRanking(C){
+  renderSeg('#rankCat', CATS.map(c => ({v:c.k, l:c.n, sw:c.v})), ui.rankCat, v => { ui.rankCat = v; saveUi(); renderRanking(C); });
+  const c = ui.rankCat, cat = CAT[c], key = 'pneg';
+  const lbl = 'NEG';
+  const items = C.gers.map(g => ({g, o: C.rows[g][c]})).filter(x => x.o[key] != null).sort((a, b) => b.o[key] - a.o[key]);
+  $('#rankTitle').textContent = `${cat.n} · % do ${lbl} por gerência`;
+  const ok = items.filter(x => x.o[key] >= 1).length;
+  $('#rankHint').textContent = `${ok} de ${items.length} gerências com 100% ou mais · ${TL()} ${fPct(C.tot[c][key])}`;
+  items.forEach(x => TIPS[`r-${x.g}`] = () => cellTip(C, x.g, c)); TIPS['r-BAND'] = () => cellTip(C, 'BAND', c);
+  const el = $('#rankChart');
+  el.innerHTML = items.length ? barChart([...items.map(x => ({label: gerLabel(x.g), p: x.o[key], tip: `r-${x.g}`, trophy: x.o[key] >= 1})), {label:TL(), p: C.tot[c][key], tip:'r-BAND', strong:true, trophy: C.tot[c][key] >= 1}], 'r')
+    + `<div class="legend mt"><span class="it"><span class="sw" style="background:var(--good)"></span>✓ ≥ 100%</span><span class="it"><span class="sw" style="background:var(--warn)"></span>! 95–99,9%</span><span class="it"><span class="sw" style="background:var(--bad)"></span>✕ &lt; 95%</span><span class="it"><span style="width:1px;height:12px;background:var(--ink);display:inline-block"></span>100% do ${lbl}</span></div>`
+    : '<div class="empty">Sem metas para esta categoria.</div>';
+  bindTips(el);
+
+  // lista de gaps — quanto falta para o NEG
+  const M = {meta:'neg', p:'pneg', falta:'faltaNeg', nome:'NEG', curto:'NEG', de:'do NEG'};
+  const below = C.gers.map(g => ({g, o: C.rows[g][c]})).filter(x => x.o[M.meta] && x.o.real < x.o[M.meta]).sort((a, b) => b.o[M.falta] - a.o[M.falta]);
+  $('#gapTitle').textContent = `Falta para bater o ${M.nome} · ${cat.n}`;
+  const soma = below.reduce((s, x) => s + x.o[M.falta], 0);
+  $('#gapHint').textContent = below.length ? `${below.length} gerência(s) abaixo do ${M.nome} · falta total ${fInt(soma)}` : `Todas as gerências já bateram o ${M.nome}`;
+  const gl = $('#gapList');
+  gl.innerHTML = below.length ? below.map(x => `<div class="gap" data-tip="r-${esc(x.g)}"><div class="g1">${esc(gerLabel(x.g))} ${chip(x.o[M.p], fPct(x.o[M.p]))}</div><div class="g3 neg">faltam ${fInt(x.o[M.falta])}</div><div class="g2">Real ${fInt(x.o.real)} de ${fInt(x.o[M.meta])} (${M.curto})</div><div class="g4">${state.vendas.temPedidos ? `pedidos hoje ${fInt(x.o.ped)}` : ''}</div></div>`).join('')
+    : `<div class="empty">Nenhuma gerência abaixo do ${M.nome}.</div>`;
+  bindTips(gl);
+
+  // tabela "onde agir" — abaixo do NEG
+  const all = [];
+  C.gers.forEach(g => CATK.forEach(k => { const o = C.rows[g][k]; if (o[M.meta] && o.real < o[M.meta]) all.push({g, k, o}); }));
+  all.sort((a, b) => a.o[M.p] - b.o[M.p]);
+  $('#actTitle').textContent = `Onde agir — abaixo do ${M.nome}, todas as categorias`;
+  $('#actTable').innerHTML = all.length ? `<thead><tr class="h"><th class="first">Gerência</th><th>Categoria</th><th class="n">% ${M.curto}</th><th class="n">REAL+V.D.</th><th class="n">${M.curto}</th><th class="n">Falta p/ ${M.nome}</th><th class="n">Pedidos dia</th></tr></thead><tbody>` +
+    all.map(x => `<tr><td class="first">${esc(gerLabel(x.g))}</td><td><span class="sw" style="background:var(${CAT[x.k].v});margin-right:6px;vertical-align:-1px"></span>${esc(CAT[x.k].n)}</td><td class="n p-${status(x.o[M.p])}">${ST_ICON[status(x.o[M.p])]} ${fPct(x.o[M.p])}</td><td class="n">${fInt(x.o.real)}</td><td class="n">${fInt(x.o[M.meta])}</td><td class="n neg">${fInt(x.o[M.falta])}</td><td class="n">${state.vendas.temPedidos ? fInt(x.o.ped) : '—'}</td></tr>`).join('') + '</tbody>'
+    : `<tbody><tr><td class="empty">Todas as combinações gerência × categoria estão no ${M.nome}.</td></tr></tbody>`;
+}
+
+/* ============ FATURAMENTO ============ */
+const brl2 = new Intl.NumberFormat('pt-BR', {style:'currency', currency:'BRL', minimumFractionDigits:2, maximumFractionDigits:2});
+const fatPer = () => ui.fatPer === 'hoje' && state.vendas.temFatHoje ? 'fh' : 'fat';
+const fatPerTxt = () => fatPer() === 'fh' ? 'hoje' : 'MTD';
+/* troca o faturamento do mês pelo de hoje (e o volume pelos pedidos do dia) quando o período "Hoje" está ativo */
+function fatView(C){
+  if (fatPer() === 'fat') return C;
+  const rows = {}, tot = {}, fatG = {}; let fatTot = 0;
+  C.gers.forEach(g => { rows[g] = {}; fatG[g] = 0; CATK.forEach(c => { const o = C.rows[g][c]; rows[g][c] = {fat: o.fh, real: o.ped}; fatG[g] += o.fh; }); fatTot += fatG[g]; });
+  CATK.forEach(c => { tot[c] = {fat: C.tot[c].fh || 0, real: C.tot[c].ped}; });
+  return Object.assign({}, C, {rows, tot, fatG, fatTot});
+}
+/* ---- meta de faturamento (Neg Fat) — sempre MTD ---- */
+const pctVar = (a, b) => (a != null && b) ? a / b - 1 : null;
+function fmtVar(v){ if (v == null || !isFinite(v)) return '<td class="n">—</td>'; return `<td class="n" style="font-weight:650;color:var(${v >= 0 ? '--good-ink' : '--bad-ink'})">${v >= 0 ? '▲' : '▼'} ${fPct(Math.abs(v))}</td>`; }
+function fatMetaRows(C, view){
+  const out = [];
+  if (view === 'ger') {
+    C.gers.forEach(g => { const r = {nome: gerLabel(g)}; for (const f of ['negFat', 'fatAA', 'metaBD', 'tendFat']) { const vs = CATK.map(c => C.rows[g][c][f]).filter(v => v != null); r[f] = vs.length ? vs.reduce((a, b) => a + b, 0) : null; } r.fat = C.fatG[g]; out.push(r); });
+  } else {
+    CATS.forEach(c => { const t = C.tot[c.k]; out.push({nome: c.full, sw: c.v, negFat: t.negFat ?? null, fatAA: t.fatAA ?? null, metaBD: t.metaBD ?? null, tendFat: t.tendFat ?? null, fat: t.fat}); });
+  }
+  const tot = {nome: view === 'ger' ? TL() : 'SOMA TOTAL', total: true, fat: out.reduce((a, r) => a + (r.fat || 0), 0)};
+  for (const f of ['negFat', 'fatAA', 'metaBD', 'tendFat']) { const vs = out.map(r => r[f]).filter(v => v != null); tot[f] = vs.length ? vs.reduce((a, b) => a + b, 0) : null; }
+  out.push(tot);
+  return out;
+}
+function renderFatMeta(C){
+  const card = $('#fatMetaCard'), tb = $('#fatMetaTable');
+  const temGer = C.negFatFonte === 'base';
+  if (!temGer && ui.fatMetaView === 'ger') ui.fatMetaView = 'cat';
+  document.querySelectorAll('#fatMetaView button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.v === (ui.fatMetaView || 'cat')); if (b.dataset.v === 'ger') { b.disabled = !temGer; b.title = temGer ? '' : 'Entra quando a base trouxer a coluna Neg Fat por gerência'; } });
+  if (state.vendas.temFat === false) { card.hidden = true; return; }
+  card.hidden = false;
+  if (!C.negFatFonte) {
+    $('#fatMetaHint').textContent = 'Valor faturado MTD × meta Neg Fat';
+    tb.innerHTML = `<tbody><tr><td class="empty">${ui.gerSel ? 'A meta Neg Fat que está no painel é só da BAND por categoria. Para filtrar por gerência, a base precisa trazer a coluna <b>Neg Fat</b> por gerência.' : 'A meta de faturamento (<b>Neg Fat</b>) ainda não veio na base. Inclua a coluna Neg Fat no arquivo e importe.'}</td></tr></tbody>`;
+    return;
+  }
+  $('#fatMetaHint').textContent = 'Valor faturado MTD × Neg Fat, por categoria';
+  const rows = fatMetaRows(C, 'cat');
+  const has = f => rows.some(r => r[f] != null);
+  const cols = [['negFat', 'Neg Fat (meta)'], ['fat', 'Valor faturado MTD']];
+  let h = `<thead><tr class="h"><th class="first">Categoria</th><th class="n">Neg Fat (meta)</th><th class="n">Valor faturado MTD</th><th class="n">% da meta</th><th class="n">Falta p/ meta</th>${has('tendFat') ? '<th class="n">Tend Fat</th><th class="n">Tend x Neg Fat</th>' : ''}${has('metaBD') ? '<th class="n">Meta BD Fat</th>' + (has('tendFat') ? '<th class="n">Tend x BD Fat</th>' : '') : ''}${has('fatAA') ? '<th class="n">Fat ano anterior</th>' + (has('tendFat') ? '<th class="n">Tend x A.A.</th>' : '') : ''}</tr></thead><tbody>`;
+  rows.forEach(r => {
+    const p = r.negFat ? r.fat / r.negFat : null, falta = r.negFat != null ? Math.max(0, r.negFat - r.fat) : null;
+    h += `<tr${r.total ? ' class="total"' : ''}><td class="first">${r.sw ? `<span class="sw" style="background:var(${r.sw});margin-right:6px;vertical-align:-1px"></span>` : ''}${esc(r.nome)}</td>
+      <td class="n">${fBRL(r.negFat)}</td><td class="n">${fBRL(r.fat)}</td>
+      <td class="n p-${status(p)}">${p != null ? ST_ICON[status(p)] + ' ' : ''}${fPct(p)}</td>
+      <td class="n ${falta > 0 ? 'neg' : ''}">${falta > 0 ? fBRL(falta) : (falta === 0 ? '✓ batida' : '—')}</td>
+      ${has('tendFat') ? `<td class="n">${fBRL(r.tendFat)}</td>${fmtVar(pctVar(r.tendFat, r.negFat))}` : ''}
+      ${has('metaBD') ? `<td class="n">${fBRL(r.metaBD)}</td>${has('tendFat') ? fmtVar(pctVar(r.tendFat, r.metaBD)) : ''}` : ''}
+      ${has('fatAA') ? `<td class="n">${fBRL(r.fatAA)}</td>${has('tendFat') ? fmtVar(pctVar(r.tendFat, r.fatAA)) : ''}` : ''}</tr>`;
+  });
+  tb.innerHTML = h + '</tbody>';
+}
+function renderFat(C){
+  renderFatMeta(C);
+  document.querySelectorAll('#fatPer button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.v === (fatPer() === 'fh' ? 'hoje' : 'mes')); if (b.dataset.v === 'hoje') { b.disabled = !state.vendas.temFatHoje; b.title = state.vendas.temFatHoje ? '' : 'A base carregada não tem Valor Faturado (WF Online)'; } });
+  if (state.vendas.temFat === false) {
+    const aviso = `<div class="empty">A base carregada (${esc(state.vendas.fonte || '')}) não traz faturamento em R$. Assim que o flash com faturamento for importado, os valores aparecem aqui.</div>`;
+    $('#fatKpis').innerHTML = `<div class="card kpi"><div class="k-top"><span class="k-name">Faturamento ${TL()}</span></div><div class="k-val">—</div><div class="k-lbl">sem faturamento na base atual</div></div>`;
+    $('#fatLegend').innerHTML = ''; $('#fatChart').innerHTML = aviso; $('#fatTable').innerHTML = `<tbody><tr><td>${aviso}</td></tr></tbody>`;
+    return;
+  }
+  C = fatView(C);
+  $('#fatHint').textContent = (fatPer() === 'fh' ? 'Hoje (WF Online)' : 'MTD') + ', ordenado pelo total';
+  let k = `<div class="card kpi"><div class="k-top"><span class="k-name">Faturamento ${TL()}</span><span class="chip na">${fatPerTxt()}</span></div><div class="k-val">${fBRLc(C.fatTot)}</div><div class="k-row"><span>Total</span><b>${fBRL(C.fatTot)}</b></div>${(() => { const m = CATK.every(c => C.tot[c].negFat) ? CATK.reduce((x, c) => x + C.tot[c].negFat, 0) : null; return fatPer() === 'fat' && m ? `<div class="k-row"><span>Meta (Neg Fat)</span><b>${fBRLc(m)}</b></div><div class="k-row"><span>% da meta</span><b>${chip(C.fatTot / m, fPct(C.fatTot / m))}</b></div>` : ''; })()}<div class="k-row"><span>Gerências</span><b>${C.gers.length}</b></div></div>`;
+  CATS.forEach(c => { const v = C.tot[c.k].fat; k += `<div class="card kpi"><div class="k-top"><span class="k-name"><span class="sw" style="background:var(${c.v})"></span>${esc(c.n)}</span></div><div class="k-val">${fBRLc(v)}</div><div class="k-row"><span>Participação</span><b>${C.fatTot ? fPct(v / C.fatTot) : '—'}</b></div>${fatPer() === 'fat' && C.tot[c.k].negFat ? `<div class="k-row"><span>Meta (Neg Fat)</span><b>${fBRLc(C.tot[c.k].negFat)}</b></div><div class="k-row"><span>% da meta</span><b>${chip(v / C.tot[c.k].negFat, fPct(v / C.tot[c.k].negFat))}</b></div>` : ''}<div class="k-row"><span>${fatPer() === 'fh' ? 'R$ / volume pedido' : 'R$ / volume'}</span><b>${C.tot[c.k].real ? brl2.format(v / C.tot[c.k].real) : '—'}</b></div></div>`; });
+  $('#fatKpis').innerHTML = k;
+  document.querySelectorAll('#fatMode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === ui.fatMode));
+  $('#fatLegend').innerHTML = CATS.map(c => `<span class="it"><span class="sw" style="background:var(${c.v})"></span>${esc(c.n)}</span>`).join('');
+  const gers = [...C.gers].sort((a, b) => C.fatG[b] - C.fatG[a]);
+  const maxT = Math.max(1, ...gers.map(g => C.fatG[g]));
+  let h = '<div class="bars">';
+  gers.forEach(g => {
+    const T = C.fatG[g] || 0, base = ui.fatMode === 'mix' ? (T || 1) : maxT;
+    h += `<div class="bar-row" style="grid-template-columns:64px 1fr 92px"><span class="nm">${esc(gerLabel(g))}</span><div class="stack">`;
+    CATS.forEach(c => { const v = C.rows[g][c.k].fat; if (!v) return; TIPS[`f-${g}-${c.k}`] = () => [`${gerLabel(g)} · ${c.n}`, [['Faturamento', fBRL(v)], ['% da gerência', fPct(T ? v / T : null)], ['% da categoria na ' + TL(), fPct(C.tot[c.k].fat ? v / C.tot[c.k].fat : null)]]]; h += `<i data-tip="f-${esc(g)}-${c.k}" style="width:calc(${(v / base * 100).toFixed(3)}% - 2px);background:var(${c.v})"></i>`; });
+    h += `</div><span class="vl">${ui.fatMode === 'mix' ? fPct(C.fatTot ? T / C.fatTot : null) : fBRLc(T)}</span></div>`;
+  });
+  h += '</div>';
+  if (ui.fatMode === 'mix') h += `<div style="font-size:12px;color:var(--muted);margin-top:8px">Cada barra = 100% do faturamento da gerência. À direita, a participação da gerência no total da ${TL()}.</div>`;
+  const fc = $('#fatChart'); fc.innerHTML = h; bindTips(fc);
+  let t = `<thead><tr class="h"><th class="first">Gerência</th>${CATS.map(c => `<th class="n">${esc(c.full)}</th>`).join('')}<th class="n">TOTAL</th><th class="n">% ${TL()}</th></tr></thead><tbody>`;
+  C.gers.forEach(g => { t += `<tr><td class="first">${esc(gerLabel(g))}</td>${CATS.map(c => `<td class="n">${C.rows[g][c.k].fat ? fBRL(C.rows[g][c.k].fat) : '—'}</td>`).join('')}<td class="n"><b>${fBRL(C.fatG[g])}</b></td><td class="n">${fPct(C.fatTot ? C.fatG[g] / C.fatTot : null)}</td></tr>`; });
+  t += `<tr class="total"><td class="first">Soma</td>${CATS.map(c => `<td class="n">${fBRL(C.tot[c.k].fat)}</td>`).join('')}<td class="n">${fBRL(C.fatTot)}</td><td class="n">100,0%</td></tr></tbody>`;
+  $('#fatTable').innerHTML = t;
+}
+function exportFat(C){
+  const lines = [['GERENCIA', ...CATS.map(c => c.full), 'TOTAL'].join(';')];
+  C.gers.forEach(g => lines.push([gerLabel(g), ...CATS.map(c => csvNum(C.rows[g][c.k].fat)), csvNum(C.fatG[g])].join(';')));
+  lines.push(['Soma', ...CATS.map(c => csvNum(C.tot[c.k].fat)), csvNum(C.fatTot)].join(';'));
+  download(`faturamento_band_${stamp()}.csv`, '﻿' + lines.join('\r\n'), 'text/csv;charset=utf-8');
+}
+
+/* ============ ADMINISTRADOR ============ */
+/* Para trocar a senha: entre como admin > Administração > "Trocar senha" e substitua a linha abaixo. */
+const ADMIN_HASH = "f3035f56913cd8a8c351c4365e47ddf338330968a9dd8b8e5cb3e036cf4ce724";
+const ADMIN_TTL_H = 8;                  // sessão de admin expira em 8 h (ou ao fechar o navegador)
+const SS_ADMIN = 'wfneg.admin.v1';
+const sess = {
+  get(k){ try{ const v = sessionStorage.getItem(k); return v ? JSON.parse(v) : null; }catch(e){ return null; } },
+  set(k,v){ try{ sessionStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ sessionStorage.removeItem(k); }catch(e){} }
+};
+function sha256(str){
+  const msg = new TextEncoder().encode(str);
+  const K = new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+  const H = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+  const l = msg.length, nb = ((l + 9 + 63) >> 6) << 6, buf = new Uint8Array(nb);
+  buf.set(msg); buf[l] = 0x80;
+  const dv = new DataView(buf.buffer); dv.setUint32(nb - 4, (l * 8) >>> 0); dv.setUint32(nb - 8, Math.floor(l * 8 / 4294967296));
+  const W = new Uint32Array(64), r = (x, n) => (x >>> n) | (x << (32 - n));
+  for (let o = 0; o < nb; o += 64) {
+    for (let i = 0; i < 16; i++) W[i] = dv.getUint32(o + i * 4);
+    for (let i = 16; i < 64; i++) { const a = W[i-15], b = W[i-2]; W[i] = (W[i-16] + (r(a,7) ^ r(a,18) ^ (a >>> 3)) + W[i-7] + (r(b,17) ^ r(b,19) ^ (b >>> 10))) >>> 0; }
+    let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for (let i = 0; i < 64; i++) {
+      const t1 = (h + (r(e,6) ^ r(e,11) ^ r(e,25)) + ((e & f) ^ (~e & g)) + K[i] + W[i]) >>> 0;
+      const t2 = ((r(a,2) ^ r(a,13) ^ r(a,22)) + ((a & b) ^ (a & c) ^ (b & c))) >>> 0;
+      h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+    }
+    H[0] += a; H[1] += b; H[2] += c; H[3] += d; H[4] += e; H[5] += f; H[6] += g; H[7] += h;
+  }
+  return Array.from(H, x => x.toString(16).padStart(8, '0')).join('');
+}
+function hashSenha(p){ let h = 'wfband|' + p; for (let i = 0; i < 2000; i++) h = sha256(h + '|' + i); return h; }
+function isAdmin(){ const s = sess.get(SS_ADMIN); return !!(s && s.h === ADMIN_HASH && s.exp > Date.now()); }
+function applyRole(){
+  const adm = isAdmin();
+  document.body.classList.toggle('is-admin', adm);
+  if (!adm && ui.tab === 'import') setTab('geral');
+}
+let loginFails = 0, loginLockUntil = 0;
+function openLogin(){
+  if (isAdmin()) { setTab('import'); return; }
+  $('#loginMsg').className = 'msg'; $('#pwd').value = '';
+  $('#loginModal').hidden = false; setTimeout(() => $('#pwd').focus(), 30);
+}
+function closeLogin(){ $('#loginModal').hidden = true; }
+function doLogin(e){
+  e.preventDefault();
+  const m = $('#loginMsg');
+  if (Date.now() < loginLockUntil) { m.className = 'msg show err'; m.textContent = `Muitas tentativas. Aguarde ${Math.ceil((loginLockUntil - Date.now()) / 1000)} s.`; return; }
+  if (hashSenha($('#pwd').value) === ADMIN_HASH) {
+    loginFails = 0; sess.set(SS_ADMIN, {h: ADMIN_HASH, exp: Date.now() + ADMIN_TTL_H * 3600e3});
+    closeLogin(); applyRole(); addLog('Acesso', 'Entrada do administrador'); renderAll(); setTab('import');
+  } else {
+    loginFails++; if (loginFails >= 5) { loginLockUntil = Date.now() + 30000; loginFails = 0; }
+    m.className = 'msg show err'; m.textContent = 'Senha incorreta.'; $('#pwd').select();
+  }
+}
+function logout(){ sess.del(SS_ADMIN); applyRole(); renderAll(); }
+
+/* ---- publicar para todos: grava dados_neg_vendas.js e dados_neg_metas.js na pasta do painel ---- */
+let dirHandle = null;
+const isoLocal = t => { const d = new Date(t); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`; };
+function jsDaBase(kind){
+  const o = kind === 'vendas' ? state.vendas : state.metas, linhas = [];
+  Object.keys(o.d || {}).sort().forEach(g => CATK.forEach(c => {
+    const x = (o.d[g] || {})[c]; if (!x) return;
+    const base = {GERENCIA: gerLabel(g), CATEGORIA: CAT[c].full};
+    if (kind === 'vendas') { base.VOLUME = x.vol; if (o.temPedidos) base.PEDIDOS_DIA = x.ped; if (o.temFat !== false) base.FATURAMENTO = x.fat; if (o.temFatHoje) base.FATURAMENTO_HOJE = x.fh || 0; }
+    else { base.NEG = x.neg ?? null; if (o.metaDiaEm) base.META_DIA = x.metaDia ?? null; if (x.negFat != null) base.NEG_FAT = x.negFat; if (x.fatAA != null) base.FAT_ANO_ANTERIOR = x.fatAA; if (x.metaBD != null) base.META_BD_FAT = x.metaBD; if (x.tendFat != null) base.TEND_FAT = x.tendFat; }
+    linhas.push(base);
+  }));
+  const head = kind === 'vendas'
+    ? `  "atualizado": "${isoLocal(o.atualizado || Date.now())}",\n`
+    : `  "atualizado": "${isoLocal(Date.now())}",\n  "baseMetas": ${EMBED.metasAt || 0},\n  "metaDiaEm": ${o.metaDiaEm ? '"' + isoLocal(o.metaDiaEm) + '"' : 'null'},\n  "negFonte": ${JSON.stringify(o.negFonte || o.fonte || null)},\n`;
+  const nomeVar = kind === 'vendas' ? '__BASE_NEG_VENDAS__' : '__BASE_NEG_METAS__';
+  return `// Publicado pelo painel Fechamento NEG - BANDEIRANTES em ${fDateTime(Date.now())}. Manter na MESMA pasta do HTML.\nwindow.${nomeVar} = {\n${head}  "linhas": [\n${linhas.map(x => '    ' + JSON.stringify(x)).join(',\n')}\n  ]\n};\n`;
+}
+async function publicarTudo(){
+  const msg = $('#msgPub');
+  const arquivos = [['dados_neg_vendas.js', jsDaBase('vendas')], ['dados_neg_metas.js', jsDaBase('metas')]];
+  if (window.showDirectoryPicker) {
+    try {
+      if (!dirHandle) dirHandle = await window.showDirectoryPicker({id: 'wfneg', mode: 'readwrite'});
+      let perm = await dirHandle.queryPermission({mode: 'readwrite'});
+      if (perm !== 'granted') perm = await dirHandle.requestPermission({mode: 'readwrite'});
+      if (perm !== 'granted') throw new Error('Sem permissão para gravar na pasta.');
+      for (const [nome, txt] of arquivos) { const fh = await dirHandle.getFileHandle(nome, {create: true}), w = await fh.createWritable(); await w.write(txt); await w.close(); }
+      msg.className = 'msg show ok'; msg.innerHTML = `Publicado na pasta <b>${esc(dirHandle.name)}</b> (dados_neg_vendas.js e dados_neg_metas.js). Quem estiver com o painel aberto vê a mudança na próxima leitura (até 10 min).`;
+      addLog('Publicação', `dados_neg_vendas.js e dados_neg_metas.js gravados na pasta ${dirHandle.name}`);
+      return;
+    } catch (e) {
+      if (e && e.name === 'AbortError') return;
+      dirHandle = null;
+      msg.className = 'msg show wn'; msg.textContent = 'Não consegui gravar direto na pasta (' + (e.message || e) + '). Baixei os 2 arquivos: salve-os na pasta do painel.';
+    }
+  } else {
+    msg.className = 'msg show wn'; msg.innerHTML = 'Este navegador não grava direto na pasta. Baixei <b>dados_neg_vendas.js</b> e <b>dados_neg_metas.js</b>: salve os dois na mesma pasta do painel, substituindo os anteriores.';
+  }
+  for (const [nome, txt] of arquivos) { download(nome, txt, 'text/javascript;charset=utf-8'); await new Promise(r => setTimeout(r, 400)); }
+  addLog('Publicação', 'dados_neg_vendas.js e dados_neg_metas.js baixados para salvar na pasta');
+}
+function gerarSenha(){
+  const a = $('#novaSenha').value, b = $('#novaSenha2').value, m = $('#msgSenha');
+  if (a.length < 6) { m.className = 'msg show err'; m.textContent = 'Use pelo menos 6 caracteres.'; return; }
+  if (a !== b) { m.className = 'msg show err'; m.textContent = 'As duas senhas não conferem.'; return; }
+  const linha = `const ADMIN_HASH = "${hashSenha(a)}";`;
+  m.className = 'msg show ok';
+  m.innerHTML = `Abra o HTML no Bloco de Notas, procure <code>ADMIN_HASH</code> e troque a linha inteira por:<pre>${esc(linha)}</pre>`;
+  $('#novaSenha').value = ''; $('#novaSenha2').value = '';
+}
+
+/* ============ EXPORTAR PARA EXCEL (formatado) ============ */
+const EXCEL_URLS = [
+  'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js',
+  'https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js'
+];
+async function loadExcelJS(){
+  if (window.ExcelJS) return window.ExcelJS;
+  for (const url of EXCEL_URLS) {
+    const ok = await new Promise(res => { const s = document.createElement('script'); s.src = url; s.onload = () => res(true); s.onerror = () => { s.remove(); res(false); }; document.head.appendChild(s); });
+    if (ok && window.ExcelJS) return window.ExcelJS;
+  }
+  throw new Error('Não consegui carregar o gerador de Excel (verifique a internet).');
+}
+const XL = {
+  font: 'Aptos Display', ink: 'FF0B0B0B', ink2: 'FF52514E', muted: 'FF898781',
+  head: 'FFF0EFEC', grid: 'FFE1E0D9', axis: 'FFC3C2B7',
+  st: {good: ['FFE3F4E3', 'FF006300'], warn: ['FFFDF1D6', 'FF8A5A00'], bad: ['FFFBE4E3', 'FFB3302F']},
+  cat: {REF: 'FFE3837C', CER: 'FF358554', AGU: 'FF5A8DD6', STI: 'FFDCA53F', DES: 'FFD884AC'}
+};
+const xFill = argb => ({type: 'pattern', pattern: 'solid', fgColor: {argb}});
+const xThin = argb => ({style: 'thin', color: {argb}});
+function xTitle(ws, lastCol, subtitulo){
+  ws.mergeCells(1, 1, 1, lastCol); ws.mergeCells(2, 1, 2, lastCol);
+  const t = ws.getCell(1, 1); t.value = 'Fechamento NEG - BANDEIRANTES'; t.font = {name: XL.font, size: 16, bold: true, color: {argb: XL.ink}};
+  const s = ws.getCell(2, 1); s.value = subtitulo; s.font = {name: XL.font, size: 10, color: {argb: XL.ink2}};
+  ws.getRow(1).height = 24;
+}
+function xHead(cell, txt, opts){
+  cell.value = txt; opts = opts || {};
+  cell.font = {name: XL.font, size: opts.size || 9, bold: true, color: {argb: opts.color || XL.ink2}};
+  cell.fill = xFill(XL.head);
+  cell.alignment = {horizontal: opts.h || 'center', vertical: 'middle', wrapText: true};
+  cell.border = {top: xThin(XL.grid), bottom: xThin(XL.grid), left: xThin(XL.grid), right: xThin(XL.grid)};
+}
+function subtitulo(){
+  const v = state.vendas, m = state.metas;
+  return `Base atualizada em ${v.atualizado ? fDateTime(v.atualizado) : '—'}  ·  ${ui.gerSel ? 'Gerências: ' + ui.gerSel.map(gerLabel).join(', ') + '  ·  ' : ''}NEG: ${m.negFonte || m.fonte || '—'}  ·  Exportado em ${fDateTime(Date.now())}`;
+}
+function sheetClassic(wb, C, cats){
+  const ws = wb.addWorksheet('Visão Padrão', {views: [{state: 'frozen', xSplit: 1, ySplit: 5, showGridLines: false}]});
+  const last = 1 + cats.length * CL_COLS.length;
+  xTitle(ws, Math.min(last, 12), subtitulo());
+  ws.mergeCells(3, 1, 5, 1); xHead(ws.getCell(3, 1), 'GC', {size: 10, color: XL.ink});
+  cats.forEach((cat, i) => {
+    const c0 = 2 + i * CL_COLS.length;
+    ws.mergeCells(3, c0, 3, c0 + CL_COLS.length - 1);
+    const g = ws.getCell(3, c0); xHead(g, cat.full, {size: 11, color: XL.ink});
+    g.border = {top: {style: 'thick', color: {argb: XL.cat[cat.k]}}, bottom: xThin(XL.grid), left: {style: 'medium', color: {argb: XL.axis}}, right: xThin(XL.grid)};
+    ws.mergeCells(4, c0, 4, c0 + CL_MES - 1); xHead(ws.getCell(4, c0), 'VOLUME MÊS', {color: XL.muted});
+    ws.mergeCells(4, c0 + CL_MES, 4, c0 + CL_COLS.length - 1); xHead(ws.getCell(4, c0 + CL_MES), 'VOLUME DIA', {color: XL.muted});
+    CL_COLS.forEach((col, j) => xHead(ws.getCell(5, c0 + j), col.l));
+  });
+  ws.getRow(3).height = 22; ws.getRow(5).height = 30;
+  const writeRow = (r, name, get, total) => {
+    const a = ws.getCell(r, 1); a.value = name;
+    a.font = {name: XL.font, size: 10, bold: true, color: {argb: XL.ink}};
+    a.border = {bottom: xThin(XL.grid), right: xThin(XL.grid)};
+    if (total) { a.fill = xFill(XL.head); a.border.top = {style: 'medium', color: {argb: XL.axis}}; }
+    cats.forEach((cat, i) => {
+      const o = get(cat.k), c0 = 2 + i * CL_COLS.length;
+      CL_COLS.forEach((col, j) => {
+        const cell = ws.getCell(r, c0 + j);
+        let v = o[col.k];
+        if (col.ped && (!state.vendas.temPedidos || !v)) v = null;
+        cell.value = v == null || !isFinite(v) ? null : v;
+        cell.numFmt = col.pct ? '0.0%' : (col.sign ? '#,##0;[Red]-#,##0' : '#,##0');
+        cell.font = {name: XL.font, size: 10, bold: !!total, color: {argb: XL.ink}};
+        cell.alignment = {horizontal: 'right', vertical: 'middle'};
+        cell.border = {bottom: xThin(XL.grid)};
+        if (j === 0) cell.border.left = {style: 'medium', color: {argb: XL.axis}};
+        if (total) { cell.fill = xFill(XL.head); cell.border.top = {style: 'medium', color: {argb: XL.axis}}; }
+        if (col.pct && v != null) {
+          const s = status(v); if (XL.st[s]) { cell.fill = xFill(XL.st[s][0]); cell.font = Object.assign({}, cell.font, {bold: true, color: {argb: XL.st[s][1]}}); }
+        }
+      });
+    });
+  };
+  let r = 6;
+  C.gers.forEach(g => writeRow(r++, gerLabel(g), c => C.rows[g][c]));
+  writeRow(r++, TL(), c => C.tot[c], true);
+  r++;
+  const leg = ws.getCell(r, 1);
+  leg.value = '✓ ≥ 100%   ! 95–99,9%   ✕ < 95%   ·   REAL+V.D. = Realizado + WF Online · META DIA = Meta Dia da base · DIF. = PEDIDOS − META DIA · REAL x NEG = REAL+V.D. − NEG';
+  leg.font = {name: XL.font, size: 9, color: {argb: XL.muted}};
+  ws.getColumn(1).width = 11;
+  cats.forEach((c, i) => CL_COLS.forEach((col, j) => { ws.getColumn(2 + i * CL_COLS.length + j).width = col.pct ? 9 : col.k === 'real' ? 12 : 11; }));
+  ws.pageSetup = {orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9};
+  return ws;
+}
+function sheetFat(wb, C){
+  C = fatView(C);
+  const ws = wb.addWorksheet('Faturamento', {views: [{state: 'frozen', xSplit: 1, ySplit: 3, showGridLines: false}]});
+  const last = CATS.length + 3;
+  xTitle(ws, last, 'Faturamento ' + (fatPer() === 'fh' ? 'de hoje (WF Online)' : 'MTD') + '  ·  ' + subtitulo());
+  xHead(ws.getCell(3, 1), 'GERÊNCIA', {h: 'left', color: XL.ink});
+  CATS.forEach((c, i) => { const h = ws.getCell(3, 2 + i); xHead(h, c.full, {color: XL.ink}); h.border = Object.assign({}, h.border, {top: {style: 'thick', color: {argb: XL.cat[c.k]}}}); });
+  xHead(ws.getCell(3, CATS.length + 2), 'TOTAL', {color: XL.ink}); xHead(ws.getCell(3, CATS.length + 3), '% ' + TL(), {color: XL.ink});
+  ws.getRow(3).height = 24;
+  const fmt = '"R$" #,##0.00;[Red]-"R$" #,##0.00';
+  const line = (r, name, vals, total, pct, bold) => {
+    const a = ws.getCell(r, 1); a.value = name; a.font = {name: XL.font, size: 10, bold: true, color: {argb: XL.ink}}; a.border = {bottom: xThin(XL.grid)};
+    [...vals, pct].forEach((v, j) => {
+      const cell = ws.getCell(r, 2 + j); cell.value = v == null || !isFinite(v) ? null : v;
+      cell.numFmt = j === vals.length ? '0.0%' : fmt;
+      cell.font = {name: XL.font, size: 10, bold: !!(total || (bold && j === vals.length - 1)), color: {argb: XL.ink}};
+      cell.border = {bottom: xThin(XL.grid)};
+    });
+    if (total) for (let j = 1; j <= last; j++) { const c = ws.getCell(r, j); c.fill = xFill(XL.head); c.border = Object.assign({}, c.border, {top: {style: 'medium', color: {argb: XL.axis}}}); }
+  };
+  let r = 4;
+  C.gers.forEach(g => line(r++, gerLabel(g), [...CATS.map(c => C.rows[g][c.k].fat || null), C.fatG[g]], false, C.fatTot ? C.fatG[g] / C.fatTot : null, true));
+  line(r++, 'Soma', [...CATS.map(c => C.tot[c.k].fat), C.fatTot], true, C.fatTot ? 1 : null);
+  if (state.vendas.temFat === false) { const n = ws.getCell(r + 1, 1); n.value = 'A base carregada não trouxe a coluna Valor faturado.'; n.font = {name: XL.font, size: 9, color: {argb: 'FFB3302F'}}; }
+  ws.getColumn(1).width = 12; for (let j = 2; j <= CATS.length + 1; j++) ws.getColumn(j).width = 20; ws.getColumn(CATS.length + 2).width = 22; ws.getColumn(CATS.length + 3).width = 10;
+  ws.pageSetup = {orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9};
+  return ws;
+}
+function sheetFatMeta(wb, C){
+  const ws = wb.addWorksheet('Meta Faturamento', {views: [{state: 'frozen', xSplit: 1, ySplit: 3, showGridLines: false}]});
+  const rows = fatMetaRows(C, 'cat'), has = f => rows.some(r => r[f] != null);
+  const cols = [['negFat', 'Neg Fat (meta)', 'brl'], ['fat', 'Valor faturado MTD', 'brl'], ['_p', '% da meta', 'pct'], ['_falta', 'Falta p/ meta', 'brl']];
+  if (has('tendFat')) cols.push(['tendFat', 'Tend Fat', 'brl'], ['_tn', 'Tend x Neg Fat', 'var']);
+  if (has('metaBD')) { cols.push(['metaBD', 'Meta BD Fat', 'brl']); if (has('tendFat')) cols.push(['_tb', 'Tend x BD Fat', 'var']); }
+  if (has('fatAA')) { cols.push(['fatAA', 'Fat ano anterior', 'brl']); if (has('tendFat')) cols.push(['_ta', 'Tend x A.A.', 'var']); }
+  xTitle(ws, cols.length + 1, 'Meta de faturamento (Neg Fat) × valor faturado MTD' + (C.negFatFonte === 'band' ? ' (meta BAND por categoria)' : '') + '  ·  ' + subtitulo());
+  xHead(ws.getCell(3, 1), 'CATEGORIA', {h: 'left', color: XL.ink});
+  cols.forEach((c, j) => xHead(ws.getCell(3, 2 + j), c[1].toUpperCase(), {color: XL.ink}));
+  ws.getRow(3).height = 28;
+  rows.forEach((r, i) => {
+    const R = 4 + i, p = r.negFat ? r.fat / r.negFat : null;
+    const val = {_p: p, _falta: r.negFat != null ? Math.max(0, r.negFat - r.fat) : null, _tn: pctVar(r.tendFat, r.negFat), _tb: pctVar(r.tendFat, r.metaBD), _ta: pctVar(r.tendFat, r.fatAA)};
+    const a = ws.getCell(R, 1); a.value = r.nome; a.font = {name: XL.font, size: 10, bold: true, color: {argb: XL.ink}}; a.border = {bottom: xThin(XL.grid)};
+    const catK = CATS.find(c => c.full === r.nome); if (catK) a.border.left = {style: 'thick', color: {argb: XL.cat[catK.k]}};
+    cols.forEach((c, j) => {
+      const cell = ws.getCell(R, 2 + j), v = c[0] in val ? val[c[0]] : r[c[0]];
+      cell.value = v == null || !isFinite(v) ? null : v;
+      cell.numFmt = c[2] === 'brl' ? '"R$" #,##0' : c[2] === 'pct' ? '0.0%' : '+0.0%;-0.0%';
+      cell.font = {name: XL.font, size: 10, bold: !!r.total, color: {argb: XL.ink}};
+      cell.border = {bottom: xThin(XL.grid)};
+      if (c[2] === 'pct' && v != null) { const s = status(v); if (XL.st[s]) { cell.fill = xFill(XL.st[s][0]); cell.font = Object.assign({}, cell.font, {bold: true, color: {argb: XL.st[s][1]}}); } }
+      if (c[2] === 'var' && v != null) cell.font = Object.assign({}, cell.font, {bold: true, color: {argb: v >= 0 ? 'FF006300' : 'FFB3302F'}});
+    });
+    if (r.total) for (let j = 1; j <= cols.length + 1; j++) { const c = ws.getCell(R, j); c.fill = c.fill && c.fill.fgColor && c.fill.fgColor.argb !== XL.head && j > 1 && cols[j-2][2] === 'pct' ? c.fill : xFill(XL.head); c.border = Object.assign({}, c.border, {top: {style: 'medium', color: {argb: XL.axis}}}); }
+  });
+  ws.getColumn(1).width = 16; cols.forEach((c, j) => ws.getColumn(2 + j).width = c[2] === 'brl' ? 18 : 13);
+  ws.pageSetup = {orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, paperSize: 9};
+}
+async function exportExcel(C, primeira, btn){
+  const old = btn ? btn.innerHTML : null;
+  try {
+    if (btn) { btn.disabled = true; btn.textContent = 'Gerando Excel…'; }
+    const ExcelJS = await loadExcelJS();
+    const wb = new ExcelJS.Workbook(); wb.creator = 'Fechamento NEG - BANDEIRANTES'; wb.created = new Date();
+    const cats = ui.classicCat === 'ALL' ? CATS : CATS.filter(c => c.k === ui.classicCat);
+    if (primeira === 'fat') { sheetFat(wb, C); if (C.negFatFonte) sheetFatMeta(wb, C); sheetClassic(wb, C, CATS); }
+    else { sheetClassic(wb, C, cats); sheetFat(wb, C); if (C.negFatFonte) sheetFatMeta(wb, C); }
+    const buf = await wb.xlsx.writeBuffer();
+    const blob = new Blob([buf], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Fechamento_NEG_BANDEIRANTES_${stamp()}.xlsx`;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  } catch (e) {
+    alertMsg(e.message || String(e));
+  } finally {
+    if (btn) { btn.disabled = false; btn.innerHTML = old; }
+  }
+}
+function alertMsg(t){ const b = $('#banner'); b.innerHTML = esc(t); b.classList.add('show'); setTimeout(renderBanner, 8000); }
+
+/* ============ FILTRO DE GERÊNCIA (todas as abas) ============ */
+let gerDraft = null;   // seleção em edição enquanto o menu está aberto
+function renderGerFilter(C){
+  const all = C.allGers, sel = ui.gerSel;
+  const btn = $('#gerBtn');
+  $('#gerBtnTxt').textContent = !sel ? 'Todas as gerências' : sel.length <= 3 ? sel.map(gerLabel).join(', ') : `${sel.length} gerências`;
+  btn.classList.toggle('on', !!sel);
+  $('#gerNote').innerHTML = sel ? `Mostrando <b>${sel.length} de ${all.length}</b> gerências · totais = soma da seleção` : '';
+  $('#gerClear').hidden = !sel;
+  if ($('#gerMenu').hidden) renderGerList(all);
+}
+function renderGerList(all){
+  const cur = gerDraft || new Set(ui.gerSel || all);
+  $('#gerList').innerHTML = all.map(g => `<label><input type="checkbox" value="${esc(g)}"${cur.has(g) ? ' checked' : ''}>${esc(gerLabel(g))}</label>`).join('');
+  $('#gerList').querySelectorAll('input').forEach(i => i.onchange = () => { if (i.checked) gerDraft.add(i.value); else gerDraft.delete(i.value); applyGerDraft(); });
+}
+function applyGerDraft(){
+  const all = CUR.allGers;
+  ui.gerSel = (!gerDraft.size || gerDraft.size === all.length) ? null : all.filter(g => gerDraft.has(g));
+  saveUi(); renderAll();
+}
+function openGerMenu(){ gerDraft = new Set(ui.gerSel || CUR.allGers); renderGerList(CUR.allGers); $('#gerMenu').hidden = false; $('#gerBtn').setAttribute('aria-expanded', 'true'); }
+function closeGerMenu(){ if ($('#gerMenu').hidden) return; $('#gerMenu').hidden = true; $('#gerBtn').setAttribute('aria-expanded', 'false'); gerDraft = null; renderGerFilter(CUR); }
+function bindGerFilter(){
+  $('#gerBtn').onclick = e => { e.stopPropagation(); $('#gerMenu').hidden ? openGerMenu() : closeGerMenu(); };
+  $('#gerMenu').addEventListener('click', e => e.stopPropagation());
+  document.addEventListener('click', closeGerMenu);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeGerMenu(); });
+  $('#gerAll').onclick = () => { gerDraft = new Set(CUR.allGers); renderGerList(CUR.allGers); applyGerDraft(); };
+  $('#gerNone').onclick = () => { gerDraft = new Set(); renderGerList(CUR.allGers); applyGerDraft(); };
+  $('#gerClear').onclick = () => { ui.gerSel = null; saveUi(); renderAll(); };
+}
+
+/* ============ IMPORTAÇÃO (um único campo) ============ */
+async function readRowsFromFile(file){
+  const name = file.name.toLowerCase();
+  if (/\.(xlsx|xlsm|xls)$/.test(name)) {
+    if (!window.XLSX) throw new Error('O leitor de Excel não carregou (sem internet?). Salve o arquivo como CSV e importe de novo.');
+    const wb = XLSX.read(await file.arrayBuffer(), {type:'array', cellDates:true});
+    return {wb, sheets: wb.SheetNames.map(n => XLSX.utils.sheet_to_json(wb.Sheets[n], {header:1, raw:true, defval:null}))};
+  }
+  const buf = await file.arrayBuffer(); let txt = new TextDecoder('utf-8').decode(buf);
+  if (txt.includes('�')) txt = new TextDecoder('windows-1252').decode(buf);
+  return {sheets: [parseCSV(txt)]};
+}
+function showMsg(cls, html){ const m = $('#msgBase'); m.className = 'msg show ' + cls; m.innerHTML = html; }
+function saveVendas(v){ if (!store.set(LS.vendas, v)) throw new Error('Não consegui salvar no navegador (armazenamento bloqueado).'); }
+function saveMetas(m){ m.baseMetas = EMBED.metasAt || 0; if (!store.set(LS.metas, m)) throw new Error('Não consegui salvar no navegador (armazenamento bloqueado).'); }
+async function handleFile(file){
+  if (!file || !isAdmin()) return;
+  try {
+    const r = await readRowsFromFile(file);
+    const quando = file.lastModified || Date.now();
+    if (r.wb) {
+      const cl = tryClassic(r.wb);
+      if (cl) {
+        saveMetas(mergeMetas({d: cl.metas, campos:{neg:true, metaDia:false}, atualizado: Date.now(), fonte: 'Planilha Workflow: ' + file.name, importadoEm: Date.now()}, state.metas));
+        saveVendas({d: cl.vendas, atualizado: quando, fonte: 'Planilha Workflow: ' + file.name, importadoEm: Date.now(), temPedidos: true, temFat: true});
+        addLog('Planilha Workflow', `${file.name} — metas e vendas de ${Object.keys(cl.metas).length} gerências`);
+        showMsg('ok', `Planilha do Workflow lida: <b>NEG e vendas</b> de ${Object.keys(cl.metas).length} gerências. Horário: ${fDateTime(quando)} (data do arquivo).`);
+        state.ext = {vendas:null, metas:null, erros:[]}; resolveData(); renderAll(); return;
+      }
+    }
+    const rows = r.sheets.find(s => mapHeader(s));
+    if (!rows) {
+      const w = tryWide(r.sheets, file.name);
+      if (w) {
+        saveMetas(mergeMetas({d: w.d, campos: {[w.campo]: true}, atualizado: Date.now(), fonte: 'Importação: ' + file.name, importadoEm: Date.now()}, state.metas));
+        const nome = w.campo === 'neg' ? 'Meta NEG' : 'Neg Fat';
+        addLog('Importação', `${file.name} — ${nome} de ${Object.keys(w.d).length} gerências (gerência × categoria)`);
+        showMsg(w.avisos.length ? 'wn' : 'ok', `Importado: <b>${nome}</b> de ${Object.keys(w.d).length} gerências × ${w.cats} categorias (planilha gerência × categoria).${w.avisos.length ? '<br>' + w.avisos.map(esc).join('<br>') : ''}`);
+        state.ext = {vendas:null, metas:null, erros:[]}; resolveData(); renderAll(); return;
+      }
+    }
+    if (!rows && r.sheets.some(sh => sh.slice(0, 5).some(row => (row || []).some(v => classify(keyP(v)) === 'ger')))) throw new Error('A base veio sem a coluna de categoria (Agrupador Produto). O painel é aberto por gerência × categoria, então inclua a categoria na exportação, junto com Volume D-1, Valor Faturado D-1, Volume Online e Valor Faturado Online.');
+    if (!rows) throw new Error('Não reconheci o layout. O arquivo precisa ter as colunas de gerência e categoria e ao menos uma destas: Volume D-1, Valor Faturado D-1, Volume Online, Valor Faturado Online (ou Meta NEG / Neg Fat).');
+    const b = buildBase(rows);
+    const at = b.dtMax || quando;
+    const feito = [];
+    if (b.vendas) {
+      saveVendas(Object.assign(b.vendas, {atualizado: at, fonte: 'Importação: ' + file.name, importadoEm: Date.now(), linhas: b.linhas}));
+      feito.push(b.idx.real != null ? 'volume (D-1 + online)' : 'volume');
+      if (b.vendas.temPedidos) feito.push('pedidos do dia');
+      if (b.vendas.temFat) feito.push('faturamento');
+    }
+    if (b.metas) {
+      const m = mergeMetas(Object.assign(b.metas, {atualizado: Date.now(), metaDiaEm: b.metas.campos.metaDia ? at : null, fonte: 'Importação: ' + file.name, importadoEm: Date.now()}), state.metas);
+      saveMetas(m);
+      if (b.metas.campos.neg) feito.push('Meta NEG');
+      if (b.metas.campos.negFat) feito.push('Neg Fat (meta de faturamento)');
+      if (b.metas.campos.tendFat) feito.push('Tend Fat');
+      if (b.metas.campos.fatAA) feito.push('Fat ano anterior');
+      if (b.metas.campos.metaBD) feito.push('Meta BD Fat');
+    }
+    addLog('Importação', `${file.name} — ${feito.join(', ')} · ${Object.keys((b.vendas || b.metas).d).length} gerências`);
+    showMsg(b.avisos.length ? 'wn' : 'ok', `Importado: <b>${esc(feito.join(' · '))}</b> de ${Object.keys((b.vendas || b.metas).d).length} gerências (${b.linhas} linhas). Horário da base: <b>${fDateTime(at)}</b>${b.dtMax ? ' (coluna de data)' : ' (data do arquivo)'}.${b.avisos.length ? '<br>' + b.avisos.map(esc).join('<br>') : ''}`);
+    state.ext = {vendas:null, metas:null, erros:[]}; resolveData(); renderAll();
+  } catch (e) {
+    showMsg('err', esc(e.message || String(e)));
+    addLog('Erro', `${file.name}: ${e.message || e}`);
+  }
+}
+/* Planilha "larga": gerências nas linhas e categorias nas colunas (ex.: Neg Fat Dez26.xlsx) */
+function tryWide(sheets, fileName){
+  for (const rows of sheets) {
+    const hi = rows.findIndex(r => r && r.filter(v => normCat(v)).length >= 3);
+    if (hi < 0) continue;
+    const H = rows[hi], cols = H.map(normCat), gcol = cols.findIndex(c => !c);
+    if (gcol < 0) continue;
+    const txt = keyH(fileName) + ' ' + rows.slice(0, hi + 1).flat().map(keyH).join(' ');
+    if (/COMPROM/.test(txt)) throw new Error('Esta planilha gerência × categoria não traz Meta NEG nem Neg Fat — nada foi importado.');   // painel NEG: essa planilha é ignorada
+    const campo = /NEGFAT|METAFAT/.test(txt) ? 'negFat' : /NEG/.test(txt) ? 'neg' : null;
+    if (!campo) throw new Error('Planilha gerência × categoria: não identifiquei se é Meta NEG ou Neg Fat. Coloque "Meta NEG" ou "Neg Fat" no nome do arquivo ou no cabeçalho.');
+    const d = {}, avisos = []; let n = 0;
+    for (const r of rows.slice(hi + 1)) {
+      if (!r) continue; const g = normGer(r[gcol]); if (!g || SKIP_GER.has(g)) continue;
+      cols.forEach((c, j) => { if (!c) return; const v = num(r[j]); if (v == null) return; ((d[g] = d[g] || {})[c] = d[g][c] || {})[campo] = v; });
+      n++;
+    }
+    if (!n) continue;
+    const nc = new Set(cols.filter(Boolean)).size;
+    if (nc < CATK.length) avisos.push(`Só ${nc} das ${CATK.length} categorias vieram no arquivo — as outras mantêm o valor anterior.`);
+    return {d, campo, cats: nc, avisos};
+  }
+  return null;
+}
+function bindDrop(zoneSel, inputSel){
+  const z = $(zoneSel), inp = $(inputSel);
+  inp.addEventListener('change', () => { handleFile(inp.files[0]); inp.value = ''; });
+  ['dragenter', 'dragover'].forEach(ev => z.addEventListener(ev, e => { e.preventDefault(); z.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(ev => z.addEventListener(ev, e => { e.preventDefault(); z.classList.remove('over'); }));
+  z.addEventListener('drop', e => { const f = e.dataTransfer.files[0]; if (f) handleFile(f); });
+}
+function renderImportInfo(C){
+  const v = state.vendas, m = state.metas;
+  const dt = t => t ? fDateTime(t) : 'não informado';
+  $('#infoBase').innerHTML =
+    `<dt>Volume</dt><dd>${esc(v.fonte || '—')} · ${dt(v.atualizado)}</dd>` +
+    `<dt>Volume online</dt><dd>${v.temPedidos ? 'sim' : 'não informado'}</dd>` +
+    `<dt>Faturamento</dt><dd>${v.temFat === false ? '<span class="neg">não veio na base</span>' : 'sim'}</dd>` +
+    `<dt>Meta NEG</dt><dd>${esc(m.negFonte || m.fonte || '—')}</dd>` +
+    `<dt>Meta Dia</dt><dd>${ULTIMO_DIA ? 'último dia de vendas do mês: calculada pelo painel (Meta NEG − Real D-1)' : m.metaDiaEm ? 'meta recuperável rota hoje · ' + fDateTime(m.metaDiaEm) : 'não informada'}</dd>` +
+    `<dt>Neg Fat</dt><dd>${C.negFatFonte === 'base' ? esc(m.fonte || '—') : C.negFatFonte === 'band' ? 'meta BAND por categoria (' + esc(EMBED.negFatBand.mes) + ')' : 'não informada'}</dd>` +
+    `<dt>Gerências</dt><dd>${C.gers.length}</dd>`;
+}
+function exemploJs(C){ download('dados_neg_vendas.js', jsDaBase('vendas'), 'text/javascript;charset=utf-8'); }
+
+/* ============ NAVEGAÇÃO / TEMA ============ */
+function setTab(t){
+  if (t === 'import' && !isAdmin()) t = 'geral';
+  ui.tab = t; saveUi(); document.body.dataset.tab = t;
+  document.querySelectorAll('nav.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === t));
+  document.querySelectorAll('section.view').forEach(s => s.classList.toggle('active', s.id === 'v-' + t));
+  hideTip();
+}
+function applyTheme(){
+  const t = store.get(LS.theme);
+  document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');   // padrão: tema claro
+}
+function toggleTheme(){
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  store.set(LS.theme, dark ? 'light' : 'dark'); applyTheme(); renderAll();
+}
+
+/* ============ RENDER GERAL ============ */
+let CUR = null;
+function renderAll(){
+  TIPS = {};
+  const C = CUR = compute();
+  renderStatus(); renderBanner();
+  renderKpis(C); renderHeat(C);
+  renderClassic(C); renderRanking(C); renderFat(C);
+  renderImportInfo(C); renderLog(); renderGerFilter(C);
+  $('#foot').textContent = `Base: ${state.vendas.fonte || '—'} · NEG: ${state.metas.negFonte || state.metas.fonte || '—'} · Releitura automática a cada 10 minutos${state.lastRead ? ' · última leitura ' + fTime(state.lastRead) : ''}`;
+}
+
+function init(){
+  applyTheme();
+  document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+  document.querySelectorAll('#fatMode button').forEach(b => b.onclick = () => { ui.fatMode = b.dataset.v; saveUi(); renderFat(CUR); });
+  document.querySelectorAll('#fatMetaView button').forEach(b => b.onclick = () => { if (b.disabled) return; ui.fatMetaView = b.dataset.v; saveUi(); renderFat(CUR); });
+  document.querySelectorAll('#fatPer button').forEach(b => b.onclick = () => { if (b.disabled) return; ui.fatPer = b.dataset.v; saveUi(); renderFat(CUR); });
+  $('#btnRefresh').onclick = () => atualizar(true);
+  $('#btnTheme').onclick = toggleTheme;
+  $('#btnCsvClassic').onclick = () => exportExcel(CUR, 'classico', $('#btnCsvClassic'));
+  $('#btnCsvFat').onclick = () => exportExcel(CUR, 'fat', $('#btnCsvFat'));
+  $('#btnModeloJs').onclick = () => exemploJs(CUR);
+  $('#btnReset').onclick = () => { store.del(LS.vendas); store.del(LS.metas); addLog('Limpeza', 'Bases importadas apagadas deste navegador'); refreshData(false); };
+  $('#btnAdmin').onclick = openLogin;
+  $('#btnLogout').onclick = logout;
+  $('#loginForm').addEventListener('submit', doLogin);
+  $('#loginCancel').onclick = closeLogin;
+  $('#loginModal').addEventListener('click', e => { if (e.target.id === 'loginModal') closeLogin(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#loginModal').hidden) closeLogin(); });
+  $('#btnPub').onclick = publicarTudo;
+  $('#btnGerarSenha').onclick = gerarSenha;
+  bindDrop('#dropBase', '#fileBase');
+  bindGerFilter();
+  window.addEventListener('storage', e => { if (e.key === LS.vendas || e.key === LS.metas) { resolveData(); renderAll(); } });
+  window.addEventListener('scroll', hideTip, {passive:true});
+  applyRole();
+  setTab(ui.tab);
+  resolveData(); renderAll();
+  if (/[?&#]admin\b/.test(location.search + location.hash) && !isAdmin()) openLogin();
+  refreshData(false);
+  versaoHtml().then(v => { VERSAO_HTML = v; });
+  try { const y = sessionStorage.getItem('fcneg_scroll'); if (y != null) { sessionStorage.removeItem('fcneg_scroll'); requestAnimationFrame(() => scrollTo(0, +y)); } } catch(e) {}
+  setInterval(() => { if (document.body.classList.contains('is-admin') && !isAdmin()) { applyRole(); renderAll(); } if (Date.now() >= state.nextAt) { state.nextAt = Date.now() + REFRESH_MS; atualizar(false); } else renderStatus(); }, 1000);
+  setInterval(renderBanner, 60000);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</body>
+</html>
