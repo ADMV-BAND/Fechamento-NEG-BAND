@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- carimbo-robo: 20261208_170312-b7887fce3aa6 -->
+<!-- carimbo-robo: 20261208_173322-59082600b84f -->
 <html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="utf-8">
@@ -482,6 +482,157 @@ table.t thead tr.g th.catH+th.catH{border-left:3px solid var(--axis)}
 #classic.one thead tr.h th{font-size:12.5px;padding:10px 12px}
 #classic.one thead tr.g2 th{font-size:12.5px}
 #classic.one thead tr.g th.catH{font-size:18px}
+/* ============ MODO APRESENTAÇÃO (TV) ============ */
+#tvTela{display:none}
+body.tv{overflow:hidden!important}
+body.tv>header,body.tv>main,body.tv>.foot,body.tv #tip{display:none!important}
+body.tv #tvTela{display:block;position:fixed;inset:0;z-index:60;background:#050507;overflow:hidden;cursor:none;font-family:"Inter","Segoe UI",system-ui,sans-serif;color:#F5F5F6}
+body.tv.tv-mouse #tvTela{cursor:default}
+#tvCanvas{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden;font-variant-numeric:tabular-nums}
+.tv-bg{position:absolute;inset:0;background:
+  radial-gradient(1100px 600px at 8% -10%,rgba(228,0,43,.30),transparent 60%),
+  radial-gradient(900px 600px at 105% 110%,rgba(228,0,43,.18),transparent 60%),
+  linear-gradient(180deg,#0B0B10,#060608)}
+.tv-bg::after{content:"";position:absolute;inset:0;opacity:.45;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(1200px 700px at 30% 0%,#000 25%,transparent 80%);mask-image:radial-gradient(1200px 700px at 30% 0%,#000 25%,transparent 80%)}
+/* topo */
+.tv-head{position:absolute;left:0;right:0;top:0;height:122px;display:flex;align-items:center;gap:30px;padding:0 56px;
+  background:linear-gradient(90deg,rgba(7,7,10,.92) 0%,rgba(7,7,10,.78) 45%,rgba(7,7,10,.45) 80%,rgba(7,7,10,.65) 100%),var(--hero-img) right 38%/cover no-repeat;border-bottom:1px solid rgba(255,255,255,.08)}
+.tv-logo{height:62px;filter:brightness(0) invert(1) drop-shadow(0 2px 8px rgba(0,0,0,.6))}
+.tv-tit{flex:1;min-width:0}
+.tv-kick{font-size:14px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#FF8FA3}
+.tv-nome{font-size:44px;font-weight:800;letter-spacing:-.035em;line-height:1.08;display:flex;align-items:center;gap:14px;white-space:nowrap}
+#tvSub{font-weight:600;color:rgba(255,255,255,.6);font-size:36px}
+#tvSub:not(:empty)::before{content:"·";margin-right:14px;color:rgba(255,255,255,.35)}
+.tv-dot{width:16px;height:16px;border-radius:5px;background:var(--cc,#fff);display:inline-block;flex:none;box-shadow:0 0 18px var(--cc,transparent)}
+.tv-relogio{text-align:right}
+.tv-hora{font-size:48px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.tv-data{font-size:15px;color:rgba(255,255,255,.7);text-transform:capitalize;margin-top:4px}
+.tv-prog{position:absolute;left:0;right:0;top:122px;height:4px;background:rgba(255,255,255,.06);z-index:3}
+.tv-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#C00024,#FF3355);box-shadow:0 0 14px rgba(255,51,85,.8)}
+body.tv-pausa .tv-prog i{background:#F59E0B;box-shadow:none}
+/* rodapé: base + letreiro + bolinhas */
+.tv-foot{position:absolute;left:0;right:0;bottom:0;height:74px;display:flex;align-items:center;gap:22px;padding:0 40px;background:rgba(8,8,12,.85);border-top:1px solid rgba(255,255,255,.08)}
+.tv-base{font-size:15px;color:#A9ABB6;white-space:nowrap;padding:7px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+.tv-base b{color:#fff}
+.tv-tick{flex:1;overflow:hidden;position:relative;height:36px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tv-tick-in{position:absolute;white-space:nowrap;line-height:36px;font-size:19px;color:#D7D8DE;animation:tvTick 60s linear infinite}
+.tv-tick-in b{color:#fff}.tv-tick-in b.g{color:#4ADE80}
+.tv-tick-in .sep{color:#FF3355;margin:0 26px;font-size:12px;vertical-align:2px}
+@keyframes tvTick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tv-dots{display:flex;gap:8px}
+.tv-dots span{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.28);cursor:pointer;transition:.35s}
+.tv-dots span.on{width:30px;border-radius:5px;background:#FF3355;box-shadow:0 0 10px rgba(255,51,85,.7)}
+/* palco e transição */
+#tvPalco{position:absolute;left:56px;right:56px;top:156px;bottom:104px}
+.tv-slide{position:absolute;inset:0;display:flex;gap:34px}
+.tv-slide.entra{animation:tvIn .8s cubic-bezier(.2,.8,.2,1) both}
+.tv-slide.sai{animation:tvOut .6s cubic-bezier(.4,0,.2,1) both}
+@keyframes tvIn{from{opacity:0;transform:translateX(60px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes tvOut{to{opacity:0;transform:translateX(-60px) scale(.985);filter:blur(6px)}}
+.tv-slide.entra .tv-a{animation:tvUp .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0ms) + 150ms)}
+@keyframes tvUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+/* peças */
+.tv-card,.tv-tile,.tv-side{background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.09);border-radius:26px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.05)}
+.tv-lbl{font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#9C9EAA;display:flex;align-items:center;gap:10px}
+.tv-big{font-size:60px;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-top:6px}
+.tv-big.s{font-size:52px}
+.tv-big .de{font-size:26px;font-weight:600;color:#8E909C;letter-spacing:0}
+.tv-sub2{font-size:17px;color:#A9ABB6;margin-top:8px}
+.tv-chip{margin-left:auto;font-size:14px;font-weight:700;padding:5px 11px;border-radius:9px;letter-spacing:0;text-transform:none}
+.tv-chip.good{background:rgba(34,197,94,.16);color:#4ADE80}.tv-chip.warn{background:rgba(245,158,11,.16);color:#FBBF24}.tv-chip.bad{background:rgba(255,51,85,.16);color:#FF6B84}.tv-chip.na{background:rgba(255,255,255,.08);color:#A9ABB6}
+.tv-ring{position:relative;flex:none}
+.tv-ring svg{display:block;overflow:visible}
+.tv-ring .trk{fill:none;stroke:rgba(255,255,255,.08)}
+.tv-ring .arc{fill:none;stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1) .25s;filter:drop-shadow(0 0 10px currentColor)}
+.tv-ring .arc.cheio{animation:tvBrilho 2.4s ease-in-out infinite}
+@keyframes tvBrilho{50%{filter:drop-shadow(0 0 22px #22C55E)}}
+.tv-ring-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.tv-ring-in b{font-size:50px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.tv-ring-in b.m{font-size:40px}.tv-ring-in b.xl{font-size:84px}
+.tv-ring-in small{font-size:16px;color:#9C9EAA;margin-top:6px;letter-spacing:.04em}
+.tv-track{position:relative;height:22px;border-radius:12px;background:rgba(255,255,255,.07);overflow:hidden}
+.tv-track.big{height:34px;border-radius:17px}
+.tv-fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:inherit;transition:width 1.4s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 18px rgba(255,255,255,.08)}
+.tv-mk{position:absolute;top:-6px;bottom:-6px;width:3px;background:#fff;border-radius:2px;box-shadow:0 0 8px rgba(255,255,255,.8)}
+.tv-mix{display:flex;height:18px;border-radius:9px;overflow:hidden;margin-top:18px;gap:3px}
+.tv-mix.big{height:54px;border-radius:14px;margin-top:14px}
+.tv-mix.big i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:16px;font-weight:800;color:#0B0B10;overflow:hidden;white-space:nowrap}
+.tv-leg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:16px;color:#C9CAD1}
+.tv-leg i,.tv-oks i,.tv-dest .ct i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px}
+/* panorama */
+.tvs-panorama{flex-direction:column}
+.tv-grid5{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;height:520px}
+.tv-card{position:relative;padding:22px 26px;display:flex;flex-direction:column;align-items:stretch;overflow:hidden}
+.tv-card::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--cc);box-shadow:0 0 24px var(--cc)}
+.tv-card-h{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800;letter-spacing:-.01em}.tv-card-h .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tv-chip{white-space:nowrap;flex:none}
+.tv-card .tv-ring{margin:20px auto 18px}
+.tv-kv{display:flex;justify-content:space-between;font-size:19px;padding:6px 0;border-top:1px solid rgba(255,255,255,.06);color:#A9ABB6}
+.tv-kv b{color:#fff;font-weight:700}.tv-kv.falta b{color:#FF8FA3}
+.tv-row3{display:grid;grid-template-columns:1.25fr 1fr 1.1fr;gap:24px;flex:1}
+.tv-tile{padding:26px 32px;display:flex;align-items:center;gap:30px}
+.tv-oks{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tv-oks span{font-size:15px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.3);border-radius:10px;padding:5px 10px;color:#D1FAE5}
+.tv-oks b{color:#4ADE80;margin-left:4px}.tv-oks .vazio{background:none;border:0;color:#8E909C}
+/* hoje e faturamento: linhas */
+.tv-hoje,.tv-fat-r{flex:1;display:flex;flex-direction:column;gap:14px}
+.tv-hl-head{display:grid;grid-template-columns:270px 1fr 230px 130px 150px;gap:24px;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8E909C;padding:0 26px}
+.tv-hl-head span:nth-child(n+3){text-align:right}
+.tv-hl,.tv-fl{display:grid;grid-template-columns:270px 1fr 230px 130px 150px;gap:24px;align-items:center;padding:0 26px;height:118px;border-radius:22px;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--cc) 12%,transparent),rgba(255,255,255,.03) 40%);border:1px solid rgba(255,255,255,.08)}
+.tv-fl{grid-template-columns:270px 1fr 260px 130px}
+.tv-hl-n{display:flex;align-items:center;gap:12px;font-size:25px;font-weight:800}
+.tv-hl-v{text-align:right;line-height:1.1}.tv-hl-v b{font-size:34px;font-weight:800;letter-spacing:-.03em;display:block}.tv-hl-v>span{font-size:16px;color:#9C9EAA}
+.tv-hl-p{text-align:right;font-size:34px;font-weight:800;letter-spacing:-.03em}
+.tv-hl-d{text-align:right;font-size:26px;font-weight:800}.tv-hl-d.neg{color:#FF6B84}.tv-hl-d.pos{color:#4ADE80}
+.tv-side{width:560px;flex:none;padding:28px 30px;display:flex;flex-direction:column}
+.tv-dest{display:grid;grid-template-columns:40px 1fr 130px 120px;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.07);font-size:21px}
+.tv-dest .pos{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px}
+.tv-dest .nm{font-weight:800}.tv-dest .ct{color:#C9CAD1;font-size:17px}.tv-dest b{text-align:right;font-size:23px}
+.tv-side>.tv-lbl{margin-bottom:12px}
+/* ranking */
+.tv-rank{flex:1;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:34px 28px 6px;border-radius:26px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07)}
+.tv-rk{display:grid;grid-template-columns:44px 96px 1fr 110px;gap:10px;align-items:center;height:40px}
+.tv-rk .pos{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#C9CAD1}
+.tv-rk .pos.m0{background:linear-gradient(180deg,#FDE68A,#D97706);color:#1A1205}.tv-rk .pos.m1{background:linear-gradient(180deg,#F1F5F9,#94A3B8);color:#0F172A}.tv-rk .pos.m2{background:linear-gradient(180deg,#FDBA74,#9A3412);color:#1C0A02}
+.tv-rk .nm{font-size:21px;font-weight:800}
+.tv-rk b{text-align:right;font-size:24px;font-weight:800}
+.tv-rk .tv-track{height:24px}
+.tv-meta100{position:absolute;top:30px;bottom:6px;width:0;border-left:2px dashed rgba(255,255,255,.45)}
+.tv-rk-axis{position:absolute;top:8px;left:0;right:0;height:20px}
+.tv-rk-axis span{position:absolute;transform:translateX(-50%);font-size:13px;font-weight:700;letter-spacing:.1em;color:#C9CAD1}
+.tv-side .tv-ring{margin:18px auto 10px}
+.tv-st{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.tv-st div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:12px 16px}
+.tv-st>div>span{display:block;font-size:14px;color:#9C9EAA;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.tv-st b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+.tv-st.c{grid-template-columns:1fr;width:100%}
+.tv-st.c div{display:flex;justify-content:space-between;align-items:baseline}
+/* matriz */
+.tv-mx{flex:1;display:flex;flex-direction:column;gap:6px}
+.tv-mx-r{display:grid;grid-template-columns:170px repeat(5,1fr);gap:10px;align-items:center;height:39px}
+.tv-mx-r.hd{height:34px;font-size:16px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#C9CAD1}
+.tv-mx-r.hd span{display:flex;align-items:center;justify-content:center;gap:9px}
+.tv-mx-r .nm{font-size:20px;font-weight:800}
+.tv-mx-r .cel{position:relative;height:100%;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:21px;overflow:hidden;border:1px solid transparent}
+.tv-mx-r .cel i{position:absolute;left:0;bottom:0;height:3px;opacity:.9}
+.tv-mx-r .cel.good{background:rgba(34,197,94,.18);color:#4ADE80;border-color:rgba(34,197,94,.45)}.tv-mx-r .cel.good i{background:#22C55E}
+.tv-mx-r .cel.warn{background:rgba(245,158,11,.16);color:#FBBF24;border-color:rgba(245,158,11,.4)}.tv-mx-r .cel.warn i{background:#F59E0B}
+.tv-mx-r .cel.bad{background:rgba(255,51,85,.10);color:#FF7A90;border-color:rgba(255,51,85,.22)}.tv-mx-r .cel.bad i{background:#FF3355}
+.tv-mx-r .cel.na{background:rgba(255,255,255,.04);color:#6B6E7A}
+.tv-mx-r.tot{margin-top:6px;height:46px}.tv-mx-r.tot .nm{color:#FF8FA3;font-size:22px}.tv-mx-r.tot .cel{font-size:23px;font-weight:800;box-shadow:0 0 0 2px rgba(255,255,255,.18)}
+.tv-mx-leg{display:flex;gap:14px;justify-content:flex-end;margin-top:4px;font-size:15px;font-weight:700}
+.tv-mx-leg span{padding:4px 12px;border-radius:9px}.tv-mx-leg .good{background:rgba(34,197,94,.16);color:#4ADE80}.tv-mx-leg .warn{background:rgba(245,158,11,.16);color:#FBBF24}.tv-mx-leg .bad{background:rgba(255,51,85,.16);color:#FF6B84}
+/* faturamento */
+.tv-fat-l{width:600px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;border-radius:26px;background:radial-gradient(500px 400px at 50% 30%,rgba(228,0,43,.14),transparent 70%),rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}
+.tv-fat-l .tv-st.c{margin-top:30px}
+.tv-fat-r{justify-content:center}
+/* controles */
+#tvTela .tv-ctl{position:fixed;right:24px;bottom:96px;display:flex;gap:8px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:70}
+body.tv-mouse #tvTela .tv-ctl,body.tv-pausa #tvTela .tv-ctl{opacity:1;pointer-events:auto}
+#tvTela .tv-ctl button{width:46px;height:46px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(15,15,20,.85);color:#fff;font-size:20px;cursor:pointer}
+#tvTela .tv-ctl button:hover{background:#C00024}
+.tv-slide.sem-anim .tv-fill,.tv-slide.sem-anim .arc{transition:none}
 </style>
 </head>
 <body>
@@ -507,6 +658,7 @@ table.t thead tr.g th.catH+th.catH{border-left:3px solid var(--axis)}
         <button class="ibtn" id="btnRefresh" title="Recarregar o painel com os dados mais recentes" aria-label="Atualizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
         <button class="ibtn viewer-only" id="btnAdmin" title="Área do administrador" aria-label="Área do administrador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
         <button class="ibtn admin-only" id="btnLogout" title="Sair do modo administrador"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Sair</span></button>
+        <button class="ibtn" id="btnTv" title="Modo apresentação (TV): passa as telas sozinho em tela cheia" aria-label="Modo apresentação"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="m10 8.5 4 2-4 2z" fill="currentColor"/></svg></button>
         <button class="ibtn" id="btnTheme" title="Alternar tema claro/escuro" aria-label="Alternar tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       </div>
     </div>
@@ -730,7 +882,7 @@ table.t thead tr.g th.catH+th.catH{border-left:3px solid var(--axis)}
 'use strict';
 
 /* ============ CONFIGURAÇÃO ============ */
-const EMBED = {"at":1796760168001,"fonte":"AM_FAT_BND_ANALISE_META.xlsx","temFat":true,"temFatHoje":true,"vendas":[["AN","REF",54082.463783343,14384.068566847,1642726.3968,462408.4996],["AN","CER",86.609099991,15.511219997,98576,19647.5],["AN","AGU",55624.703,20606.716,191021.87,65813.04],["AN","STI",6866.209009927001,1689.426899984,415586.6372,108340.44],["AN","DES",49527.026999999995,257.704,946367.5599999999,9952.12],["AP","REF",70522.098409196,13811.622803793,2218012.3857,466899.2288],["AP","CER",285.098579996,23.673479998,251775.509,29422.979],["AP","AGU",74553.443,1548.297,251247.53,7092.78],["AP","STI",13289.830019932,1836.734099978,997238.0268,105423.72],["AP","DES",4477.519519996,756.506259998,173297.61000000002,23426.88],["AT","REF",125652.22631797299,30615.728349998,5275124.0637,1244452.6044],["AT","CER",3594.174779999,7.2933,3263786.4000000004,8942.22],["AT","AGU",98742,9240,309395.722,30861.602],["AT","STI",5485.471699994,1546.838399999,416269.5649,83680.918],["AT","DES",3850.172,16.14,143142.36,309],["DI","REF",9022.893651862,2895.208791959,312240.2769,104799.24],["DI","CER",7.69092,1.88148,6438.22,1566.62],["DI","AGU",8837.869,2933.543,30629.28,9944.34],["DI","STI",1433.049299971,667.313199991,84600.5577,37374.6],["DI","DES",306.841629999,128.950629999,13316.59,5892.14],["G1","REF",48884.554173394004,11039.232515859,1556459.3020000001,379493.9002],["G1","CER",93.57307998499999,32.384999992,116186.43,41113.09],["G1","AGU",54715.927,2571.957,179289.27,9339.24],["G1","STI",6866.429439967,1572.082469983,485948.6887,100636.2599],["G1","DES",9602.508889997,348.219,324288.29,15406.93],["G2","REF",97564.513568391,16124.109806896,3046920.4748,519592.4997],["G2","CER",266.550439978,40.174819991,316169.85,53543.38],["G2","AGU",105793.989,27345.601,351151.49809999997,94741.1381],["G2","STI",11459.101739962,1090.674499992,698461.6101,79255.62],["G2","DES",11342.875429988,1828.654799994,539671.2526,95232.4126],["G3","REF",56813.140549587,12812.425586909,1972147.6113,442743.1799],["G3","CER",34.440059997,8.7402,44600.47,12573.68],["G3","AGU",57899.248999999996,7871.024,187792.68,23532.9],["G3","STI",5364.293599971,2644.128899988,453592.4429,243839.6401],["G3","DES",845.869759998,115.2665,43628.76,6962.35],["GU","REF",41990.810220643,10764.056202871,1376040.988,365033.6002],["GU","CER",76.40022,17.9889,58175.16,14071.22],["GU","AGU",43649.229,13392.723,152679.4198,42982.0798],["GU","STI",4739.724999923,2291.746799961,267267.3728,131590.26],["GU","DES",1053.6095,287.62,42687.36,12686.73],["IT","REF",30943.055601765,9563.327127914,988444.8904,312219.6002],["IT","CER",649.00027993,220.465099978,760767.2895,285085.4995],["IT","AGU",21729.04,13617.339,79955.2402,47019.1202],["IT","STI",5079.95233992,2355.910169976,323850.2916,149864.2799],["IT","DES",2167.029649994,252.501499999,103318.95,11308.2],["MO","REF",29570.5096558,9203.722614939,930781.8071000001,282754.0199],["MO","CER",1157.135999957,409.388199982,1374310.4899,497753.6699],["MO","AGU",19794.672,9020.148,76330.9601,30685.2601],["MO","STI",3729.794999964,816.761799987,244396.64299999998,50008.2602],["MO","DES",4655.965499999999,146.807,216134,6248.93],["PA","REF",118517.175787239,30212.328012799,3831944.107,955080.5999],["PA","CER",226.465499998,39.724739999,169732.6,30681.12],["PA","AGU",75631.042,20755.771,267365.0994,67080.2994],["PA","STI",9822.278839899,2243.582899961,685992.3842000001,135954.54],["PA","DES",1857.915,331.0715,80567.91,14795.78],["PO","REF",19138.298366761,5835.759050915,640153.5708999999,188023.62],["PO","CER",506.377099946,146.349599973,606417.5302,180631.9602],["PO","AGU",27338.245000000003,13801.609,97159.48999999999,44308.56],["PO","STI",3061.797499952,1082.545099983,192010.7019,62899.1998],["PO","DES",450.65600000000006,184.787,21954.17,9361.87],["RI","REF",59588.449020572,16232.590749901,1781932.0595999998,503608.62],["RI","CER",593.392059933,199.364579979,687990.7798,228975.7998],["RI","AGU",43061.846999999994,7626.124,156860.6903,27568.4403],["RI","STI",5402.832869971,1593.163599988,327216.7551,100200.2398],["RI","DES",1205.8606499950001,204.374889997,55293.35,9868.22],["RV","REF",26583.457674636,7083.540276921,884483.1144999999,235509.0796],["RV","CER",533.295659944,85.870559992,618255.03,114583.96],["RV","AGU",29162.427,6342.47,108964.59030000001,24515.0403],["RV","STI",5668.738199896,1330.577099975,398608.955,87811.44],["RV","DES",1126.627629998,523.428499999,49309.719,24639.269],["SL","REF",24890.489318717002,6939.440584929,843265.7565,226302.52],["SL","CER",410.485699942,200.456899983,481009.22000000003,214618.38],["SL","AGU",22051.203999999998,1420.028,78422.29,5369.64],["SL","STI",3557.217369979,991.578399988,241288.223,57999.84],["SL","DES",624.942499998,169.266,28525.75,7708.57],["UR","REF",28382.267232655002,7572.265646881,894916.8711,238283.0999],["UR","CER",816.652239892,185.163699965,971425.8201,206234.8201],["UR","AGU",26907.015,10188.987,97752.17,34822.68],["UR","STI",4295.419599923,1437.049999982,257692.707,77214.06],["UR","DES",1030.484889997,313.570889997,49225.76,14585.62]],"metas":[["AN","REF",372000,11998.86623143854],["AN","CER",4846.1003614,254.9549798589175],["AN","AGU",472000,23538.74863182924],["AN","STI",48282.70915506144,1548.713066823275],["AN","DES",59072.47274427507,606.794377621077],["AP","REF",365000,11315.95306965083],["AP","CER",3503,180.9254446153101],["AP","AGU",380600,16504.99425818698],["AP","STI",36543.88203173732,906.1163145071414],["AP","DES",13624.66132096688,602.2717450357999],["AT","REF",2710000,93014.17716225743],["AT","CER",15850.71060950389,676.5717722974732],["AT","AGU",601100,30659.82020774862],["AT","STI",44953.04984474374,1508.205042055644],["AT","DES",18328.33783811416,870.4252036841167],["DI","REF",60000,2018.309535010603],["DI","CER",139.95974,7.177573370987947],["DI","AGU",48100,2179.328918600073],["DI","STI",8585.859903294859,298.3063870844357],["DI","DES",1284.104293353903,69.88584585885036],["G1","REF",600000,20212.69124459791],["G1","CER",7227.841174246752,382.0486036226785],["G1","AGU",467399.9999999999,22293.48242877137],["G1","STI",40137.60414177753,1292.764131508604],["G1","DES",8404.56207030541,-65.91383043587686],["G2","REF",560000,16605.52630523939],["G2","CER",5262.693434000003,284.8657517255643],["G2","AGU",555500,25954.15507182354],["G2","STI",45963.62526153214,1299.983480395218],["G2","DES",11762.58027623995,103.7947194701075],["G3","REF",215000,6340.775119121565],["G3","CER",1052.8247558,53.31894348894145],["G3","AGU",235800,10033.28303768976],["G3","STI",17398.5857581294,531.2458164321461],["G3","DES",3603.133999945956,173.5732366591171],["GU","REF",185000,5399.030697657943],["GU","CER",539.3995682,24.36517451650581],["GU","AGU",181700,8147.990689863574],["GU","STI",25748.7590973043,844.1778712596397],["GU","DES",3901.47171513925,197.1271493196755],["IT","REF",216000,7011.609657563828],["IT","CER",6933.262331599999,348.1216064892686],["IT","AGU",97700,4783.576560321872],["IT","STI",25408.65792405503,863.3895090474018],["IT","DES",3697.503500170044,108.4404976182184],["MO","REF",214000,7019.864085070949],["MO","CER",8976.939562,440.0663107060174],["MO","AGU",142100,7227.577457157611],["MO","STI",23598.82089560791,791.2798262898937],["MO","DES",3725.501257386443,-46.52509844287086],["PA","REF",560000,18095.18137996097],["PA","CER",3320.1401482,173.0882703203312],["PA","AGU",370000,16695.93804922268],["PA","STI",48887.56317829501,1511.622432347857],["PA","DES",9350.666029348262,499.8043325519131],["PO","REF",146000,4759.595961783923],["PO","CER",3063.5324526,147.1097865069105],["PO","AGU",107600,4940.261933303465],["PO","STI",12732.57734948271,395.2897723266758],["PO","DES",2928.820288351948,161.6069524880933],["RI","REF",280000,8521.26721438241],["RI","CER",4790.793884599999,241.1506549399724],["RI","AGU",227800,10124.93073092056],["RI","STI",28490.55593873416,907.0999053621034],["RI","DES",5685.913972820626,280.1745672725154],["RV","REF",400000,13604.15776290915],["RV","CER",6115.348664399999,303.4948057352041],["RV","AGU",279200,14370.69173998208],["RV","STI",40325.75031170671,1246.371517415069],["RV","DES",5501.3576855453,297.5612860109445],["SL","REF",170000,5579.73512240735],["SL","CER",3750.010957,197.7544963573556],["SL","AGU",199300,9638.325188498236],["SL","STI",21819.75355986036,696.2564074138816],["SL","DES",3200.267398324018,173.3946265978445],["UR","REF",137000,4068.122402703509],["UR","CER",6627.450719722078,318.0886836825792],["UR","AGU",134100,6385.433328904966],["UR","STI",21123.24564867737,670.7140147299759],["UR","DES",3528.63560971278,172.2150511830226]],"negFatBand":{"mes":"2026-12","REF":220486418,"CER":79307886,"AGU":12254289,"STI":27062723,"DES":5333940},"negFonte":"Meta NEG dez/26 (AM_FAT_BND_ANALISE_META)","metasAt":1796760168000,"metaDiaEm":1796760168000,"robo":"20261208_170312"};
+const EMBED = {"at":1796761974001,"fonte":"AM_FAT_BND_ANALISE_META.xlsx","temFat":true,"temFatHoje":true,"vendas":[["AN","REF",54520.195283341,14821.800066845,1653634.6968,473316.7996],["AN","CER",86.779499991,15.681619997,98822.95999999999,19894.46],["AN","AGU",55965.32,20947.333,192031.55,66822.72],["AN","STI",6897.158109927001,1720.375999984,417118.1372,109871.94],["AN","DES",49531.0805,261.7575,946504.95,10089.51],["AP","REF",71572.77142517,14862.295819767,2251034.8457,499921.6888],["AP","CER",287.804579995,26.379479997,255352.769,33000.239],["AP","AGU",74711.52799999999,1706.382,251984.33,7829.58],["AP","STI",13373.48761993,1920.391699976,1001924.5668,110110.26],["AP","DES",4503.435149995,782.421889997,174383.92,24513.19],["AT","REF",125868.588567973,30832.090599998,5287970.6637,1257299.2044],["AT","CER",3594.174779999,7.2933,3263786.4000000004,8942.22],["AT","AGU",98742,9240,309395.722,30861.602],["AT","STI",5485.471699994,1546.838399999,416269.5649,83680.918],["AT","DES",3850.172,16.14,143142.36,309],["DI","REF",9329.072151861,3201.387291958,320479.3569,113038.32],["DI","CER",7.69092,1.88148,6438.22,1566.62],["DI","AGU",8880.408,2976.082,30808.5,10123.56],["DI","STI",1465.13919997,699.40309999,85761.6177,38535.66],["DI","DES",306.841629999,128.950629999,13316.59,5892.14],["G1","REF",49102.042423393,11256.720765858,1563587.962,386622.5602],["G1","CER",93.691879985,32.503799992,116361.03,41287.69],["G1","AGU",54718.622,2574.652,179404.16999999998,9454.14],["G1","STI",6868.904539966999,1574.557569983,486161.6287,100849.1999],["G1","DES",9608.023389997,353.7335,324533.11,15651.75],["G2","REF",100386.88599438501,18946.48223289,3131805.2347999997,604477.2597],["G2","CER",267.859739978,41.484119991,317933.64999999997,55307.18],["G2","AGU",105871.989,27423.601,351382.2581,94971.8981],["G2","STI",11950.311239962,1581.883999992,707568.2301,88362.24],["G2","DES",11347.939429988,1833.718799994,540174.5226,95735.6826],["G3","REF",56936.152749585,12935.437786907,1977441.4712999999,448037.0399],["G3","CER",34.440059997,8.7402,44600.47,12573.68],["G3","AGU",57899.248999999996,7871.024,187792.68,23532.9],["G3","STI",3595.068399971,874.903699988,277379.2829,67626.4801],["G3","DES",849.769759998,119.1665,43817.69,7151.28],["GU","REF",42189.862668638,10963.108650866,1383556.468,372549.0802],["GU","CER",76.44222,18.0309,58202.64,14098.7],["GU","AGU",44252.229,13995.723,154498.73979999998,44801.3998],["GU","STI",4771.9377999200005,2323.959599958,269036.2928,133359.18],["GU","DES",1071.652,305.6625,43228.25,13227.62],["IT","REF",31164.776101764,9785.047627913,998876.1904,322650.9002],["IT","CER",668.930779927,240.395599975,785961.2895,310279.4995],["IT","AGU",22036.657,13924.956,80999.4802,48063.3602],["IT","STI",5617.046139918,2893.003969974,376756.19169999997,202770.18],["IT","DES",2169.205649994,254.677499999,103435.94,11425.19],["MO","REF",30237.567913797,9870.780872936,947027.9671,299000.1799],["MO","CER",1161.374899955,413.62709998,1379667.7899,503110.9699],["MO","AGU",22231.049,11456.525,84479.6203,38833.9203],["MO","STI",3859.37889996,946.345699983,249848.0031,55459.6203],["MO","DES",4675.4394999999995,166.281,216814.84,6929.77],["PA","REF",119007.64045723001,30702.79268279,3848805.967,971942.4599],["PA","CER",235.215659998,48.474899999,176998.18,37946.7],["PA","AGU",85000.205,30124.934,295450.1992,95165.3992],["PA","STI",9913.598339898,2334.90239996,692102.4242,142064.58],["PA","DES",1865.1805,338.337,80979.58,15207.45],["PO","REF",19676.66656676,6374.127250914,655931.6509,203801.7],["PO","CER",510.83309994499996,150.805599972,612334.8902,186549.3202],["PO","AGU",28370.245000000003,14833.609,100545.53,47694.6],["PO","STI",3073.135899952,1093.883499983,192617.9019,63506.3998],["PO","DES",461.384,195.515,22574.61,9982.31],["RI","REF",60599.850978568,17243.992707897,1819693.4202,541369.9806],["RI","CER",618.555659931,224.528179977,719623.8998,260608.9198],["RI","AGU",44003.846999999994,8568.124,160094.4503,30802.2003],["RI","STI",5427.73996997,1618.070699987,328574.7351,101558.2198],["RI","DES",1212.050149995,210.564389997,55555.32,10130.19],["RV","REF",26795.372974634,7295.455576919,891877.0945,242903.0596],["RV","CER",538.309959943,90.884859991,624118.31,120447.24],["RV","AGU",29234.427,6414.47,109261.9503,24812.4003],["RV","STI",5732.429799891999,1394.268699971,402201.395,91403.88],["RV","DES",1136.019629998,532.820499999,49715.169,25044.719],["SL","REF",25044.346764711,7093.298030923,847929.7565,230966.52],["SL","CER",411.301899942,201.273099983,482208.52,215817.68],["SL","AGU",22147.743,1516.567,78744.48999999999,5691.84],["SL","STI",3585.216369979,1019.577399988,242897.543,59609.16],["SL","DES",628.525499998,172.849,28727.72,7910.54],["UR","REF",28956.112380646002,8146.110794872,911566.6910999999,254932.9199],["UR","CER",818.551239891,187.062699964,973832.6401,208641.6401],["UR","AGU",27017.171,10299.143,98213.32999999999,35283.84],["UR","STI",4365.866899922,1507.497299981,263531.48699999996,83052.84],["UR","DES",1045.064889997,328.150889997,49963.18,15323.04]],"metas":[["AN","REF",372000,11998.86623143854],["AN","CER",4846.1003614,254.9549798589175],["AN","AGU",472000,23538.74863182924],["AN","STI",48282.70915506144,1548.713066823275],["AN","DES",59072.47274427507,606.794377621077],["AP","REF",365000,11315.95306965083],["AP","CER",3503,180.9254446153101],["AP","AGU",380600,16504.99425818698],["AP","STI",36543.88203173732,906.1163145071414],["AP","DES",13624.66132096688,602.2717450357999],["AT","REF",2710000,93014.17716225743],["AT","CER",15850.71060950389,676.5717722974732],["AT","AGU",601100,30659.82020774862],["AT","STI",44953.04984474374,1508.205042055644],["AT","DES",18328.33783811416,870.4252036841167],["DI","REF",60000,2018.309535010603],["DI","CER",139.95974,7.177573370987947],["DI","AGU",48100,2179.328918600073],["DI","STI",8585.859903294859,298.3063870844357],["DI","DES",1284.104293353903,69.88584585885036],["G1","REF",600000,20212.69124459791],["G1","CER",7227.841174246752,382.0486036226785],["G1","AGU",467399.9999999999,22293.48242877137],["G1","STI",40137.60414177753,1292.764131508604],["G1","DES",8404.56207030541,-65.91383043587686],["G2","REF",560000,16605.52630523939],["G2","CER",5262.693434000003,284.8657517255643],["G2","AGU",555500,25954.15507182354],["G2","STI",45963.62526153214,1299.983480395218],["G2","DES",11762.58027623995,103.7947194701075],["G3","REF",215000,6340.775119121565],["G3","CER",1052.8247558,53.31894348894145],["G3","AGU",235800,10033.28303768976],["G3","STI",17398.5857581294,531.2458164321461],["G3","DES",3603.133999945956,173.5732366591171],["GU","REF",185000,5399.030697657943],["GU","CER",539.3995682,24.36517451650581],["GU","AGU",181700,8147.990689863574],["GU","STI",25748.7590973043,844.1778712596397],["GU","DES",3901.47171513925,197.1271493196755],["IT","REF",216000,7011.609657563828],["IT","CER",6933.262331599999,348.1216064892686],["IT","AGU",97700,4783.576560321872],["IT","STI",25408.65792405503,863.3895090474018],["IT","DES",3697.503500170044,108.4404976182184],["MO","REF",214000,7019.864085070949],["MO","CER",8976.939562,440.0663107060174],["MO","AGU",142100,7227.577457157611],["MO","STI",23598.82089560791,791.2798262898937],["MO","DES",3725.501257386443,-46.52509844287086],["PA","REF",560000,18095.18137996097],["PA","CER",3320.1401482,173.0882703203312],["PA","AGU",370000,16695.93804922268],["PA","STI",48887.56317829501,1511.622432347857],["PA","DES",9350.666029348262,499.8043325519131],["PO","REF",146000,4759.595961783923],["PO","CER",3063.5324526,147.1097865069105],["PO","AGU",107600,4940.261933303465],["PO","STI",12732.57734948271,395.2897723266758],["PO","DES",2928.820288351948,161.6069524880933],["RI","REF",280000,8521.26721438241],["RI","CER",4790.793884599999,241.1506549399724],["RI","AGU",227800,10124.93073092056],["RI","STI",28490.55593873416,907.0999053621034],["RI","DES",5685.913972820626,280.1745672725154],["RV","REF",400000,13604.15776290915],["RV","CER",6115.348664399999,303.4948057352041],["RV","AGU",279200,14370.69173998208],["RV","STI",40325.75031170671,1246.371517415069],["RV","DES",5501.3576855453,297.5612860109445],["SL","REF",170000,5579.73512240735],["SL","CER",3750.010957,197.7544963573556],["SL","AGU",199300,9638.325188498236],["SL","STI",21819.75355986036,696.2564074138816],["SL","DES",3200.267398324018,173.3946265978445],["UR","REF",137000,4068.122402703509],["UR","CER",6627.450719722078,318.0886836825792],["UR","AGU",134100,6385.433328904966],["UR","STI",21123.24564867737,670.7140147299759],["UR","DES",3528.63560971278,172.2150511830226]],"negFatBand":{"mes":"2026-12","REF":220486418,"CER":79307886,"AGU":12254289,"STI":27062723,"DES":5333940},"negFonte":"Meta NEG dez/26 (AM_FAT_BND_ANALISE_META)","metasAt":1796761974000,"metaDiaEm":1796761974000,"robo":"20261208_173322"};
 const CATS = [
   {k:'REF', n:'Refrigerantes', s:'Refri',  full:'REFRIGERANTES', v:'--c1'},
   {k:'CER', n:'Cervejas',      s:'Cerv.',  full:'CERVEJAS',      v:'--c2'},
@@ -1988,6 +2140,248 @@ function renderAll(){
   $('#foot').textContent = `Base: ${state.vendas.fonte || '—'} · NEG: ${state.metas.negFonte || state.metas.fonte || '—'} · Releitura automática a cada 10 minutos${state.lastRead ? ' · última leitura ' + fTime(state.lastRead) : ''}`;
 }
 
+/* ============ MODO APRESENTAÇÃO (TV) — telas próprias, animadas ============ */
+// Liga pelo botão de TV no topo ou abrindo o link com ?tv (ex.: ...?tv ou ?tv&seg=20).
+// ← → trocam de tela, espaço pausa, Esc sai. Sobrevive à releitura automática do painel.
+const TV = {on:false, i:0, seg:15, pausa:false, t0:0, timer:null, antes:null, slides:[], ultC:null};
+const TVC = {REF:'#FF6B6B', CER:'#34D399', AGU:'#60A5FA', STI:'#FBBF24', DES:'#F472B6'};
+const TVS = {good:'#22C55E', warn:'#F59E0B', bad:'#FF3355', na:'#5B5E6A'};
+const tvP = p => p == null || !isFinite(p) ? null : p;
+function tvSlides(){
+  return [
+    {id:'panorama', nome:'Panorama do mês', sub:'% do NEG por categoria · faturamento'},
+    {id:'hoje', nome:'Hoje', sub:'Pedidos × Meta dia'},
+    ...CATS.map(c => ({id:'rank', cat:c.k, nome:'Ranking das gerências', sub:c.n, cor:TVC[c.k]})),
+    {id:'matriz', nome:'Matriz de atingimento', sub:'% do NEG · gerência × categoria'},
+    {id:'fat', nome:'Faturamento', sub:'Valor faturado no mês × meta'}
+  ];
+}
+/* ---------- peças ---------- */
+function tvNum(v, f){ return `<span class="tv-cnt" data-n="${v == null || !isFinite(v) ? '' : v}" data-f="${f}">${tvFmt(f === 'pct' ? 0 : 0, f, v == null)}</span>`; }
+function tvFmt(v, f, vazio){
+  if (vazio) return '—';
+  if (f === 'pct') return nf1.format(v * 100) + '%';
+  if (f === 'brlc') return fBRLc(v);
+  if (f === 'cmp') return fCompact(v);
+  return fInt(v);
+}
+function tvRing(p, size, stroke, cor, dentro){
+  const r = (size - stroke) / 2, c = 2 * Math.PI * r, alvo = c * (1 - Math.min(Math.max(p || 0, 0), 1));
+  return `<div class="tv-ring" style="width:${size}px;height:${size}px">
+    <svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" stroke-width="${stroke}" class="trk"/>
+    <circle cx="${size/2}" cy="${size/2}" r="${r}" stroke-width="${stroke}" stroke="${cor}" class="arc${p >= 1 ? ' cheio' : ''}" stroke-dasharray="${c}" stroke-dashoffset="${c}" data-alvo="${alvo}" transform="rotate(-90 ${size/2} ${size/2})"/></svg>
+    <div class="tv-ring-in">${dentro}</div></div>`;
+}
+function tvChip(p){ const s = status(p); return `<span class="tv-chip ${s}">${ST_ICON[s]} ${ST_TXT[s]}</span>`; }
+function tvBar(p, max, cor, delay){ const w = Math.max(0, Math.min((p || 0) / max, 1)) * 100; return `<i class="tv-fill" data-w="${w}" style="background:${cor};transition-delay:${delay || 0}ms"></i>`; }
+const tvCorP = p => { const s = status(p); return s === 'good' ? 'linear-gradient(90deg,#15803D,#4ADE80)' : s === 'warn' ? 'linear-gradient(90deg,#B45309,#FBBF24)' : s === 'bad' ? 'linear-gradient(90deg,#9F1239,#FF3355)' : '#5B5E6A'; };
+/* ---------- telas ---------- */
+function tvPanorama(C){
+  const cards = CATS.map((c, k) => {
+    const t = C.tot[c.k], p = tvP(t.pneg);
+    return `<div class="tv-card tv-a" style="--d:${k * 90}ms;--cc:${TVC[c.k]}">
+      <div class="tv-card-h"><span class="tv-dot"></span><span class="nm">${esc(c.n)}</span>${tvChip(p)}</div>
+      ${tvRing(p, 236, 20, TVS[status(p)], `<b>${tvNum(p, 'pct')}</b><small>do NEG</small>`)}
+      <div class="tv-kv"><span>Real + V.D.</span><b>${tvNum(t.real, 'int')}</b></div>
+      <div class="tv-kv"><span>NEG</span><b>${fInt(t.neg)}</b></div>
+      <div class="tv-kv falta"><span>Falta p/ NEG</span><b>${tvNum(t.faltaNeg, 'int')}</b></div></div>`;
+  }).join('');
+  const negFat = CATS.reduce((s, c) => s + (C.tot[c.k].negFat || 0), 0) || null, pf = negFat ? C.fatTot / negFat : null;
+  const fh = CATS.reduce((s, c) => s + (C.tot[c.k].fh || 0), 0);
+  const ok = [], tot = C.gers.length * CATS.length;
+  C.gers.forEach(g => CATS.forEach(c => { const p = C.rows[g][c.k].pneg; if (p >= 1) ok.push({g, c, p}); }));
+  ok.sort((a, b) => b.p - a.p);
+  return `<div class="tv-grid5">${cards}</div>
+  <div class="tv-row3">
+    <div class="tv-tile tv-a" style="--d:520ms">${negFat ? tvRing(pf, 190, 16, TVS[status(pf)], `<b class="m">${tvNum(pf, 'pct')}</b><small>da meta</small>`) : ''}
+      <div><div class="tv-lbl">Faturamento do mês</div><div class="tv-big">${tvNum(C.fatTot, 'brlc')}</div>
+      <div class="tv-sub2">${negFat ? 'Meta (Neg Fat) ' + fBRLc(negFat) + ' · falta ' + fBRLc(Math.max(0, negFat - C.fatTot)) : 'Meta de faturamento não informada'}</div></div></div>
+    <div class="tv-tile tv-a" style="--d:620ms"><div style="flex:1"><div class="tv-lbl">Faturado hoje (online)</div><div class="tv-big">${tvNum(fh, 'brlc')}</div>
+      <div class="tv-mix">${CATS.map(c => { const v = C.tot[c.k].fh || 0; return v > 0 ? `<i style="flex:${v};background:${TVC[c.k]}" title="${esc(c.n)}"></i>` : ''; }).join('')}</div>
+      <div class="tv-leg">${CATS.map(c => `<span><i style="background:${TVC[c.k]}"></i>${esc(c.s)} ${fh ? nf0.format((C.tot[c.k].fh || 0) / fh * 100) : 0}%</span>`).join('')}</div></div></div>
+    <div class="tv-tile tv-a" style="--d:720ms"><div style="flex:1"><div class="tv-lbl">Gerência × categoria com 100% do NEG</div>
+      <div class="tv-big">${tvNum(ok.length, 'int')}<span class="de"> de ${tot}</span></div>
+      <div class="tv-oks">${ok.slice(0, 6).map(x => `<span><i style="background:${TVC[x.c.k]}"></i>${esc(gerLabel(x.g))} · ${esc(x.c.s)} <b>${fPct(x.p)}</b></span>`).join('') || '<span class="vazio">Nenhuma ainda — bora!</span>'}</div></div></div>
+  </div>`;
+}
+function tvHoje(C){
+  const lin = CATS.map((c, k) => {
+    const t = C.tot[c.k], p = t.metaDia ? (t.ped || 0) / t.metaDia : null;
+    return `<div class="tv-hl tv-a" style="--d:${k * 110}ms;--cc:${TVC[c.k]}">
+      <div class="tv-hl-n"><span class="tv-dot"></span>${esc(c.n)}</div>
+      <div class="tv-track big">${tvBar(p, Math.max(1.15, p || 0), tvCorP(p), 250 + k * 110)}<span class="tv-mk" style="left:${100 / Math.max(1.15, p || 0)}%"></span></div>
+      <div class="tv-hl-v"><b>${tvNum(t.ped, 'int')}</b><span>de ${fInt(t.metaDia)}</span></div>
+      <div class="tv-hl-p" style="color:${TVS[status(p)]}">${tvNum(p, 'pct')}</div>
+      <div class="tv-hl-d ${t.dif < 0 ? 'neg' : 'pos'}">${t.dif == null ? '—' : (t.dif >= 0 ? '+' : '') + fInt(t.dif)}</div></div>`;
+  }).join('');
+  const dest = [];
+  C.gers.forEach(g => CATS.forEach(c => { const o = C.rows[g][c.k], md = o.metaDia, tm = C.tot[c.k].metaDia;
+    if (md > 0 && tm && md >= tm * 0.01) dest.push({g, c, p: (o.ped || 0) / md, dif: o.dif}); }));
+  dest.sort((a, b) => b.p - a.p);
+  return `<div class="tv-hoje"><div class="tv-hl-head tv-a" style="--d:0ms"><span></span><span>Pedidos hoje × Meta dia</span><span>Pedidos</span><span>%</span><span>Dif.</span></div>${lin}</div>
+  <div class="tv-side tv-a" style="--d:600ms"><div class="tv-lbl">Destaques do dia · % da meta dia</div>
+    ${dest.slice(0, 7).map((x, k) => `<div class="tv-dest tv-a" style="--d:${700 + k * 80}ms"><span class="pos">${k + 1}</span><span class="nm">${esc(gerLabel(x.g))}</span><span class="ct"><i style="background:${TVC[x.c.k]}"></i>${esc(x.c.s)}</span><b style="color:${TVS[status(x.p)]}">${fPct(x.p)}</b></div>`).join('')}</div>`;
+}
+function tvRank(C, k){
+  const c = CAT[k], t = C.tot[k];
+  const it = C.gers.map(g => ({g, o: C.rows[g][k]})).filter(x => x.o.pneg != null).sort((a, b) => b.o.pneg - a.o.pneg);
+  const max = Math.max(1, ...it.map(x => x.o.pneg)) * 1.04;
+  const rows = it.map((x, n) => `<div class="tv-rk tv-a" style="--d:${n * 45}ms"><span class="pos ${n < 3 ? 'm' + n : ''}">${n + 1}</span><span class="nm">${esc(gerLabel(x.g))}</span>
+    <div class="tv-track">${tvBar(x.o.pneg, max, tvCorP(x.o.pneg), 200 + n * 45)}</div><b style="color:${TVS[status(x.o.pneg)]}">${fPct(x.o.pneg)}</b></div>`).join('');
+  const pd = t.metaDia ? (t.ped || 0) / t.metaDia : null;
+  return `<div class="tv-rank"><div class="tv-rk-axis"><span style="left:calc(188px + (100% - 336px) * ${1 / max})">100%</span></div>${rows}
+      <div class="tv-meta100" style="left:calc(188px + (100% - 336px) * ${1 / max})"></div></div>
+    <div class="tv-side tv-a" style="--d:300ms;--cc:${TVC[k]}"><div class="tv-lbl"><span class="tv-dot"></span>${esc(c.n)} · BAND</div>
+      ${tvRing(t.pneg, 250, 22, TVS[status(t.pneg)], `<b>${tvNum(t.pneg, 'pct')}</b><small>do NEG</small>`)}
+      <div class="tv-st"><div><span>NEG</span><b>${fInt(t.neg)}</b></div><div><span>Real + V.D.</span><b>${tvNum(t.real, 'int')}</b></div>
+      <div><span>Falta p/ NEG</span><b>${tvNum(t.faltaNeg, 'int')}</b></div><div><span>Hoje / Meta dia</span><b style="color:${TVS[status(pd)]}">${tvNum(pd, 'pct')}</b></div></div>
+      <div class="tv-lbl" style="margin-top:22px">Gerências no NEG</div><div class="tv-big s">${tvNum(it.filter(x => x.o.pneg >= 1).length, 'int')}<span class="de"> de ${it.length}</span></div></div>`;
+}
+function tvMatriz(C){
+  const lin = (nome, get, total, n) => `<div class="tv-mx-r tv-a${total ? ' tot' : ''}" style="--d:${n * 40}ms"><span class="nm">${esc(nome)}</span>${CATS.map(c => { const p = get(c.k).pneg, s = status(p);
+    return `<span class="cel ${s}"><b>${fPct(p)}</b><i style="width:${Math.min(p || 0, 1) * 100}%"></i></span>`; }).join('')}</div>`;
+  return `<div class="tv-mx"><div class="tv-mx-r hd"><span></span>${CATS.map(c => `<span style="--cc:${TVC[c.k]}"><i class="tv-dot"></i>${esc(c.n)}</span>`).join('')}</div>
+    ${C.gers.map((g, n) => lin(gerLabel(g), k => C.rows[g][k], false, n)).join('')}${lin(TL(), k => C.tot[k], true, C.gers.length)}
+    <div class="tv-mx-leg"><span class="good">✓ ≥ 100%</span><span class="warn">! 95–99,9%</span><span class="bad">✕ &lt; 95%</span></div></div>`;
+}
+function tvFat(C){
+  const negFat = CATS.reduce((s, c) => s + (C.tot[c.k].negFat || 0), 0) || null, pf = negFat ? C.fatTot / negFat : null;
+  const lin = CATS.map((c, k) => { const t = C.tot[c.k], p = t.negFat ? t.fat / t.negFat : null;
+    return `<div class="tv-fl tv-a" style="--d:${200 + k * 110}ms;--cc:${TVC[c.k]}"><div class="tv-hl-n"><span class="tv-dot"></span>${esc(c.n)}</div>
+      <div class="tv-track big">${tvBar(p == null ? 0 : p, 1, tvCorP(p), 400 + k * 110)}</div>
+      <div class="tv-hl-v"><b>${tvNum(t.fat, 'brlc')}</b><span>${t.negFat ? 'de ' + fBRLc(t.negFat) : 'sem meta'}</span></div>
+      <div class="tv-hl-p" style="color:${TVS[status(p)]}">${tvNum(p, 'pct')}</div></div>`; }).join('');
+  return `<div class="tv-fat-l tv-a" style="--d:0ms">${tvRing(pf, 380, 30, TVS[status(pf)], `<b class="xl">${tvNum(pf, 'pct')}</b><small>da meta do mês</small>`)}
+      <div class="tv-st c"><div><span>Faturado</span><b>${tvNum(C.fatTot, 'brlc')}</b></div><div><span>Meta (Neg Fat)</span><b>${negFat ? fBRLc(negFat) : '—'}</b></div>
+      <div><span>Falta</span><b>${negFat ? tvNum(Math.max(0, negFat - C.fatTot), 'brlc') : '—'}</b></div></div></div>
+    <div class="tv-fat-r">${lin}
+      <div class="tv-a" style="--d:900ms;margin-top:26px"><div class="tv-lbl">Participação no faturamento do mês</div>
+      <div class="tv-mix big">${CATS.map(c => { const v = C.tot[c.k].fat || 0; return v > 0 ? `<i style="flex:${v};background:${TVC[c.k]}"><span>${esc(c.s)} ${nf0.format(v / C.fatTot * 100)}%</span></i>` : ''; }).join('')}</div></div></div>`;
+}
+function tvTicker(C){
+  const m = [];
+  C.gers.forEach(g => CATS.forEach(c => { const o = C.rows[g][c.k]; if (o.pneg >= 1) m.push(`<b class="g">✓ ${esc(gerLabel(g))}</b> bateu ${fPct(o.pneg)} do NEG em ${esc(c.n)}`); }));
+  CATS.forEach(c => { const t = C.tot[c.k]; if (t.faltaNeg > 0) m.push(`<b>${esc(c.n)}</b>: faltam ${fInt(t.faltaNeg)} para o NEG BAND (${fPct(t.pneg)} feito)`); });
+  const best = [];
+  C.gers.forEach(g => CATS.forEach(c => { const o = C.rows[g][c.k]; if (o.dif > 0 && o.metaDia > 0) best.push({g, c, p: o.ped / o.metaDia}); }));
+  best.sort((a, b) => b.p - a.p).slice(0, 5).forEach(x => m.push(`<b class="g">▲ ${esc(gerLabel(x.g))}</b> já fez ${fPct(x.p)} da meta dia em ${esc(x.c.n)}`));
+  const negFat = CATS.reduce((s, c) => s + (C.tot[c.k].negFat || 0), 0);
+  if (negFat) m.push(`<b>Faturamento</b>: ${fBRLc(C.fatTot)} de ${fBRLc(negFat)} (${fPct(C.fatTot / negFat)} da meta)`);
+  return m.join('<span class="sep">◆</span>');
+}
+/* ---------- motor ---------- */
+function tvMontar(){
+  if ($('#tvTela')) return;
+  const logoCC = document.querySelector('header.top .logo-cc'), logoCB = document.querySelector('header.top .logo-cb');
+  const el = document.createElement('div'); el.id = 'tvTela';
+  el.innerHTML = `<div id="tvCanvas"><div class="tv-bg"></div>
+    <div class="tv-head">${logoCC ? `<img class="tv-logo" src="${logoCC.src}" alt="">` : ''}
+      <div class="tv-tit"><div class="tv-kick">Acompanhamento de Vendas · Bandeirantes</div><div class="tv-nome"><span id="tvSw" class="tv-dot"></span><span id="tvNome"></span><span id="tvSub"></span></div></div>
+      <div class="tv-relogio"><div class="tv-hora" id="tvHora"></div><div class="tv-data" id="tvData"></div></div>
+      ${logoCB ? `<img class="tv-logo" src="${logoCB.src}" alt="">` : ''}</div>
+    <div class="tv-prog"><i id="tvProg"></i></div>
+    <div id="tvPalco"></div>
+    <div class="tv-foot"><div class="tv-base">Base de <b id="tvBase">—</b></div><div class="tv-tick"><div class="tv-tick-in" id="tvTick"></div></div><div class="tv-dots" id="tvDots"></div></div>
+  </div>
+  <div class="tv-ctl" id="tvCtl"><button id="tvPrev" title="Anterior (←)">‹</button><button id="tvPlay" title="Pausar / continuar (espaço)">❚❚</button><button id="tvNext" title="Próxima (→)">›</button><button id="tvFull" title="Tela cheia">⛶</button><button id="tvSair" title="Sair (Esc)">✕</button></div>`;
+  document.body.appendChild(el);
+  $('#tvPrev').onclick = () => tvIr(TV.i - 1);
+  $('#tvNext').onclick = () => tvIr(TV.i + 1);
+  $('#tvPlay').onclick = tvPausar;
+  $('#tvFull').onclick = () => { const d = document.documentElement; if (!document.fullscreenElement && d.requestFullscreen) d.requestFullscreen().catch(() => {}); else if (document.exitFullscreen) document.exitFullscreen().catch(() => {}); };
+  $('#tvSair').onclick = tvSair;
+  let oc = null;
+  document.addEventListener('mousemove', () => { if (!TV.on) return; document.body.classList.add('tv-mouse'); clearTimeout(oc); oc = setTimeout(() => document.body.classList.remove('tv-mouse'), 2500); });
+  document.addEventListener('keydown', e => {
+    if (!TV.on || !$('#loginModal').hidden) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); tvIr(TV.i + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); tvIr(TV.i - 1); }
+    else if (e.key === ' ') { e.preventDefault(); tvPausar(); }
+    else if (e.key === 'Escape' && !document.fullscreenElement) tvSair();
+  });
+  window.addEventListener('resize', () => TV.on && tvEscala());
+}
+function tvEscala(){ const s = Math.min(innerWidth / 1920, innerHeight / 1080); const cv = $('#tvCanvas'); cv.style.transform = `translate(-50%,-50%) scale(${s})`; }
+function tvAnimar(raiz, comAnim){
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    raiz.querySelectorAll('.arc').forEach(a => a.style.strokeDashoffset = a.dataset.alvo);
+    raiz.querySelectorAll('.tv-fill').forEach(b => b.style.width = b.dataset.w + '%');
+    raiz.querySelectorAll('.tv-cnt').forEach(el => {
+      const v = el.dataset.n === '' ? null : +el.dataset.n, f = el.dataset.f;
+      if (v == null) { el.textContent = '—'; return; }
+      if (!comAnim) { el.textContent = tvFmt(v, f); return; }
+      const t0 = performance.now(), dur = 1300;
+      const passo = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); el.textContent = tvFmt(v * e, f); if (k < 1) requestAnimationFrame(passo); };
+      requestAnimationFrame(passo);
+    });
+  }));
+}
+function tvRender(s, C){
+  if (s.id === 'panorama') return tvPanorama(C);
+  if (s.id === 'hoje') return tvHoje(C);
+  if (s.id === 'rank') return tvRank(C, s.cat);
+  if (s.id === 'matriz') return tvMatriz(C);
+  return tvFat(C);
+}
+function tvMostrar(anim){
+  const s = TV.slides[TV.i], C = CUR; if (!C) return;
+  $('#tvNome').textContent = s.nome;
+  $('#tvSub').textContent = s.sub || '';
+  $('#tvSw').style.display = s.cor ? '' : 'none'; $('#tvSw').style.background = s.cor || '';
+  $('#tvDots').innerHTML = TV.slides.map((x, k) => `<span class="${k === TV.i ? 'on' : ''}" data-k="${k}"></span>`).join('');
+  $('#tvDots').querySelectorAll('span').forEach(d => d.onclick = () => tvIr(+d.dataset.k));
+  const palco = $('#tvPalco'), nova = document.createElement('div');
+  nova.className = 'tv-slide tvs-' + s.id + (anim === false ? ' sem-anim' : ' entra');
+  nova.innerHTML = tvRender(s, C);
+  palco.querySelectorAll('.tv-slide').forEach(v => { v.classList.add('sai'); setTimeout(() => v.remove(), anim === false ? 0 : 700); });
+  palco.appendChild(nova);
+  tvAnimar(nova, anim !== false);
+  if (TV.ultC !== C) { TV.ultC = C; const tk = tvTicker(C) + '<span class="sep">◆</span>'; $('#tvTick').innerHTML = tk + tk; $('#tvTick').style.animationDuration = Math.max(40, $('#tvTick').textContent.length / 9) + 's'; }
+  try { sessionStorage.setItem('wfneg_tv', JSON.stringify({i: TV.i, seg: TV.seg})); } catch(e) {}
+}
+function tvIr(k){ TV.i = (k + TV.slides.length) % TV.slides.length; TV.t0 = Date.now(); if (TV.pausa) tvPausar(); tvMostrar(); }
+function tvPausar(){ TV.pausa = !TV.pausa; if (TV.pausa) TV.pausadoEm = Date.now(); else TV.t0 += Date.now() - (TV.pausadoEm || Date.now()); $('#tvPlay').textContent = TV.pausa ? '▶' : '❚❚'; document.body.classList.toggle('tv-pausa', TV.pausa); }
+function tvTique(){
+  if (!TV.on) return;
+  const d = new Date();
+  $('#tvHora').textContent = pad(d.getHours()) + ':' + pad(d.getMinutes());
+  $('#tvData').textContent = d.toLocaleDateString('pt-BR', {weekday:'long', day:'2-digit', month:'long'});
+  $('#tvBase').textContent = state.vendas && state.vendas.atualizado ? fDateTime(state.vendas.atualizado) : '—';
+  if (CUR && TV.ultC !== CUR) tvMostrar(false);            // o painel releu a base: atualiza a tela atual sem piscar
+  if (TV.pausa) return;
+  const p = Math.min(1, (Date.now() - TV.t0) / (TV.seg * 1000));
+  $('#tvProg').style.width = (p * 100) + '%';
+  if (p >= 1) tvIr(TV.i + 1);
+}
+function tvEntrar(i){
+  tvMontar();
+  if (!TV.on) { TV.antes = {gerSel: ui.gerSel, scroll: scrollY}; if (ui.gerSel) { ui.gerSel = null; renderAll(); } }
+  TV.slides = tvSlides();
+  TV.on = true; TV.pausa = false; document.body.classList.add('tv'); document.body.classList.remove('tv-pausa');
+  $('#tvPlay').textContent = '❚❚';
+  tvEscala();
+  TV.i = Math.max(0, Math.min(TV.slides.length - 1, i || 0)); TV.t0 = Date.now(); TV.ultC = null;
+  tvMostrar();
+  clearInterval(TV.timer); TV.timer = setInterval(tvTique, 200); tvTique();
+}
+function tvSair(){
+  TV.on = false; clearInterval(TV.timer);
+  try { sessionStorage.removeItem('wfneg_tv'); } catch(e) {}
+  document.body.classList.remove('tv', 'tv-mouse', 'tv-pausa');
+  $('#tvPalco').innerHTML = '';
+  if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  if (/[?&]tv\b/.test(location.search)) history.replaceState(null, '', location.pathname + location.search.replace(/[?&]tv(=[^&]*)?/, '').replace(/^&/, '?') + location.hash);
+  if (TV.antes) { if (TV.antes.gerSel) { ui.gerSel = TV.antes.gerSel; renderAll(); } scrollTo(0, TV.antes.scroll || 0); }
+}
+function tvIniciar(){
+  const q = new URLSearchParams(location.search);
+  const seg = parseFloat(q.get('seg')); if (seg >= 5) TV.seg = seg;
+  let salvo = null; try { salvo = JSON.parse(sessionStorage.getItem('wfneg_tv') || 'null'); } catch(e) {}
+  if (salvo && salvo.seg >= 5 && !(seg >= 5)) TV.seg = salvo.seg;
+  const btn = $('#btnTv'); if (btn) btn.onclick = () => { tvEntrar(0); const d = document.documentElement; if (d.requestFullscreen) d.requestFullscreen().catch(() => {}); };
+  if (q.has('tv') || salvo) tvEntrar(salvo ? salvo.i : 0);
+}
+
 function init(){
   applyTheme();
   document.querySelectorAll('nav.tabs button').forEach(b => b.onclick = () => setTab(b.dataset.tab));
@@ -2015,6 +2409,7 @@ function init(){
   applyRole();
   setTab(ui.tab);
   resolveData(); renderAll();
+  tvIniciar();
   if (/[?&#]admin\b/.test(location.search + location.hash) && !isAdmin()) openLogin();
   refreshData(false);
   versaoHtml().then(v => { VERSAO_HTML = v; });
